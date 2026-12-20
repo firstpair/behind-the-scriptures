@@ -87,6 +87,46 @@ def check_history():
     check(history[-1]["source"]=="13539" and not counts[history[-1]["start"]],"last register")
     check(data["bible_snapshot"].startswith(starts[-1]["snapshot"]),"last snapshot")
 
+def check_repairs():
+    states = ledger("source-states")
+    starts = {r["snapshot"]:int(r["start"]) for r in ledger("snapshots")}
+    tests = read(root/"evidence/repairs.json")
+    check(len(states) == 20 and len(tests) == 19, "repair experiments")
+    def version(path, n):
+        return max((int(x["start"]), x["sha256"]) for x in states
+                   if x["file"] == path and int(x["start"]) <= n)[1]
+    def observed(n):
+        r, = [x for x in tests if x["start"] == n and x["edit"] == "observed file"]
+        return r
+    def messages(r):
+        return [(x["line"], x["column"], x["diagnostic"]) for x in r["diagnostics"]]
+    for r in tests:
+        n = r["start"]
+        check(r["imports_sha256"] == observed(n)["imports_sha256"], f"imports at {n}")
+        check(r["exit"] == int(bool(r["diagnostics"])), f"exit code at {n}")
+        if r["edit"] == "observed file":
+            check(r["sha256"] == version(r["file"], n), f"original file at {n}")
+    for d in run["diagnostics"]:
+        n = starts[d["snapshot"]]
+        check(version(d["file"], n) == d["sha256"], f"observed diagnostic at {n}")
+        x, = [r for r in tests if r["sha256"] == d["sha256"] and r["edit"] == "observed file"]
+        check((d["line"], d["column"], d["diagnostic"]) in messages(x), f"diagnostic at {n}")
+    for start, after in [(74,84),(105,124),(134,135),(145,146),(157,167)]:
+        old = observed(start)
+        check(old["exit"] == 1 and observed(after)["exit"] == 0, old["case"])
+        changes = [int(s["start"]) for s in states if s["file"] == old["file"] and int(s["start"]) > start]
+        check(min(changes) == after, "next revision of "+old["file"])
+    edits = {(r["start"],r["edit"]):r for r in tests if r["edit"] != "observed file"}
+    check(all(edits[k]["exit"] == 0 for k in [(74,"replace theorem gog"),(105,"replace one key"),
+          (134,"restore the earlier definition"),(145,"make both changes"),(157,"replace one key")]),
+          "isolated changes")
+    check(observed(133)["exit"] == 0 and messages(edits[134,"turn off autoImplicit"]) ==
+          [(38,i,"Unknown identifier `richFlock`") for i in [46,58,74]], "flock experiment")
+    check(messages(edits[145,"replace voyage proof only"]) == [(45,16,"No goals to be solved")] and
+          messages(edits[145,"replace dry branch only"]) == messages(observed(145))[:1] and
+          edits[145,"make both changes"]["sha256"] == observed(146)["sha256"], "two separate repairs")
+    print("Matched 19 repair experiments to the file history and all 17 live diagnostics.")
+
 def check_reports(book, files, expected):
     batches = {r["batch"]:r for f in files for r in ledger(f)}
     lean = dependencies.lean(book)
@@ -148,6 +188,7 @@ def compare_reports(repo, book, idx):
 
 def local():
     check_history()
+    check_repairs()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})

@@ -10,6 +10,22 @@ Run the arithmetic and incident checks with Python 3.11 or newer.
 python3 scripts/audit.py
 ```
 
+## Reconstructing the failures
+
+[Source states](source-states.csv) records each first appearance and change of the four files with a captured diagnostic, as seen at the start numbers in [snapshots.csv](snapshots.csv). [Repairs](repairs.json) records 19 new Lean runs. The five first failures match the six distinct source messages down to the line and column. Hurl and Appaim recur in the live log. A fresh trial with the same file digest can therefore account for several recorded occurrences.
+
+The `observed file` rows are controls taken from the corresponding starts. Other rows are experiments in a fresh directory, using one edit or the combination indicated. The import digest covers the sorted mapping of project module names to source digests. It excludes Lean’s own library, held fixed at 4.35.0. The diagnostic text preserves the first line. An exit status of 1 records a rejected file.
+
+To repeat the historical experiments the editors need the original trusted snapshots. [repairs.py](../scripts/repairs.py) expects their contents unpacked in directories named for the snapshot identifiers. It compiles the imported modules from source in temporary directories. The public audit checks the observations, controls and changes against one another without those private inputs.
+
+```sh
+python3 scripts/repairs.py UNPACKED evidence/snapshots.csv > build/repairs.json
+cmp build/repairs.json evidence/repairs.json
+python3 scripts/snapshots.py ARCHIVES --states build/source-states.csv > build/history.csv
+cmp build/source-states.csv evidence/source-states.csv
+cmp build/history.csv evidence/proof-comparison.csv
+```
+
 ## Check the source collections
 
 For a deeper check, point the script at clean Git checkouts of the specified versions. A full Git history of the Talmud checkout permits comparison of the original, integrated and published source maps. The imported checkout is the version named in the Bible’s Lake file.

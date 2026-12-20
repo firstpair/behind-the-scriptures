@@ -29,6 +29,45 @@ That is a census of messages in the recorded run, with a very limited jurisdicti
 
 There is even a little hazard in counting the messages. Search the log for the exact string `error:` and you will miss Hurl seven times. Its lines begin with `error(lean.unknownIdentifier)`. A very short regular expression had briefly given the unknown identifier the additional distinction of being absent from the list of errors.
 
+## The same desk on a second morning
+
+Both the key and the catalogue were changing. Would the new key have worked with the old catalogue?
+
+We could put the desk back together.
+
+For each failure we recovered the earliest dispatch where we had seen it. In a fresh directory we checked the digests of its imports and compiled them from source with the same Lean. We ran the old file untouched. Then we looked for its next revision in the sequence of 174 starts.
+
+| File or passage | Reproduced at | Next revision |
+| --- | ---: | ---: |
+| The pair of names in Revelation | 74 | 84 |
+| The key for Hurl | 105 | 124 |
+| The flock | 134 | 135 |
+| The voyages and the reed | 145 | 146 |
+| The key for Appaim | 157 | 167 |
+
+Every original error came back at the right line and column. All five later versions passed with their own imports.
+
+For Hurl we carried back just the line defining the new key. At start 105 the catalogue already knew `huri-douay`. The file compiled. The same experiment worked for the person constructor at Appaim. In both cases the imports had changed by the later date. Neither repair needed those changes. For Magog we carried back the single theorem about Gog. We could leave even the earlier explanatory note in place.
+
+The flock allowed a particularly unfair test. Its file had no project imports at all. We reached back to start 133, borrowed the line giving the rich man a thousand sheep and slipped it into start 134. The file passed. We took the line out again and forbade Lean to introduce unbound names as parameters. It now reported three unknown identifiers at columns 46, 58 and 74. All three were `richFlock`.
+
+There are now two ways of making that red mark go away. One reinstates a number of sheep that the story never counted. The other asks for a premise and gives us an argument for every flock satisfying it. An editor who had seen only the first green light would have missed the better book.
+
+Finally we ran four versions of the file at sea. Its nine imported modules were identical for all four trials.
+
+| Changed in the file | Messages left |
+| --- | --- |
+| Nothing | Arithmetic, then no goals |
+| Voyage proof alone | No goals |
+| Dry branch alone | Arithmetic |
+| Both | None |
+
+The most satisfying detail was a change of address. When we fixed the voyage proof, the complaint about the reed moved from line 47 to line 45. The new proof of the voyages was two lines shorter. The reed had travelled exactly that far without changing a letter.
+
+We compared our copy containing the two edits with the next file that had actually arrived from the Bible project. They were identical, byte for byte.
+
+There were [nineteen runs in the reconstruction](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/repairs.json), including the controls and the runs we expected to fail. They tell us what was sufficient to make each correction. They cannot tell us in which order an author thought of the changes.
+
 ## Warnings worth listening to
 
 The same follower recorded 1,335 warning lines from Lean with file and line addresses. Fold together occurrences with the same file, line, column and first line of the message and there are 96 left, in 86 files. That folding rule has its own hazards. A single addition at the top of a file can move an old warning to a new line. We kept the original counts beside the folded ones.
@@ -55,11 +94,11 @@ In a source file, *not explicitly referenced* is quite a precise phrase. A tacti
 
 Here is the guide we wish we had at the beginning. Work down to the first question whose answer is uncertain.
 
-**Did we select the right object?** A missing module, an unexpected namespace or a theorem filed in a collection can keep a proof out of the job altogether. Compare the manifest with the compiled names and with the register. Keep the missed example as a test case. The evening prayer was our test.
+**Did we select the right object?** Compare the manifest with the compiled names and the register. Look for missing modules, nested namespaces and theorems filed in collections. Keep the missed example as a test case. Ours was the evening prayer.
 
 **Were all the inputs read together?** A key without its catalogue declaration can mark a real omission, a stale generated file or a perfectly ordinary interval between two saves. Compare the exact files from the failing snapshot. Recheck a coherent pair. Resist the temptation to invent the missing entry.
 
-**Can the sentence be formed?** A type error says where a proposed object failed to fit. For Appaim we had evidence for a person. The receiving slot expected an entry. That is a reason to read the two constructors and the classification behind them before changing either side.
+**Can the sentence be formed?** At Appaim we supplied a person where a catalogue entry was expected. Read the two constructors and the classification behind them before changing either side.
 
 **Can we give an example on which the sentence fails?** Magog provided one without leaving the catalogue. The sheep supplied two once we tried small numbers. Keep such examples in view when editing the statement. Otherwise a repair that merely removes the troublesome conjunct can look as good as a repair that explains it.
 

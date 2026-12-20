@@ -22,12 +22,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path,help="Directory of snapshot .tar files")
     parser.add_argument("--details",type=Path,help="Write the names with differing proof text")
+    parser.add_argument("--states",type=Path,help="Record file changes for the repair experiments")
     args=parser.parse_args()
     snapshots=list(csv.DictReader((root/"evidence/snapshots.csv").open()))
     expected=collections.defaultdict(set)
     for r in csv.DictReader((root/"evidence/register.csv").open()):
         expected[r["start"]].update(r["module"]+"."+n for n in r["extra_theorems"].split())
     history={}
+    watched={r["file"] for r in json.loads((root/"evidence/live-run.json").read_text())["diagnostics"]}
+    last={}
+    states=[]
     rows=[]
     writer=csv.writer(sys.stdout,lineterminator="\n")
     writer.writerow(["start","registered","source","new_names","register_only","same_name_new_statement","same_statement_new_proof"])
@@ -41,6 +45,13 @@ def main():
                 b=t.extractfile(path).read()
                 assert hashlib.sha256(b).hexdigest()==meta["files"][path]
                 return b.decode()
+            if args.states:
+                for path in sorted(watched):
+                    digest=meta["files"].get(path)
+                    if digest!=last.get(path):
+                        if digest:read(path)
+                        states.append([no,path,digest or "absent"])
+                        last[path]=digest
             register=json.loads(read("statements.json"))
             known={e["theorem"]:e["proof"] for e in register}
             assert len(register)==len(known)==int(row["registered_arguments"])
@@ -73,6 +84,11 @@ def main():
             w=csv.writer(f,lineterminator="\n")
             w.writerow(["start","name","difference"])
             w.writerows(rows)
+    if args.states:
+        with args.states.open("w",newline="") as f:
+            w=csv.writer(f,lineterminator="\n")
+            w.writerow(["start","file","sha256"])
+            w.writerows(states)
 
 if __name__=="__main__":
     main()

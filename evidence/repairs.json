@@ -1,0 +1,285 @@
+[
+  {
+    "case": "Magog",
+    "start": 74,
+    "file": "Bible/ApocalypseJudgment.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "55a91399f156f60dcd708702d05b4fe70cfe577f8f7093e7ee42a655b3b850e5",
+    "sha256": "17cd3f68b682e9d7c551a8dca6303e3bb49c98f5de6658d1f46c859d44baf222",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 26,
+        "column": 2,
+        "kind": "error",
+        "diagnostic": "Tactic `decide` proved that the proposition"
+      }
+    ]
+  },
+  {
+    "case": "Magog",
+    "start": 74,
+    "file": "Bible/ApocalypseJudgment.lean",
+    "edit": "replace theorem gog",
+    "imported_modules": 5,
+    "imports_sha256": "55a91399f156f60dcd708702d05b4fe70cfe577f8f7093e7ee42a655b3b850e5",
+    "sha256": "a9b6e12bf5b1c8055b3d8ae187f936a5581f9c5de8890750421dfc905886282c",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Magog",
+    "start": 84,
+    "file": "Bible/ApocalypseJudgment.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "55a91399f156f60dcd708702d05b4fe70cfe577f8f7093e7ee42a655b3b850e5",
+    "sha256": "0f65753bb8d32e4cb55182029faf11f6dc084431293a0c89377202e43f789db1",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Hurl",
+    "start": 105,
+    "file": "Canon/Keys.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "6d35aa81e0e777fc761b417b925f8082f9fc92122e76c1204cd28a662a302878",
+    "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 3219,
+        "column": 31,
+        "kind": "error(lean.unknownIdentifier)",
+        "diagnostic": "Unknown identifier `Catalog.hurl`"
+      }
+    ]
+  },
+  {
+    "case": "Hurl",
+    "start": 105,
+    "file": "Canon/Keys.lean",
+    "edit": "replace one key",
+    "imported_modules": 5,
+    "imports_sha256": "6d35aa81e0e777fc761b417b925f8082f9fc92122e76c1204cd28a662a302878",
+    "sha256": "9fc233f3ba2bc02ba0f6072ab7f164af58b5b2bd0768abb77d70489b2d9dc79e",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Hurl",
+    "start": 124,
+    "file": "Canon/Keys.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "16ed4fc17a14ca08b377f9fe9e0bee2d25c8eeb67091ccb31e60f077a8cfbe3a",
+    "sha256": "2d9d7569a5c4d393fe8bc4f85bc3d15c2a673945b73ee25a8865f90661286be9",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Lamb",
+    "start": 133,
+    "file": "Bible/TwoSamuelHouse.lean",
+    "edit": "observed file",
+    "imported_modules": 0,
+    "imports_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sha256": "2a5cecfd4a7dbd7dfbcc4c87ea8b6b8274846e5c27e42c4054b82ed853baf74c",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Lamb",
+    "start": 134,
+    "file": "Bible/TwoSamuelHouse.lean",
+    "edit": "observed file",
+    "imported_modules": 0,
+    "imports_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sha256": "50aca7564c7ea4c10a2fa9d1f00a17a8617b12af24d98d23faaaf0c320569ddb",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 37,
+        "column": 90,
+        "kind": "error",
+        "diagnostic": "Expected type must not contain free variables"
+      }
+    ]
+  },
+  {
+    "case": "Lamb",
+    "start": 134,
+    "file": "Bible/TwoSamuelHouse.lean",
+    "edit": "restore the earlier definition",
+    "imported_modules": 0,
+    "imports_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sha256": "4e752a34f60dfdf9d03519404d83ef502460dfcf5842e035f3d11fbcc7f298aa",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Lamb",
+    "start": 134,
+    "file": "Bible/TwoSamuelHouse.lean",
+    "edit": "turn off autoImplicit",
+    "imported_modules": 0,
+    "imports_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sha256": "fbe12234fa1f3a678f068102ea97574d39301d1573aebbbfce39cd26936c20b2",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 38,
+        "column": 46,
+        "kind": "error(lean.unknownIdentifier)",
+        "diagnostic": "Unknown identifier `richFlock`"
+      },
+      {
+        "line": 38,
+        "column": 58,
+        "kind": "error(lean.unknownIdentifier)",
+        "diagnostic": "Unknown identifier `richFlock`"
+      },
+      {
+        "line": 38,
+        "column": 74,
+        "kind": "error(lean.unknownIdentifier)",
+        "diagnostic": "Unknown identifier `richFlock`"
+      }
+    ]
+  },
+  {
+    "case": "Lamb",
+    "start": 135,
+    "file": "Bible/TwoSamuelHouse.lean",
+    "edit": "observed file",
+    "imported_modules": 4,
+    "imports_sha256": "6e81c278e388e0a07f6cc7f5b23bd7db03fd041b6b284c07f85662d8fc5f974f",
+    "sha256": "19911eb1466c20f7cabda6d52a9254d4361b8e92fdde4ddb3f48de4340621a34",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Voyages and reed",
+    "start": 145,
+    "file": "Bible/KingsAtSea.lean",
+    "edit": "observed file",
+    "imported_modules": 9,
+    "imports_sha256": "f5b0ddb1e82f578179cd41a09d26e633e538e66c1d738e40d64ad8dd04ce0372",
+    "sha256": "8427ff3c92f618f1701d0433404cd5d2b3e87aac871e50938a257e47595537b3",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 37,
+        "column": 12,
+        "kind": "error",
+        "diagnostic": "omega could not prove the goal:"
+      },
+      {
+        "line": 47,
+        "column": 16,
+        "kind": "error",
+        "diagnostic": "No goals to be solved"
+      }
+    ]
+  },
+  {
+    "case": "Voyages and reed",
+    "start": 145,
+    "file": "Bible/KingsAtSea.lean",
+    "edit": "replace voyage proof only",
+    "imported_modules": 9,
+    "imports_sha256": "f5b0ddb1e82f578179cd41a09d26e633e538e66c1d738e40d64ad8dd04ce0372",
+    "sha256": "e6f29949269c873514ccd788d72a38d657bf49cf19142fa791201cf4897391f5",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 45,
+        "column": 16,
+        "kind": "error",
+        "diagnostic": "No goals to be solved"
+      }
+    ]
+  },
+  {
+    "case": "Voyages and reed",
+    "start": 145,
+    "file": "Bible/KingsAtSea.lean",
+    "edit": "replace dry branch only",
+    "imported_modules": 9,
+    "imports_sha256": "f5b0ddb1e82f578179cd41a09d26e633e538e66c1d738e40d64ad8dd04ce0372",
+    "sha256": "d861b2beab94bf6f995c6744c94d9d378e61bf863dd25d4876390ec142becb75",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 37,
+        "column": 12,
+        "kind": "error",
+        "diagnostic": "omega could not prove the goal:"
+      }
+    ]
+  },
+  {
+    "case": "Voyages and reed",
+    "start": 145,
+    "file": "Bible/KingsAtSea.lean",
+    "edit": "make both changes",
+    "imported_modules": 9,
+    "imports_sha256": "f5b0ddb1e82f578179cd41a09d26e633e538e66c1d738e40d64ad8dd04ce0372",
+    "sha256": "76123b4969a9b440234c3506b087e16b29e37dfdc08936491ecdf635b16253c2",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Voyages and reed",
+    "start": 146,
+    "file": "Bible/KingsAtSea.lean",
+    "edit": "observed file",
+    "imported_modules": 9,
+    "imports_sha256": "f5b0ddb1e82f578179cd41a09d26e633e538e66c1d738e40d64ad8dd04ce0372",
+    "sha256": "76123b4969a9b440234c3506b087e16b29e37dfdc08936491ecdf635b16253c2",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Appaim",
+    "start": 157,
+    "file": "Canon/Keys.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "f27d2fd3819342d5abbf588a711796c9b54e3ef956cc80ce1b4ed0dc16fafd51",
+    "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+    "exit": 1,
+    "diagnostics": [
+      {
+        "line": 618,
+        "column": 33,
+        "kind": "error",
+        "diagnostic": "Application type mismatch: The argument"
+      }
+    ]
+  },
+  {
+    "case": "Appaim",
+    "start": 157,
+    "file": "Canon/Keys.lean",
+    "edit": "replace one key",
+    "imported_modules": 5,
+    "imports_sha256": "f27d2fd3819342d5abbf588a711796c9b54e3ef956cc80ce1b4ed0dc16fafd51",
+    "sha256": "4e6e95320f7c39289c65b541f745d2147daf5292d1a937c865f8de699b92fc26",
+    "exit": 0,
+    "diagnostics": []
+  },
+  {
+    "case": "Appaim",
+    "start": 167,
+    "file": "Canon/Keys.lean",
+    "edit": "observed file",
+    "imported_modules": 5,
+    "imports_sha256": "af30e2544a60e9c22901a75de57008fc153d83676f4eb095cc2491d11e7694e5",
+    "sha256": "7dfae13abf061db78bcb2478843d05f9726c48a72f3e1bb9ad5bd01a1e5d345a",
+    "exit": 0,
+    "diagnostics": []
+  }
+]
