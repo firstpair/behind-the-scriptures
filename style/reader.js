@@ -56,6 +56,8 @@
   addEventListener("scroll",refresh,{passive:true})
   addEventListener("resize",refresh)
   addEventListener("load",refresh)
+  const place = document.querySelector('#try-the-two-searches a[href$="/evidence/crossings.json"]')
+  if (place) mountCrossings(place.closest("p"), JSON.parse(get("crossing-data").textContent), refresh)
   const lions = document.querySelector('#three-words-in-the-gap a[href$="/evidence/esther.json"]')
   if (lions) {
     const panel = document.createElement("fieldset")

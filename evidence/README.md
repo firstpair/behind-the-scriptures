@@ -146,3 +146,82 @@ The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive
 - [Warning locations](warnings.csv) folds identical warning headers, including path, line and column. It covers the log of the main Bible follower, including the imported sources. Multiple observations of a warning can refer to one line of unchanged text.
 
 The editors can repeat the archive comparison using `python3 scripts/snapshots.py DIRECTORY`, with the original tar files named after the snapshot identifiers. A public checkout can check the derived tallies, the four matching proof bodies and the final text independently using the audit instructions above. The unpublished intermediate files are not recoverable from a Git commit or a digest.
+
+## What the book count can establish
+
+[The book small enough to lose](../book/03-whole.md#the-book-small-enough-to-lose) follows [the traditional grouping of the Tanakh](https://www.chabad.org/library/article_cdo/aid/4269745/jewish/What-Is-In-Tanakh.htm) and the order of the Catholic collection in [Verified Bible](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Kinds.lean#L157). The grouping is supplied by the editor. This check reads the actual Hebrew and Aramaic volumes. It compares identifiers after expanding the groups and ignoring order. The seven extra identifiers witness strict inclusion in the Old Testament at this level. The check makes no claim of identical wording, verse boundaries, sequence or religious authority.
+
+To repeat the check in a compiled Verified Bible checkout, run
+
+```sh
+LEAN_PATH=.lake/audit lean --stdin -DwarningAsError=true -E hasSorry <<'LEAN'
+import Editions.Library
+open Bible.Canon Bible.Editions
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8192
+example :
+    let torah : List (List Book) := [[.Gen],[.Exo],[.Lev],[.Num],[.Deu]]
+    let prophets : List (List Book) := [[.Jos],[.Jdg],[.«1Sa»,.«2Sa»],[.«1Ki»,.«2Ki»],
+      [.Isa],[.Jer],[.Ezk],[.Hos,.Jol,.Amo,.Oba,.Jon,.Mic,.Nam,.Hab,.Zep,.Hag,.Zec,.Mal]]
+    let writings : List (List Book) := [[.Psa],[.Pro],[.Job],[.Sng],[.Rut],[.Lam],
+      [.Ecc],[.Est],[.Dan],[.Ezr,.Neh],[.«1Ch»,.«2Ch»]]
+    let groups := torah ++ prophets ++ writings
+    let titles := groups.flatten
+    let ot := Book.all.take 46
+    [torah.length, prophets.length, writings.length] = [5,8,11] ∧
+    [torah.flatten.length, prophets.flatten.length, writings.flatten.length] = [5,21,13] ∧
+    groups.length = 24 ∧ titles.length = 39 ∧ titles.Nodup ∧ Book.all.length = 73 ∧
+    (Book.all.filter fun b => !(heBooks b).isEmpty) = (Book.all.filter fun b => titles.contains b) ∧
+    titles.all (fun b => ot.contains b) = true ∧
+    (ot.filter fun b => !(titles.contains b)) = [.Tob,.Jdt,.Wis,.Sir,.Bar,.«1Ma»,.«2Ma»] ∧
+    (Book.all.drop 46).length = 27 := by
+  decide +kernel
+LEAN
+```
+
+## Seven stops in the Bible register
+
+[The fish I filed under A](../book/08a-the-fish.md#where-i-began) gives seven snapshots of the argument register in December 2026. These count distinct English addresses found in `statements.json`. They measure something different from the verse texts in the canon and from the target counts of the AnTT worker. Both of the last two totals in the table can stay fixed while the proofs become available at the addresses.
+
+The [recount](../scripts/bible_history.py) reads the commit links from the chapter, checks the local times against Git and opens the corresponding files with `git show`. Use a checkout of Verified Bible containing all seven commits, including the earliest on 15 December. The paths here and below assume that the proof checkout is a sibling of this repository.
+
+```sh
+python3 scripts/bible_history.py ../verifiedbible
+```
+
+The same script compares the names and links with the [canon](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/manifest.json) and [concordance](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Concordance/manifest.json), checks the direct readings from the argument register, then counts the overlapping verses in [the stories](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Episodes.lean). The [maritime inventory](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Maritime/manifest.json) gives the six sets of figures behind 444 episode selections and 446 selected addresses. The main audit runs the index comparisons with `--bible` even on a checkout without the earlier commits.
+
+The count of 560 replacements in 522 English verses is from one pass in the reader’s editorial records. That list has 544 instructions in 33 books. Some specify several replacements in one verse. The [English input](https://github.com/jesuslovestyler/Catholic-Bible/tree/080adc55a71f3e8a3700fcff7fc20943c530f5be) and final [Lean text](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books) also differ for reasons outside this pass, including separate corrections to the fish and the bates. Summing every difference between the files would give a different measure.
+
+## Following a quotation out of the water index
+
+[Seven more by asking for less](../book/08e-seven-more.md#try-the-two-searches) gives the question. The book adds two Lean files. Both use Lean 4.35.0 against the Bible revision above and its own earlier Talmud dependency. They are separate from the AnTT release and add no entries to either register.
+
+The [first file](Crossings.lean) reads the compiled `Citations` directory. Its theorem `carries_iff` identifies a supported quotation. The recorded words agree, the quotation check uses the named Talmud result, and one Bible reading using that result is present at every English address of the quotation. The reading carries a proof of its claim. The theorem `crossings_iff` specifies exactly when the search returns a triple of two quotations and a shared Talmud result. One quotation must be wholly inside the chosen set of verses, the other wholly outside. A quotation straddling the line is left out. The two Bible readings may differ.
+
+The [second file](OneLetter.lean) checks three particular comparisons from the published word lists. The two Talmud discussions quote the same three words of Esther. The two words from Genesis agree in Rosh Hashanah. In Zevachim one word requires an extra vav. In Bava Batra the four agreeing words from Ezekiel end just before a similar difference. The proofs enumerate the insertion points in the individual words. They make no general rule about spelling.
+
+Build the [Bible prerequisites](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/README.md#check-from-source) through `citations.py` for the first experiment and through `editions.py` for the second. From this repository run
+
+```sh
+mkdir -p build
+book="$PWD"
+(
+  cd ../verifiedbible || exit 1
+  export LEAN_PATH=.lake/audit
+  lean -DwarningAsError=true -E hasSorry "$book/evidence/OneLetter.lean" &&
+    lean -DwarningAsError=true -E hasSorry --run "$book/evidence/Crossings.lean" > "$book/build/crossings.tsv"
+) &&
+  python3 scripts/crossings.py ../verifiedbible --lean build/crossings.tsv
+```
+
+[The Python search](../scripts/crossings.py) independently starts with the Talmud theorem names in the exported declarations. It recovers English addresses from the Hebrew verse, offset and length. It checks links to the quoted declarations and the actual Bible arguments. The comparison includes every supporting reading on both sides of every triple. To verify only against the saved [result](crossings.json), omit `--lean build/crossings.tsv`. To regenerate the file, add `--write` to the full comparison with Lean.
+
+| Set of English verses | Triples | Quotation pairs | Address pairs | Pairs with separate readings |
+| --- | ---: | ---: | ---: | ---: |
+| Any water subject | 230 | 192 | 181 | 113 |
+| In a maritime episode | 29 | 23 | 21 | 6 |
+
+The final column counts quotation pairs for which no shared result has a Bible reading in common at both ends. Sixteen quotation pairs occur in both searches. The seven additions have an outside verse with a water subject but no place in the ninety episodes. No use of the word *outside* implies an absence of water in the text.
+
+The [saved file](crossings.json) holds one record for each pair in each search, keyed by quotation proof names. Under `via` each Talmud proof gives two lists of Bible readings, inside first. The offline edition carries the English text at 262 addresses, 294 Hebrew quotation windows and the titles of 239 Bible arguments. Hebrew references and Douay addresses sometimes differ. The windows reproduce the normalised words from [Verified Bible](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Quotations.lean), with sources and licences in [Sources and acknowledgements](../book/17-sources.md). The browser filters these records locally. Opening a source file on GitHub needs a network connection.

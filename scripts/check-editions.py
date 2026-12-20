@@ -3,6 +3,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import subprocess as sp
 import xml.etree.ElementTree as ET
@@ -36,7 +37,12 @@ class Reader(HTMLParser):
         if self.h1:self.heads.append(data)
 
 r=Reader()
-r.feed(base.with_suffix(".html").read_text())
+html=base.with_suffix(".html").read_text()
+r.feed(html)
+embedded=re.search(r'<script type="application/json" id="crossing-data">(.*?)</script>',html,re.S)
+assert embedded and json.loads(embedded[1])==json.loads((root/"evidence/crossings.json").read_text())
+assert html.count('<div class="tablebox">')==html.count("</table>")
+assert all(not re.match(r"[0-9a-z-]+\.md",link) for link in r.links)
 assert r.cover and r.heads[1:]==headings
 assert len(r.ids)==len(set(r.ids))
 assert all(u[1:] in r.ids for u in r.links if u.startswith("#"))
@@ -73,7 +79,7 @@ assert "\ufffd" not in text
 bounds=ET.fromstring(sp.check_output(["pdftotext","-bbox",pdf,"-"]))
 for num,p in enumerate(bounds.findall(".//{*}page"),1):
     words=p.findall(".//{*}word")
-    assert len(words)>3,("blank page",num)
+    assert len(words)>10,("empty or stranded heading",num)
     w,h=float(p.get("width")),float(p.get("height"))
     for word in words:
         x,y=float(word.get("xMax")),float(word.get("yMax"))

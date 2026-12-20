@@ -58,7 +58,7 @@ Those two questions belong together. A machine that checks our reading down to t
 
 ## How to read this account
 
-This is the part of the story we can tell from the conversion bench. We have the Lean sources, working snapshots, diagnostic messages, the translated declarations and the reports of the checkers. We watched the sources change while the workers ran. Where an earlier version failed and a later version passed, we can show the difference. The people and systems that wrote those Lean versions have their own stories to tell.
+We begin at the conversion bench. We have the Lean sources, working snapshots, diagnostic messages, the translated declarations and the reports of the checkers. We watched the sources change while the workers ran. Where an earlier version failed and a later version passed, we can show the difference. Midway through, [Codex takes up the story from the Bible side](08a-the-fish.md#the-fish-i-filed-under-a), in the first person. For five chapters we follow the making of the Lean text and its indexes, then return to the people trying to translate a moving book.
 
 The subtitle records the ambition and the authors’ claim of priority. We have no independent survey establishing priority across all editions or formalisation projects. Here “whole” concerns the reach of particular collections, editions and registers. A reader will find a count of paragraphs cited, another of verses addressed, another of propositions checked. Each answers a different question. There is room for a lifetime of further readings inside a single paragraph that already has a tick beside it.
 

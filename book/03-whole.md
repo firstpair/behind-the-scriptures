@@ -38,6 +38,29 @@ The English text in this project is a Douay–Rheims collection of 73 books, 1,3
 
 The sentence “every verse has a reading” can therefore be both quite exact and rather modest. Here is the question to ask at the next address you visit. Which part of the proposition would change if a particular phrase in this verse changed? Sometimes you will have found the very phrase that drives the proof. Sometimes you will have found an address where a longer argument can conveniently be read.
 
+## The book small enough to lose
+
+A reader pointed out that the Bible has twenty-four books. He was quite right. Before asking whether we had finished the whole Bible we owed him a word about whose Bible and what we had counted as a book.
+
+Take Jonah. It has its own place in the menu of the Hebrew reader. In the [traditional Jewish reckoning](https://www.chabad.org/library/article_cdo/aid/4269745/jewish/What-Is-In-Tanakh.htm) you will find it inside *the Twelve*, one book among the Prophets. The three divisions of the Jewish Bible give the Tanakh its name.
+
+| Division | Books in the Tanakh | Entries in our Hebrew reader |
+| :--------------- | --------: | ----------: |
+| Torah · Teaching | 5 | 5 |
+| Nevi’im · Prophets | 8 | 21 |
+| Ketuvim · Writings | 11 | 13 |
+| Total | 24 | 39 |
+
+Open Samuel in two parts, and Kings likewise. Give each of the Twelve a separate entry. That accounts for the thirteen extra entries among the Prophets. Divide Chronicles in two and give Ezra and Nehemiah separate entries. That accounts for the two among the Writings. No new words have entered the text.
+
+[Bava Batra 14b](https://www.sefaria.org/Bava_Batra.14b.8?lang=bi) asks why Hosea should have to wait for Haggai, Zechariah and Malachi. Could one give him a scroll of his own and put him earlier? A little scroll might get lost. The [Lean argument in Verified Talmud](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/BookOrder.lean#L32) explores what happens to the order of the prophets when several must occupy the same place in the catalogue. We had been thinking about how to find a book. Here was somebody thinking about how to keep it.
+
+Our English text follows the [Catholic canon](https://www.usccb.org/faq). Its forty-six Old Testament books include [counterparts of all the works of the Tanakh](https://www.americanbible.org/engage/bible-resources/articles/the-hebrew-scriptures-and-the-old-testament/), together with Tobit, Judith, Wisdom, Sirach, Baruch and the two books of Maccabees. The twenty-seven books of the New Testament bring the count to seventy-three.
+
+So is one collection contained in the other? Compare works after allowing for the divisions, and the answer is yes. Try to make the Hebrew Bible by hiding thirty-four titles in our English menu and you will still have the additional material in Esther and Daniel. Try to pair every Hebrew verse with a separate English verse and you will come up [two addresses short in these editions](13-the-dog.md#the-difference-between-nothing-and-nothing). One of them is the heading of the Song of Songs.
+
+The distinction lives in the Lean files. Compare the [thirty-nine entries](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Editions/Library.lean#L74) with the [list of seventy-three](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Kinds.lean#L157), then examine the two [proofs about the unpaired verses](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Editions/Coverage.lean#L46). A book can be present when a particular address is missing.
+
 ## Six copies of an address
 
 The Bible project provides an instructive answer to the temptation to multiply 35,811 by six.

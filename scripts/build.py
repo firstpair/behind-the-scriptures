@@ -53,7 +53,7 @@ def pdf():
     text=Path("build/body.typ")
     doc=text.read_text().replace("#link(<","#pagelink(<")
     doc=doc.replace("<sources-and-acknowledgements>\n", "<sources-and-acknowledgements>\n#set text(size:11pt)\n")
-    doc=doc.replace("<passage-index>\n", "<passage-index>\n#set text(size:11.5pt)\n#set table(inset:(x:5.5pt,y:3.2pt))\n")
+    doc=doc.replace("<passage-index>\n", "<passage-index>\n#set text(size:11.5pt)\n#set table(inset:(x:5.5pt,y:3.2pt))\n#show figure.where(kind: table): set block(breakable:true)\n")
     # Keep the short Shema itinerary and its explanation together.
     doc=re.sub(r"^== Follow the ticket$.*?(?=^= )",lambda m:"#block(breakable:false)[\n"+m[0]+"]\n\n",doc,flags=re.M|re.S)
     text.write_text('#import "../style/pages.typ": pagelink\n'+doc)
@@ -92,7 +92,8 @@ def browser():
         block=content[m.start():end].strip()
         assert block.endswith("</section>")
         block=block.replace("<h1>",f'<div class="overline">{role}</div>\n<h1>',1)
-        block=block.replace("<table>",'<div class="tablebox"><table>').replace("</table>","</table></div>")
+        # Pandoc can put a width on tables with a long header.
+        block=re.sub(r"<table\b", '<div class="tablebox"><table', block).replace("</table>","</table></div>")
         block=re.sub(r'<p>([\u0590-\u05ff "״׳]+)</p>',r'<p lang="he" dir="rtl">\1</p>',block)
         blocks.append(block[:-10]+f'<div class="next"><a href="#{dest}">{txt} →</a></div>\n</section>')
     cover=b64encode(Path("cover/cover.png").read_bytes()).decode("ascii")
@@ -100,7 +101,10 @@ def browser():
     # Carry the recorded results in the offline edition. The browser does no proving.
     experiments=json.loads(Path("evidence/esther.json").read_text())
     results=json.dumps(experiments,separators=(",",":")).replace("<",r"\u003c")
-    js="const estherTrials="+results+";\n"+Path("style/reader.js").read_text()
+    crossings=json.loads(Path("evidence/crossings.json").read_text())
+    pairs=json.dumps(crossings,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+    js=("const estherTrials="+results+";\n"+Path("style/crossings.js").read_text()
+        +"\n"+Path("style/reader.js").read_text())
     document=f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -139,6 +143,7 @@ def browser():
 </div></header>
 {''.join(blocks)}
 </main>
+<script type="application/json" id="crossing-data">{pairs}</script>
 <script>{js}</script>
 </body>
 </html>"""

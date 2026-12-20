@@ -71,6 +71,112 @@ const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).
       await page.keyboard.press("ArrowRight")
       assert.equal(await options.nth(1).isChecked(),true)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      const lab = page.locator("#crossings")
+      assert.equal(await lab.count(),1)
+      const scope = lab.locator(".scope select")
+      const separate = lab.locator("input")
+      const pairs = lab.locator(".turn select")
+      const pairCount = async n => assert.equal(await pairs.locator("option").count(), n)
+      await lab.evaluate(e=>e.scrollIntoView({block:"center"}))
+      const inspect = async (title, count, addresses) => {
+        await lab.getByRole("button",{name:title,exact:true}).click()
+        await pairCount(count)
+        assert.deepEqual(await lab.locator(".passages b").allTextContents(),addresses)
+        assert.equal(await lab.locator("[dir=rtl][lang=he]").count(),2)
+        assert.match(await lab.locator("output").textContent(),new RegExp("of "+count+" "))
+      }
+      await inspect("Fish",192,["Numbers 11:5","Proverbs 30:20"])
+      await lab.locator("summary").first().click()
+      assert.equal(await lab.locator("details[open] li").count(),2)
+      await lab.evaluate(e=>e.scrollIntoView({block:"start"}))
+      await page.screenshot({path:path.join(root,"build","fish-"+width+".png")})
+      await separate.check()
+      await pairCount(113)
+      assert.match(await lab.locator("output").textContent(),/Numbers 11:5/)
+      await inspect("Mast",192,["Ezekiel 27:5","Ruth 1:13"])
+      assert.equal(await lab.locator("[lang=he]").first().textContent(),"ארז מלבנון לקחו לעשות")
+      await inspect("Flood",192,["Genesis 7:22","Esther 7:10"])
+      await inspect("River",23,["Ezekiel 47:5","Isaiah 33:21"])
+      const firstQuote = await lab.locator("[lang=he]").last().textContent()
+      await lab.getByRole("button",{name:"Next pair"}).click()
+      assert.deepEqual(await lab.locator(".passages b").allTextContents(),["Ezekiel 47:5","Isaiah 33:21"])
+      assert.notEqual(await lab.locator("[lang=he]").last().textContent(),firstQuote)
+      await lab.getByRole("button",{name:"Previous pair"}).click()
+      assert.equal(await lab.locator("[lang=he]").last().textContent(),firstQuote)
+      await separate.check()
+      await pairCount(6)
+      await inspect("Jonah",23,["Jonah 2:3","Psalm 39:3"])
+      assert.equal(await lab.locator(".passages a").last().textContent(),"Hebrew Psalm 40:3")
+      await scope.selectOption("new")
+      await pairCount(7)
+      await separate.check()
+      await pairCount(2)
+      await separate.uncheck()
+      await pairs.selectOption("0")
+      await lab.getByRole("button",{name:"Previous pair"}).click()
+      assert.equal(await pairs.inputValue(),"6")
+      await lab.getByRole("button",{name:"Next pair"}).click()
+      assert.equal(await pairs.inputValue(),"0")
+      await lab.getByRole("button",{name:"Next pair"}).focus()
+      await page.keyboard.press("Enter")
+      assert.equal(await pairs.inputValue(),"1")
+      // Test every Hebrew window, English text, supporting reading and source URL offline.
+      const inventory = await page.evaluate(()=>{
+        const d=JSON.parse(document.getElementById("crossing-data").textContent)
+        const lab=document.getElementById("crossings")
+        const all=(sel,node=lab)=>[...node.querySelectorAll(sel)]
+        const scope=lab.querySelector(".scope select"), menu=lab.querySelector(".turn select")
+        const pick=(select,i)=>{
+          select.selectedIndex=i
+          select.dispatchEvent(new Event("change"))
+        }
+        let total=0, proofs=0
+        for(const [index,name] of ["water","episode"].entries()) {
+          pick(scope,index)
+          const available=d.pairs.filter(p=>p.index===name)
+          if(available.length!==menu.length) throw Error("Incorrect list length")
+          for(let i=0;i<menu.length;i++) {
+            pick(menu,i)
+            const links=all(".passages a")
+            const found=available.findIndex(p=>[p.inside,p.outside].every((c,j)=>
+              links[j].href.endsWith("/"+d.bible+"/Quotations.lean#L"+d.citations[c].line)))
+            if(found===-1) throw Error("No unique pair for "+i)
+            const [pair]=available.splice(found,1)
+            const ends=[pair.inside,pair.outside].map(k=>d.citations[k])
+            const texts=all(".passages div")
+            for(let j=0;j<2;j++) {
+              const [en,he]=all("p",texts[j])
+              if(en.textContent!==d.verses[ends[j].refs[0]].text || he.textContent!==ends[j].words)
+                throw Error("Verse differs from the evidence")
+            }
+            const shared=Object.entries(pair.via)
+            const details=all("details")
+            if(shared.length!==details.length) throw Error("Missing proof")
+            for(const [k,block] of details.entries()) {
+              block.open=true
+              const [proof, sides]=shared[k]
+              if("Talmud."+block.querySelector("summary code").textContent!==proof ||
+                 !block.querySelector("a").href.endsWith("/"+d.talmud+"/VerifiedTalmud/"+proof.split(".")[1]+".lean"))
+                throw Error("Wrong Talmud link")
+              const names=sides.flat(), links=all("li a",block)
+              if(links.length!==names.length || links.some((link,k)=>link.title!==names[k] ||
+                link.textContent!==d.readings[names[k]].title ||
+                !link.href.endsWith("/"+d.bible+"/"+d.readings[names[k]].path))) throw Error("Wrong reading")
+              proofs++
+            }
+            if(document.documentElement.scrollWidth>innerWidth || lab.scrollWidth>lab.clientWidth+1)
+              throw Error("Overflow "+name+" "+i)
+            total++
+          }
+        }
+        return [total,proofs]
+      })
+      assert.deepEqual(inventory,[215,259])
+      await inspect("Fish",192,["Numbers 11:5","Proverbs 30:20"])
+      await lab.locator("summary").first().click()
+      for(let n=0;n<5;n++)await page.locator("#larger").click()
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      for(let n=0;n<5;n++)await page.locator("#smaller").click()
       assert.deepEqual(net,[])
       assert.deepEqual(errors,[])
       await page.close()

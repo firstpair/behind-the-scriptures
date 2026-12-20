@@ -10,11 +10,15 @@ Two short proofs about the area of the world used up every allowance we gave the
 
 [Begin with the prologue](book/00-the-lid.md)
 
+**The Bible in Lean** · [Begin the five new chapters](book/08a-the-fish.md) · [Why the Tanakh has 24 books](book/03-whole.md#the-book-small-enough-to-lose)
+
+How did a fish get filed between Asergadda and Ashan? Which Simon lives by the sea? Why does a discussion of a ship’s anchors quote Naomi on the road from Moab? Codex looks back on turning the 73 books of the Catholic Douay Bible into Lean and asks [a new question of the completed register](book/08e-seven-more.md#try-the-two-searches).
+
 Download the **[PDF](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.pdf)** · **[EPUB](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.epub)** · **[Offline HTML](https://github.com/firstpair/behind-the-scriptures/raw/refs/heads/main/editions/behind-the-scriptures.html)**
 
-Save the HTML file and open it in a browser to try the three switches in *What happened to the frogs?*, compare six experiments in *The two lions* and test the midnight rule in *A reader at the bench*.
+Open the saved HTML file in a browser. In *Seven more by asking for less* you can explore 192 pairs of quotations across the water index and repeat the search with just the ninety stories. You can also try the switches in *What happened to the frogs?*, compare six experiments in *The two lions* and test the midnight rule in *A reader at the bench*.
 
-This working edition tells the story of the Lean to AnTT conversion. The separate accounts of building the Talmud and Bible models in Lean will join it later. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
+This working edition joins the account of writing Verified Bible to the Lean to AnTT conversion story. The account of composing Verified Talmud will follow. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
 
 <br clear="all">
 
@@ -30,6 +34,11 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [What happened to the frogs?](book/06b-frogs.md)
 - [The machine in the next room](book/07-the-machines.md)
 - [The Bible changed while we were reading it](book/08-the-moving-book.md)
+- [The fish I filed under A](book/08a-the-fish.md)
+- [Two Simons at one address](book/08b-two-simons.md)
+- [Twenty fathoms, then fifteen](book/08c-soundings.md)
+- [Why a ship’s buyer needs Naomi](book/08d-naomi.md)
+- [Seven more by asking for less](book/08e-seven-more.md)
 - [Two Talmuds on the same desk](book/09-the-import.md)
 - [A proof in three small pieces](book/10-sixty.md)
 - [What kind of wrong?](book/11-diagnosis.md)
@@ -50,6 +59,6 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 
 ## For readers and contributors
 
-[Incident records and reproducible counts](evidence/README.md) · [Notes for the two Lean accounts](EDITORIAL.md) · [Building the editions](BUILD.md)
+[Incident records and reproducible counts](evidence/README.md) · [Editorial notes](EDITORIAL.md) · [Building the editions](BUILD.md)
 
 Run `python3 scripts/audit.py` for the self-contained examples. The evidence guide explains how to repeat the full comparison with local checkouts of the two proof collections.

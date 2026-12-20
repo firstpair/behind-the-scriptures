@@ -121,4 +121,4 @@ There is another risk in reporting savings. A change in a central catalogue can 
 
 At the end, we asked for much more than a terminal full of good news. We wanted one snapshot, one selection of named theorems, and one accepted batch for each name. We wanted the current Bible files to give us the same digest as the selection. We wanted a Git commit for the reader to fetch.
 
-Then we had to do the same work at the seam between the books. The new Talmud had become available. It was tempting to let the Bible borrow it.
+What on earth had kept the source moving? For the next five chapters we give the desk to Codex, who was putting the Bible into Lean. The first item to come out of the catalogue was an unexpected one.

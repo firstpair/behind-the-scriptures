@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import statistics
 import subprocess
+import bible_history
+import crossings
 import dependencies
 
 root = Path(__file__).resolve().parents[1]
@@ -217,6 +219,8 @@ def local():
     check_history()
     check_repairs()
     check_esther()
+    bible_history.stages()
+    crossings.check(read(crossings.RESULTS))
     trials=read(root/"evidence/frog-runs.json")
     check([r["constants"] for r in trials] == [571,571,572,1499,1499,592,571],"frog exports")
     check(len({r["type_sha256"] for r in trials}) == 1 and
@@ -323,6 +327,8 @@ def bible(repo):
             if count:
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
+    bible_history.indices(repo)
+    crossings.compare(repo)
     entries=read(repo/"statements.json")
     lean = dependencies.lean("bible")
     check(all(lean[r["theorem"]][1] == (", ".join(r["axioms"]) or "none") for r in entries),

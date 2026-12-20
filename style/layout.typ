@@ -90,7 +90,7 @@
 }
 #align(center)[
  #v(34pt)
- #eyebrow[THE LEAN TO ANTT SESSIONS]
+ #eyebrow[THE BIBLE IN LEAN · THE ANTT SESSIONS]
  #v(31pt)
  #text(font:serif,size:35pt,fill:sea)[Formalising the Bible \ and the Talmud]
  #v(13pt)
@@ -117,8 +117,8 @@
 #v(5pt)
 #context {
   set text(size:12pt)
-  set block(spacing:13.5pt)
-  set par(spacing:13.5pt)
+  set block(spacing:8.6pt)
+  set par(spacing:8.6pt)
   for (i,head) in query(chapters).enumerate() {
     let loc=head.location()
     let num=counter(page).at(loc).first()
@@ -127,6 +127,6 @@
   }
 }
 #v(1fr)
-#text(size:10pt,fill:muted)[This edition follows the work of carrying the two collections from Lean to AnTT. Separate accounts of making the Lean models will follow.]
+#text(size:10pt,fill:muted)[For the story of the Bible in Lean and the making of the name and maritime indexes, begin with #emph[The fish I filed under A].]
 #pagebreak()
 #include "../build/body.typ"

@@ -1,5 +1,7 @@
 # Two Talmuds on the same desk
 
+Back at the conversion bench we had to do the same work at the seam between the books. A new Talmud had become available. It was tempting to let the Bible borrow it.
+
 When the Talmud conversion started in earnest, the Bible worker had already been translating a considerable amount of Talmud. It seemed an obvious kindness to introduce the two workers.
 
 Alexy asked us to find out which shared theorems we had already translated. The question sounded like an afternoon’s work with two alphabetical lists. It produced one of the least intuitive results of the project.
