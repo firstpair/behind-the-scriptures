@@ -116,6 +116,13 @@
     "water_report_bytes": 570632979,
     "complete_report_bytes": 16080
   },
+  "judith": {
+    "batch": "supplement-Versions.Tables.BJdt",
+    "smallest": ["Bible.Concordance.two_ships", 1218492, 1991],
+    "largest": ["Bible.Psalter.quotation_at_passage", 858493032, 39138],
+    "reports": 50,
+    "target_reports_bytes": 11683035710
+  },
   "inactive_archives": {
     "distinct_backups": 654,
     "linked": 4438,

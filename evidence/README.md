@@ -118,6 +118,22 @@ The declaration counts in the exporter’s log describe Lean. The seven names ar
 
 We split the generated declaration before the line beginning `frogs `, fold runs of whitespace to a single space, and hash the printed type and proof separately. In `dreams` and `dreams-export-only` the two export files agree byte for byte. The two runs ask for different results. In the latter the only requested theorem is about frogs. The counts in the original collection still refer to its own 76-target batch, `arguments-Bible.NeighborsAndElders`. None of these workshop checks adds a target to that register.
 
+## The two lions
+
+The [six Esther trials](esther.json) use copies of the exact Lean sources. [The programme](../scripts/esther.py) checks four input digests before taking the three Psalm quotations, their verse definitions and the definition of `holds` from the Bible file. It imports the original Talmud module and asks for both of its theorems. This is an experiment on five selected results. It does not run the full Bible or modify a checkout.
+
+Use the pinned Lean, translator and checkers from the previous section. `BRIDGE_DIR` must contain `bin/lean-dump`, `bin/lean-to-antt` and `overrides.dump`. With the sources checked out as above and the Bible’s dependencies fetched, choose a new directory for the results.
+
+```sh
+ulimit -s unlimited
+python3 scripts/esther.py ../verifiedbible \
+  ../verifiedbible/.lake/packages/VerifiedTalmud /tmp/esther-trials
+```
+
+Compare `observations.json` in the new directory with the six records. The first pair must have identical exports and five identical reports. The next pair changes one word at a time, with a fresh copy of the original paragraph each time. The last pair adds a sixth theorem, `Workshop.turn`, for the narrator’s three words. Two experiments should stop with the recorded Lean errors. All the others require an empty omission list, a verdict from both kernels and an individual report for each requested name. These experiments belong to the book. They are excluded from the release counts.
+
+In [measurements.json](measurements.json) the entries for the two extremes of the Judith batch give a theorem name, the size of its report in bytes and the number of other items named by the checker.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

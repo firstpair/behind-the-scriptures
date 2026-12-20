@@ -66,7 +66,7 @@
 #show table.cell.where(y:0): set text(fill:white,weight:"semibold")
 #show table: it => {
   set text(font:sans, size:9pt, fill:ink)
-  set par(leading:3.5pt)
+  set par(leading:3.5pt,justify:false)
   it
 }
 #show figure.where(kind:table): set block(above:10pt,below:10pt)

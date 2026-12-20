@@ -20,11 +20,13 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | 1 Kings 14:15 | [The dry reed](02-the-lamb.md#a-reed-and-a-superfluous-instruction) |
 | 1 Chronicles 2:30–31 | [Appaim and Apphaim](01-magog.md#two-names-a-few-thousand-lines-apart) |
 | Tobit 5:17 and 6:1–3, Russian | [The dog, the tears and the Tigris](13-the-dog.md#where-the-dog-went) |
+| Psalm 22:2, 21–22, Hebrew | [The two animals at 21:21](13b-esther.md#a-visit-to-the-psalter) |
 | Psalm 151:1–7, Russian | [One brother is enough](13-the-dog.md#after-the-last-psalm) |
 | Song of Songs 1:1, Hebrew | [The separate heading](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Sirach 15:14–18 | [Fire and water](06b-frogs.md#the-choice-that-needed-no-choice) |
 | Sirach 31:1–6 | [The labourer and the clerk](06b-frogs.md#two-people-at-work) |
 | Ezekiel 1:14 | [A quotation and a biconditional](04-five-words.md#two-lights) |
+| Acts 27:2–6, 41 and 28:11 | [Two ships of Alexandria](13b-esther.md#two-ships-of-alexandria) |
 | Revelation 20:7–9 | [Whom does the index mean?](01-magog.md#can-the-computer-tell-us-whom-john-meant) |
 | Revelation 22:21 | [Looking one verse beyond the end](03-whole.md#the-trip-to-the-end-of-revelation) |
 
@@ -36,8 +38,10 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Bava Batra 2a:1 to 17a:7 | [The partners and the promise to return](16-return.md#the-partners) |
 | Bava Batra 123b:3–4 | [Seven men and six spellings](01-magog.md#seven-men-six-spellings) |
 | Bava Kamma 60b:2–3 | [Does the hour matter?](11-diagnosis.md#warnings-worth-listening-to) |
+| Bava Metzia 93b:15–19 | [The shepherd and the lion](13b-esther.md#him) |
 | Chagigah 13b:2 | [Two lights](04-five-words.md#two-lights) and [their translation cost](09-the-import.md#the-expensive-flash) |
 | Chullin 6b:5 and 7a:4–9 | [What the city can learn from a leaf](06-the-second-reading.md#the-reward-of-one-letter) |
+| Megillah 15b:7–8 | [The identity of a man](13b-esther.md#him) and [a correction between quotations](13b-esther.md#change-one-word) |
 | Moed Katan 16a:11 | [A proof hidden in another file](12-the-last-mile.md#a-man-called-adda-mari) |
 | Pesachim 94a:4–8 | [Two possible denominators](16-return.md#who-is-being-answered) |
 | Pesachim 94a:9 | [The pot lid](00-the-lid.md#a-kitchen-measure), [three refusals](10-sixty.md#a-record-of-three-refusals) and [the refutation](16-return.md#who-is-being-answered) |

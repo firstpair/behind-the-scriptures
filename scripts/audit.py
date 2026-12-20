@@ -186,9 +186,37 @@ def compare_reports(repo, book, idx):
             mod = path.removeprefix("sources/src/").removesuffix(".antt").replace("/",".")
             check(samples[name]["translated"] == ".".join([manifest["project"]["name"],mod,sym]),name)
 
+def check_esther():
+    trials = read(root/"evidence/esther.json")
+    check([r["trial"] for r in trials] == [
+        "original","comment","narrative","quotation","with_turn","changed_turn"
+    ], "six Esther experiments")
+    original, comment, narrative, quotation, turn, changed = trials
+    check(all(r["EstherInTheHouseOfIdols_accepted"] for r in trials), "both Esther results")
+    check([r["Quotations_accepted"] for r in trials] == [True,True,True,False,True,False],
+          "the two deliberate rejections")
+    check([r["extra_test"] for r in trials] == [False]*4+[True]*2, "extra proposition")
+    check(len({r["source_sha256"] for r in trials})==4 and
+          turn["source_sha256"]==original["source_sha256"] and
+          changed["source_sha256"]==narrative["source_sha256"], "Esther controls")
+    for k in ("export_sha256","report_sha256"):
+        check(original[k] == comment[k] != narrative[k], "effect of each edit on "+k)
+    names = set(original["report_sha256"])
+    check(len(names)==5 and set(narrative["report_sha256"])==names and
+          all(original["report_sha256"][n]!=narrative["report_sha256"][n] for n in names),
+          "a word outside the selected quotations changes all five reports")
+    check(set(turn["report_sha256"]) == names | {"Workshop.turn"}, "sixth theorem")
+    for r in (original,comment,narrative,turn):
+        check((r["declarations"],r["items_per_kernel"]) ==
+              ((273,4699) if r["extra_test"] else (272,4696)), r["trial"])
+    check(len(quotation["diagnostics"])==2 and "verse_Psa_22_22" in quotation["lean_message"]
+          and "is false" in changed["lean_message"], "damaged verse and damaged narrative")
+    print("Checked six trials with the two lions in Megillah.")
+
 def local():
     check_history()
     check_repairs()
+    check_esther()
     trials=read(root/"evidence/frog-runs.json")
     check([r["constants"] for r in trials] == [571,571,572,1499,1499,592,571],"frog exports")
     check(len({r["type_sha256"] for r in trials}) == 1 and
@@ -319,6 +347,12 @@ def bible(repo):
         check(proofs["Bible.Ruth."+n]=="theorem "+n+" "+change["body"],n)
         check(": Bool)" in proofs["Bible.Ruth."+change["former"]].splitlines()[0],change["former"])
     q=read(repo/"quotations.json")
+    esther = [r for r in q if "EstherInTheHouseOfIdols" in r["theorem"]]
+    check([(r["hebrew"],len(r["words"])) for r in esther] ==
+          [("Psa.22.2",4),("Psa.22.21",6),("Psa.22.22",3)], "Esther's Psalms")
+    check(all(r["source"]=="Megillah 15b:7–8" and r["links"]==[
+          "Talmud.EstherInTheHouseOfIdols.textualCase","Talmud.EstherInTheHouseOfIdols.consequence"
+          ] for r in esther), "Esther's Talmud references")
     check(len(q)==3472 and len({r["hebrew"] for r in q})==2422, "quotation records and addresses")
     check(sum("abbreviation" in r for r in q)==62,"abbreviations")
     links=[s for r in q for s in r["links"]]
