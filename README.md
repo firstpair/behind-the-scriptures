@@ -10,6 +10,12 @@ Two short proofs about the area of the world used up every allowance we gave the
 
 This working edition tells the story of the Lean to AnTT conversion. The separate accounts of building the Talmud and Bible models in Lean will join it later. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
 
+## Contents
+
+- [The last two](book/00-the-lid.md)
+- [The country and the son](book/01-magog.md)
+- [How many sheep did the rich man own?](book/02-the-lamb.md)
+
 ## The proof collections
 
 - [Verified Talmud](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18)

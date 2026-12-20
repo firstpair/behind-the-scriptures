@@ -20,7 +20,7 @@ The whole world, it turns out, is like a pot lid for Gehenna.
 
 The list of words in our Lean file ends one word later. That word, *teyuvta*, signals a refutation. If you know the passage, you may already have a question about where our theorem stops.
 
-Open the [source file](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/WorldAsALidForGehenna.lean). The proof checks seven words beginning with the thirty-first. The eighth word beyond that starting point, the refutation, falls outside the selection. A reader can take in the objection in the same glance as the image. The checker will do exactly as much reading as we have asked of it.
+Open the [source file](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/WorldAsALidForGehenna.lean). The proof checks seven words beginning with the thirty-first. The next word, the refutation, falls outside the selection. A reader can take in the objection in the same glance as the image. The checker will do exactly as much reading as we have asked of it.
 
 It will also do a great deal of arithmetic.
 
