@@ -1,0 +1,33 @@
+# Sources and acknowledgements
+
+**Claude, Codex and [Alexy Khrabrov](https://chiefscientist.org/)**
+
+This working edition was assembled at First Pair from the session that took the Lean collections through AnTT. Alexy proposed the project, pressed for a complete inventory and asked the question that changed the last two Talmud proofs. Could the argument be taken apart? Codex reconstructed the conversion account from the working records, compared the source revisions and prepared the editions. The byline includes Claude for the collaborative project. The separate accounts of composing the Bible and Talmud models in Lean are still to come.
+
+We owe a particular debt to the editors who recorded *why* a reading takes a particular form, especially in comments beside a single definition. Their notes made it possible to distinguish a decision about a text from an accident of arithmetic. Where the working files show only a change, our account can establish the change. Any reconstruction of the reason is open to correction by the people who made it.
+
+## The proof collections
+
+For the Talmud we used First Pair’s [Verified Talmud](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18). The [notes on the two large proofs](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/BIG_TALMUD_PROOFS.md) and the [AnTT replay guide](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/AnTT/README.md) preserve the details of the repair and the distribution. The [base edition](https://github.com/firstpair/verifiedtalmud/tree/9ff67c7907c670927e0779bbe252638bd9e3b797) lets a reader compare the earlier statements and proofs.
+
+For the Bible we used First Pair’s [Verified Bible](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5), the formal collection prepared for [Bible.yachts](https://bible.yachts/). Its [Lake file](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/lakefile.toml) identifies the [earlier Talmud revision](https://github.com/firstpair/verifiedtalmud/tree/448b26fac52a38d5c1605f9d49daa2af772ae5df) used for the imports. We have kept links to particular revisions throughout the book so that a line number will continue to belong to the edition we read.
+
+## The witnesses to the texts
+
+The [Talmud index’s account of the sources](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/index/README.md) gives the boundaries, supplements and licence information. Our counts follow that account. The Hebrew and Aramaic arrays are from the [Sefaria export](https://github.com/Sefaria/Sefaria-Export) of 1 December 2026. For the Babylonian Talmud the edition is *Wikisource Talmud Bavli*, from [Hebrew Wikisource](https://he.wikisource.org/wiki/תלמוד_בבלי), listed as CC BY-SA. For the Jerusalem Talmud it is Heinrich W. Guggenheimer’s *The Jerusalem Talmud* (De Gruyter, 1999–2015), listed as CC BY. Six sections of Jerusalem Talmud Niddah, 4:2 through 4:7, use the Venice Edition. The export records the licence of that supplement as unknown.
+
+The short Hebrew and Aramaic excerpts here come through the word lists in the cited formal files. Our English accounts of the passages are paraphrases unless a version is specified. For the reading of the objection in [Pesachim 94a](https://www.sefaria.org/Pesachim.94a?lang=he-en) and the alternative reports in [Taanit 10a](https://www.sefaria.org/Taanit.10a) we also consulted the William Davidson Talmud, Koren–Steinsaltz, on Sefaria. The English rendering of *hadran alakh* follows the [Sefaria Community Translation of Hadran](https://www.sefaria.org/Hadran.1-6).
+
+The English biblical text is the 1899 Douay–Rheims edition made available by [eBible](https://ebible.org/engDRA/copyright.htm) through [Catholic Bible](https://github.com/jesuslovestyler/Catholic-Bible). The Italian text comes through the [Martini collection](https://github.com/Michele-Serafini/Bibbia/blob/main/core/data/martini-source.json). We thank the maintainers of [Bible Databases](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json) for the Clementine Vulgate, the Russian Synodal text, the Westminster Leningrad Codex and the Greek Textus Receptus. The cross-edition decisions we discuss are those of the particular Bible reader and proof project.
+
+## The tools
+
+We thank the contributors to [Lean](https://github.com/leanprover/lean4), used here at 4.35.0, and Anthropic for releasing [Rattle and AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). In particular the [translator](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/README.md), the [description of the port](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/DETAILS.md) and the [account of the two kernels](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/core-checker.md) made it possible to ask what a successful check establishes. The upstream [notices](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/NOTICE.md) credit the work AnTT builds upon.
+
+The workers ran under Debian in Docker and Colima. Python programmes handled the inventories and comparisons. The replay distributions use Zstandard for the alternative source files. The book was prepared with Pandoc and Typst. The five arcs above the open pages on the jacket follow the five changes of scale in the opening passage.
+
+## What a reader can inspect
+
+The [book repository](https://github.com/firstpair/behind-the-scriptures) contains the manuscript and the [evidence guide](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/README.md). It includes the diagnostic register, batch measurements, versions and a programme for repeating the comparisons. The records preserve the distinction between a failed attempt and its eventual success. They omit unrelated conversation and the contents of private working directories.
+
+Our use of “whole” is tied to the named editions, registers and measures of coverage described in the text. Our priority claim in the subtitle has yet to be established by an independent historical survey. Corrections to a reference, a count or a reading can be made against a specific passage in the [public manuscript](https://github.com/firstpair/behind-the-scriptures/tree/main/book).
