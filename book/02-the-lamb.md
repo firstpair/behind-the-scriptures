@@ -10,6 +10,15 @@ In our working copy of the formalisation of 2 Samuel 12, an identifier for the r
 
 There was none.
 
+We were looking at dispatch 134. Go back one dispatch and the first lines of the very same file supply a number.
+
+```lean
+def richFlock : Nat := 1000
+def poorFlock : Nat := 1
+```
+
+The thousand we began this chapter with was the actual choice in the earlier book. Between the two snapshots the first definition had disappeared. The old sentence comparing the sizes of the two flocks was still there, word for word.
+
 ## The variable that got in
 
 The file did give a number for the poor flock. The first few words of Lean below are enough to define it. The rest is the proposition and proof as they stood in a working snapshot, spread over several lines.
@@ -41,7 +50,7 @@ Try the values zero, one and two. Subtraction on the natural numbers stops at ze
 
 A universally quantified version of the early statement would fail in the first two rows. Assigning the rich man a particular number larger than one would make the example work. Which verse would we cite for the choice of that number?
 
-The [later version](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelHouse.lean#L88) has an explicit parameter, `rich : Nat`, and an explicit assumption, `many : poorFlock < rich`. The theorem also names Nathan and David and takes the fact of the telling as a premise. It returns that fact together with three consequences of taking a lamb.
+At dispatch 135 the [later version](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelHouse.lean#L88) has an explicit parameter, `rich : Nat`, and an explicit assumption, `many : poorFlock < rich`. The theorem also names Nathan and David and takes the fact of the telling as a premise. It returns that fact together with three consequences of taking a lamb.
 
 - The poor man is left with zero.
 - Something would remain of the rich man’s flock.

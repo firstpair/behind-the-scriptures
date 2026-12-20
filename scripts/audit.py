@@ -44,7 +44,50 @@ def verify_batches(folder, names):
                 f"PASSED: {count} of {count} declarations; each kernel checked {items} items"),label)
     check(seen=={f.stem for f in (folder/"batches").glob("*.json")},"batch register")
 
+def check_history():
+    starts=ledger("snapshots")
+    check(len(starts)==run["starts"] and len({r["snapshot"]for r in starts})==run["distinct_snapshots"],"starts")
+    for field,reported in (("already_verified","already_verified"),("superseded","superseded"),
+                           ("discrepancies","register_disagreements")):
+        check(sum(int(x[field]) for x in starts)==run[reported],field)
+    diagnostics=Counter(d["snapshot"]for d in run["diagnostics"])
+    history=ledger("proof-comparison")
+    changed=ledger("statement-differences")
+    gaps=ledger("register")
+    warnings=ledger("warnings")
+    check(len(warnings)==96 and len({w["file"]for w in warnings})==86,"warning locations")
+    check(sum(w["file"].startswith("VerifiedTalmud/") for w in warnings)==93,"imported warnings")
+    kinds=Counter()
+    for w in warnings:
+        kinds[w["warning"].split(" ")[0]]+=int(w["occurrences"])
+    check(kinds=={"Variable":1321,"`simp`":13,"This":1},"warning counts")
+    check(sum(int(r["warnings"]) for r in starts)==sum(kinds.values()),"warnings by dispatch")
+    check(len(changed)==1935 and len({r["theorem"].rsplit(".",1)[0]for r in changed})==108,
+          "changed names")
+    counts=Counter(n for r in changed for n in r["starts"].split())
+    check(sum(counts.values())==16532 and counts.most_common(1)[0]==("138",350),"comparison totals")
+    check(sum(int(r["new_names"])==0 and int(r["same_name_new_statement"])>0 for r in history)==23,
+          "names alone")
+    check(len(gaps)==471 and len({r["module"]for r in gaps})==68,"register gaps")
+    check(len({(r["module"],n) for r in gaps for n in r["extra_theorems"].split()})==507,
+          "extra names")
+    check([(r["module"],int(r["start"]),r["registered"],r["source"]) for r in gaps if r["registered"]!="0"]
+          ==[("Bible.Ruth",i,"17","21")for i in range(56,63)],"Ruth intervals")
+    check(len(starts)==len(history),"history lengths")
+    for i,(s,h) in enumerate(zip(starts,history),1):
+        check(s["start"]==h["start"]==str(i) and h["registered"]==s["registered_arguments"],"dispatch")
+        check(int(s["source_diagnostics"])==diagnostics[s["snapshot"]],"diagnostics by start")
+        check(int(h["same_name_new_statement"])==counts[str(i)],"differences by start")
+        check(int(h["same_statement_new_proof"])==int(h["register_only"])==0,"register-only items")
+        gap=[r for r in gaps if r["start"]==s["start"]]
+        check(len(gap)==int(s["discrepancies"]),"gap tallies")
+        check(sum(len(r["extra_theorems"].split()) for r in gap)==int(h["new_names"])==
+              int(h["source"])-int(h["registered"]),"source and register counts")
+    check(history[-1]["source"]=="13539" and not counts[history[-1]["start"]],"last register")
+    check(data["bible_snapshot"].startswith(starts[-1]["snapshot"]),"last snapshot")
+
 def local():
+    check_history()
     check(len(run["diagnostics"]) == 17, "diagnostic count")
     records = run["diagnostics"]
     check(len({(r["file"],r["snapshot"]) for r in records}) == run["lean_invocation_failures"] == 16,
@@ -127,6 +170,18 @@ def bible(repo):
             if count:
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
+    entries=read(repo/"statements.json")
+    indexed={e["theorem"]:e["proof"]for e in entries}
+    proofs={}
+    for p in (repo/"Bible").glob("*.lean"):
+        for n,b in re.findall(r"^theorem (\w+) (.*?)(?=\n\n|\Z)",p.read_text(),re.S|re.M):
+            proofs["Bible."+p.stem+"."+n]="theorem "+n+" "+b
+    check(indexed==proofs and len(entries)==len(proofs)==13539,"printed argument declarations")
+    for change in read(root/"evidence/ruth.json")["moves"]:
+        n=change["later"]
+        check(hashlib.sha256(change["body"].encode()).hexdigest()==change["sha256"],n)
+        check(proofs["Bible.Ruth."+n]=="theorem "+n+" "+change["body"],n)
+        check(": Bool)" in proofs["Bible.Ruth."+change["former"]].splitlines()[0],change["former"])
     q=read(repo/"quotations.json")
     check(len(q)==3472 and len({r["hebrew"] for r in q})==2422, "quotation records and addresses")
     check(sum("abbreviation" in r for r in q)==62,"abbreviations")

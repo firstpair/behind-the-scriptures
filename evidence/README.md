@@ -38,3 +38,15 @@ Each row describes **one successful batch**. The timer starts before creating th
 The report size sums the uncompressed lengths of the individual targets’ text reports. Each includes the supporting definitions printed for that target. Two additional batch files, `eps_exists.txt` and `axioms.txt`, are excluded. The archive size is the byte length of the complete ZIP including other materials. The SHA-256 column identifies that original archive. The public collections distribute the source, verdicts and replay manifests. The raw ZIPs and the full statement dumps remain working records. The repository check can match the digest on a receipt to a published manifest. The original durations and file lengths are observations from that run.
 
 The tables use UTF-8, a header row and decimal seconds. The last column provides a key for matching the worker record to the published batch even when a storage location changes.
+
+## The moving register
+
+The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.
+
+- [Source ahead of register](register.csv) lists all 471 module comparisons in which the named selection differed, with the names found only in the source. These were temporary observations.
+- [Text comparison](proof-comparison.csv) counts the register’s Bible arguments at each start against the exact source declaration text in the matching archive. The source count excludes quotations and auxiliary registers. The script uses the register writer’s textual separation of a statement from its proof. This is a comparison of strings, including internal white space. A change need not be mathematically significant.
+- [Statement differences](statement-differences.csv) gives each affected name and the starts at which the printed statement differed. No name in the register was missing from the source at any of these starts. At the last start every full argument declaration matched.
+- [Four arguments in Ruth](ruth.json) preserves the text carried from four old names to four new ones between starts 55 and 56. The audit compares it with the public Lean source. The old register still had the earlier descriptions through start 62.
+- [Warning locations](warnings.csv) folds identical warning headers, including path, line and column. It covers the log of the main Bible follower, including the imported sources. Multiple observations of a warning can refer to one line of unchanged text.
+
+The editors can repeat the archive comparison using `python3 scripts/snapshots.py DIRECTORY`, with the original tar files named after the snapshot identifiers. A public checkout can check the derived tallies, the four matching proof bodies and the final text independently using the audit instructions above. The unpublished intermediate files are not recoverable from a Git commit or a digest.

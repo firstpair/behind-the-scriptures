@@ -1,0 +1,31 @@
+{
+  "description": "Each entry gives the text following the old Lean name, without the space separating name from arguments, up to the next blank line. It matches the text after the new name in the next dispatch. Compare with the current Bible/Ruth.lean file.",
+  "before": 55,
+  "after": 56,
+  "moves": [
+    {
+      "former": "knowledge",
+      "later": "fieldReport",
+      "body": "(owner worker : Talmud.Person)\n    (kin : Talmud.Person → Talmud.Person → Prop)\n    (came : Talmud.Person → Catalog.Entry → Prop)\n    (withOn : Talmud.Person → Talmud.Person → Catalog.Entry → Prop)\n    (field : owner = Catalog.boaz)\n    (gleaner : worker = Catalog.ruth)\n    (relation : kin Catalog.boaz Catalog.elimelech)\n    (fromTown : came Catalog.boaz Catalog.bethlehem)\n    (report : withOn Catalog.ruth Catalog.naomi Catalog.moab) :\n    kin owner Catalog.elimelech ∧ came owner Catalog.bethlehem ∧ withOn worker Catalog.naomi Catalog.moab ∧ worker ≠ owner := by\n  rw [field,gleaner]\n  exact ⟨relation,fromTown,report,by decide⟩",
+      "sha256": "24147bd3fc6cf4a01684f11e6c247b62f51149e768ddc2341de535d960a25c23"
+    },
+    {
+      "former": "priority",
+      "later": "nearerClaim",
+      "body": "(kin : Talmud.Person → Talmud.Person → Prop)\n    (rank : Talmud.Person → Talmud.Person → Nat)\n    (other : Talmud.Person)\n    (related : kin Catalog.boaz Catalog.ruth)\n    (first : kin other Catalog.ruth)\n    (nearer : rank other Catalog.ruth < rank Catalog.boaz Catalog.ruth) :\n    kin Catalog.boaz Catalog.ruth ∧ ¬ ∀ p, kin p Catalog.ruth → rank Catalog.boaz Catalog.ruth ≤ rank p Catalog.ruth := by\n  exact ⟨related, fun best => Nat.not_le_of_lt nearer (best other first)⟩",
+      "sha256": "a8e1042f37d05894237a67755c4212154d01fb4d3f7f8cbfc4ea243f99ca022a"
+    },
+    {
+      "former": "redeemer",
+      "later": "combinedOffer",
+      "body": "(takes : Talmud.Person → Talmud.Person → Catalog.Entry → Prop)\n    (accepts : Talmud.Person → Talmud.Person → Prop)\n    (near : Talmud.Person)\n    (first : accepts near Catalog.naomi)\n    (promise : ¬ takes near Catalog.ruth Catalog.moab → takes Catalog.boaz Catalog.ruth Catalog.moab)\n    (yields : ¬ takes near Catalog.ruth Catalog.moab) :\n    takes Catalog.boaz Catalog.ruth Catalog.moab ∧ ¬ (accepts near Catalog.naomi → takes near Catalog.ruth Catalog.moab) := by\n  exact ⟨promise yields,fun inference => yields (inference first)⟩",
+      "sha256": "86088773b69adebebca6fc7b30f3f756e435aef6e7035bbffd88bc24ecfff905"
+    },
+    {
+      "former": "witnesses",
+      "later": "publicTransfer",
+      "body": "(cession : Talmud.Person → Talmud.Person → Prop)\n    (buys : Talmud.Person → Talmud.Person → Talmud.Person → Prop)\n    (takes : Talmud.Person → Talmud.Person → Catalog.Entry → Prop)\n    (custom : cession Catalog.israel Catalog.boaz)\n    (title : ∀ p ∈ [Catalog.elimelech,Catalog.chilion,Catalog.mahlon], buys Catalog.boaz Catalog.naomi p) :\n    (cession Catalog.israel Catalog.boaz ∧ buys Catalog.boaz Catalog.naomi Catalog.elimelech ∧ buys Catalog.boaz Catalog.naomi Catalog.chilion ∧\n    buys Catalog.boaz Catalog.naomi Catalog.mahlon ∧ takes Catalog.boaz Catalog.ruth Catalog.moab) ↔ takes Catalog.boaz Catalog.ruth Catalog.moab := by\n  simp [custom, title Catalog.elimelech (by simp), title Catalog.chilion (by simp), title Catalog.mahlon (by simp)]",
+      "sha256": "e7520a221fff89630cb7c17f0ca663000a5789c14ef451fa2fc8074b8d5eeb21"
+    }
+  ]
+}

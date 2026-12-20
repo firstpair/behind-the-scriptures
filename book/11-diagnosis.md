@@ -31,6 +31,12 @@ There is even a little hazard in counting the messages. Search the log for the e
 
 ## Warnings worth listening to
 
+The same follower recorded 1,335 warning lines from Lean with file and line addresses. Fold together occurrences with the same file, line, column and first line of the message and there are 96 left, in 86 files. That folding rule has its own hazards. A single addition at the top of a file can move an old warning to a new line. We kept the original counts beside the folded ones.
+
+Of the 1,335 messages, 1,321 concerned names that were never explicitly referenced. Thirteen reported that the simplifier already closed the goal. One reported an unused argument to the simplifier. These were warnings. The command left over after the rewrite in the reed proof had been an error. A suggestion to shorten a proof can sound very much like an explanation of why it failed.
+
+It would have been easy to blame the Bible’s authors for all the noise. Of the 96 distinct locations in this particular run, 93 were in Talmud files we were compiling as dependencies. The other three were in *Beyond Jordan*, *Hosea Houses* and *Nile Decree*.
+
 One warning said a variable called `daytime` was never explicitly referenced. At first reading it sounded like an excellent candidate for removal.
 
 The [passage model](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/PlagueInTheCityGatherYourFeet.lean) concerns an argument in Bava Kamma 60b over whether a distinction between day and night survives a second citation. The model has two switches. It defines the output in terms of the first switch alone. Then it proves a statement about that output for either value of the second switch.
