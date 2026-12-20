@@ -21,6 +21,8 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [Reading the same proof twice](book/06-the-second-reading.md)
 - [The machine in the next room](book/07-the-machines.md)
 - [The Bible changed while we were reading it](book/08-the-moving-book.md)
+- [Two Talmuds on the same desk](book/09-the-import.md)
+- [A proof in three small pieces](book/10-sixty.md)
 
 ## The proof collections
 
