@@ -23,6 +23,8 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [The Bible changed while we were reading it](book/08-the-moving-book.md)
 - [Two Talmuds on the same desk](book/09-the-import.md)
 - [A proof in three small pieces](book/10-sixty.md)
+- [What kind of wrong?](book/11-diagnosis.md)
+- [The proof behind the link](book/12-the-last-mile.md)
 
 ## The proof collections
 
