@@ -41,6 +41,16 @@ const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).
       await page.screenshot({path:path.join(root,"build","test-"+width+".png")})
       await control.uncheck()
       assert.equal(await pencil.locator(".changed").count(),0)
+      const lamps = page.locator(".frogs input")
+      const answers = page.locator(".frogs .windows b")
+      assert.deepEqual(await answers.allTextContents(), ["No","Yes"])
+      await page.locator(".frogs").scrollIntoViewIfNeeded()
+      await page.screenshot({path:path.join(root,"build","river-"+width+".png")})
+      for (let mask=0;mask<8;mask++) {
+        for (let i=0;i<3;i++) await lamps.nth(i).setChecked(Boolean(mask & (1<<i)))
+        assert.deepEqual(await answers.allTextContents(), [mask&3 ? "Yes":"No",mask ? "Yes":"No"])
+        assert.match(await page.locator(".frogs output").textContent(),mask&3 ? /Six settings/:/Only one/)
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       assert.deepEqual(net,[])
       assert.deepEqual(errors,[])

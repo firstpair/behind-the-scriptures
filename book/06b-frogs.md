@@ -16,6 +16,8 @@ We have three lamps on a panel. A lamp is lit if there are frogs in the place na
 
 We want a little instrument with two windows. In one we display the answer to “Are there frogs in the houses or among the people?” In the other we display the answer to “Are there frogs anywhere on this panel?”
 
+Put the switches behind the panel and show a friend only the windows. Can your friend tell whether there are frogs in the river? With *no* and *yes* showing, there is only one possible setting. Now switch on the lamp for houses. Both windows say *yes*. You can empty the river and fill it again without your friend noticing a thing. In fact six of the eight possible settings give that same pair of answers.
+
 Here is the instrument in Lean. A pair of upright strokes means *or*.
 
 ```lean

@@ -65,7 +65,9 @@ python3 scripts/dependencies.py --compare --book talmud
 lean -j1 -E hasSorry evidence/Frogs.lean
 ```
 
-The third command runs both proofs on the identical proposition. It needs no project imports. For the full sets of printed names, run [lean-axioms.py](../scripts/lean-axioms.py) with the matching compiled Lean modules available. Here is a short check in the Talmud project.
+The third command runs both proofs on the identical proposition. It also checks the two new results about the switches in the browser edition. The file needs no project imports. The two new results belong to the book and are excluded from the Bible inventory.
+
+For the full sets of printed names, run [lean-axioms.py](../scripts/lean-axioms.py) with the matching compiled Lean modules available. Here is a short check in the Talmud project.
 
 ```sh
 book=$PWD

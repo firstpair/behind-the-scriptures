@@ -20,4 +20,18 @@ theorem frogsByCases (houses people channel : Bool) (hh : houses = false)
 #print axioms frogsByCases
 #print axioms funext
 
+-- In our extension, a reader can see the two answers but not the three switches.
+def windows (houses people channel : Bool) : Bool × Bool :=
+  (houses || people, houses || people || channel)
+
+theorem sameReading (houses people : Bool) :
+    windows houses people true = windows houses people false ↔
+    (houses || people) = true := by
+  cases houses <;> cases people <;> decide
+
+theorem relief (houses people channel : Bool) :
+    windows houses people channel = (false, true) ↔
+    houses = false ∧ people = false ∧ channel = true := by
+  cases houses <;> cases people <;> cases channel <;> decide
+
 end Workshop

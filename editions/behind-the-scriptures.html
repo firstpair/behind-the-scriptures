@@ -70,6 +70,19 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 .exercise label{display:flex;align-items:center;gap:.55em;font-weight:600;cursor:pointer}
 .exercise input{width:1.1em;height:1.1em;accent-color:#135158;flex:none}
 .exercise output{display:block;color:#324f4e;margin-top:.45em}
+.frogs{margin:1.7em 0;min-inline-size:0;padding:1.1em 1.1em .8em;background:#f9fcfa}
+.frogs legend{padding:0 .45em;color:#7c3d1d;font-weight:650;letter-spacing:.015em}
+.frogs .switches,.frogs .windows{display:flex;gap:.55em;flex-wrap:wrap}
+.frogs label{flex:1 1 6em;position:relative}
+.frogs input{position:absolute;opacity:0}
+.frogs span{flex:1;display:flex;align-items:center;justify-content:center;gap:.45em;padding:.65em .35em;border:1px solid #9cb4ae;background:white;font-size:.93em;color:#234041}
+.frogs span:before{content:"";width:.75em;height:.75em;border:1.5px solid currentColor;border-radius:100%}
+.frogs input:checked+span{background:#154a4f;color:white;border-color:#154a4f}
+.frogs input:checked+span:before{background:#f9bb72;border-color:#f9bb72;box-shadow:0 0 9px #ffc27877}
+.frogs input:focus-visible+span{outline:3px solid #ac5322;outline-offset:2px}
+.frogs .windows{margin:1em 0 .75em}
+.frogs .windows div{flex:1 1 8em;display:flex;flex-direction:column;justify-content:space-between;background:#e7f0eb;text-align:center;color:#27504d;padding:.65em .3em;font-size:.9em}
+.frogs .windows b{font:1.7em/1.4 Georgia,serif}
 #backdrop{display:none}
 @media(max-width:930px){
  main{margin:0}
@@ -850,6 +863,7 @@ fun _ =&gt; (YehudaAndYoseOnTwoVisions.textualCase).2</code></pre>
 <p>In <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/Nile.lean#L35">Exodus 8</a>, Pharaoh has an urgent interest in the departure of the frogs. Moses can promise him an end to the plague and still leave frogs in the river. There is a respectable logical problem here about what it means for something to be gone.</p>
 <p>We have three lamps on a panel. A lamp is lit if there are frogs in the place named underneath it. The labels are <em>houses</em>, <em>people</em>, <em>channel</em>. Put out the first two lamps. Leave the third lit.</p>
 <p>We want a little instrument with two windows. In one we display the answer to “Are there frogs in the houses or among the people?” In the other we display the answer to “Are there frogs anywhere on this panel?”</p>
+<p>Put the switches behind the panel and show a friend only the windows. Can your friend tell whether there are frogs in the river? With <em>no</em> and <em>yes</em> showing, there is only one possible setting. Now switch on the lamp for houses. Both windows say <em>yes</em>. You can empty the river and fill it again without your friend noticing a thing. In fact six of the eight possible settings give that same pair of answers.</p>
 <p>Here is the instrument in Lean. A pair of upright strokes means <em>or</em>.</p>
 <pre class="lean"><code>theorem frogs (houses people channel : Bool)
     (hh : houses = false) (hp : people = false)
@@ -2147,6 +2161,43 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
   addEventListener("scroll",refresh,{passive:true})
   addEventListener("resize",refresh)
   addEventListener("load",refresh)
+  const frogProof = document.querySelector("#an-exception-for-the-river pre")
+  if (frogProof) {
+    const panel = document.createElement("fieldset")
+    panel.className = "exercise frogs"
+    panel.innerHTML = `
+      <legend>Where are the frogs?</legend>
+      <div class="switches">
+        <label><input type="checkbox"><span>Houses</span></label>
+        <label><input type="checkbox"><span>People</span></label>
+        <label><input type="checkbox" checked><span>Channel</span></label>
+      </div>
+      <div class="windows" aria-live="polite" aria-atomic="true">
+        <div>Houses or people<b></b></div>
+        <div>Anywhere<b></b></div>
+      </div>
+      <output aria-live="polite"></output>
+    `
+    frogProof.previousElementSibling.before(panel)
+    const switches = [...panel.querySelectorAll("input")]
+    const windows = [...panel.querySelectorAll(".windows b")]
+    const change = () => {
+      const [houses, people, channel] = switches.map(s => s.checked)
+      const local = houses || people
+      const anywhere = local || channel
+      windows[0].textContent = local ? "Yes" : "No"
+      windows[1].textContent = anywhere ? "Yes" : "No"
+      const clue = local
+        ? "Six settings give these answers. Try changing only the channel."
+        : channel
+          ? "Only one setting works. The frogs must be in the river."
+          : "Only one setting works. All three lamps must be out."
+      panel.querySelector("output").textContent = clue
+      refresh()
+    }
+    panel.addEventListener("change", change)
+    change()
+  }
   const pencil = document.querySelector("#the-pencil table")
   if (pencil) {
     const cells = [...pencil.tBodies[0].rows].slice(1).map((r,i) => r.cells[i+1])

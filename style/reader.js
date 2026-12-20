@@ -56,6 +56,43 @@
   addEventListener("scroll",refresh,{passive:true})
   addEventListener("resize",refresh)
   addEventListener("load",refresh)
+  const frogProof = document.querySelector("#an-exception-for-the-river pre")
+  if (frogProof) {
+    const panel = document.createElement("fieldset")
+    panel.className = "exercise frogs"
+    panel.innerHTML = `
+      <legend>Where are the frogs?</legend>
+      <div class="switches">
+        <label><input type="checkbox"><span>Houses</span></label>
+        <label><input type="checkbox"><span>People</span></label>
+        <label><input type="checkbox" checked><span>Channel</span></label>
+      </div>
+      <div class="windows" aria-live="polite" aria-atomic="true">
+        <div>Houses or people<b></b></div>
+        <div>Anywhere<b></b></div>
+      </div>
+      <output aria-live="polite"></output>
+    `
+    frogProof.previousElementSibling.before(panel)
+    const switches = [...panel.querySelectorAll("input")]
+    const windows = [...panel.querySelectorAll(".windows b")]
+    const change = () => {
+      const [houses, people, channel] = switches.map(s => s.checked)
+      const local = houses || people
+      const anywhere = local || channel
+      windows[0].textContent = local ? "Yes" : "No"
+      windows[1].textContent = anywhere ? "Yes" : "No"
+      const clue = local
+        ? "Six settings give these answers. Try changing only the channel."
+        : channel
+          ? "Only one setting works. The frogs must be in the river."
+          : "Only one setting works. All three lamps must be out."
+      panel.querySelector("output").textContent = clue
+      refresh()
+    }
+    panel.addEventListener("change", change)
+    change()
+  }
   const pencil = document.querySelector("#the-pencil table")
   if (pencil) {
     const cells = [...pencil.tBodies[0].rows].slice(1).map((r,i) => r.cells[i+1])
