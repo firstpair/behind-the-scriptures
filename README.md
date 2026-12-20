@@ -19,6 +19,8 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [Five words of lightning](book/04-five-words.md)
 - [The theorem that missed its train](book/05-night.md)
 - [Reading the same proof twice](book/06-the-second-reading.md)
+- [The machine in the next room](book/07-the-machines.md)
+- [The Bible changed while we were reading it](book/08-the-moving-book.md)
 
 ## The proof collections
 
