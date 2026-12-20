@@ -89,6 +89,9 @@ def check_history():
 
 def check_reports(book, files, expected):
     batches = {r["batch"]:r for f in files for r in ledger(f)}
+    lean = dependencies.lean(book)
+    categories = Counter()
+    disappeared = set()
     replays = {r["theorem"]:r for r in read(root/"evidence/replays.json")
                if r["batch"] in batches}
     names = set()
@@ -97,6 +100,13 @@ def check_reports(book, files, expected):
         name, group = row["theorem"], row["batch"]
         check(name not in names and group in batches, name)
         names.add(name)
+        module, lean_ax = lean[name]
+        if book == "talmud" or module.startswith("Bible."):
+            categories[lean_ax == "none", row["axioms"] == "none"] += 1
+            if lean_ax == "none" and row["axioms"] != "none":
+                check(row["axioms"] == '"Prim.Axiom.lem"', name)
+            if lean_ax != "none" and row["axioms"] == "none":
+                disappeared.add(name)
         limit = int(batches[group]["items_per_kernel"])
         check(0 <= row["native_items"] <= row["other_items"]+1 <= limit, name)
         counts[group] += 1
@@ -109,6 +119,16 @@ def check_reports(book, files, expected):
             check(limit == sample["items_per_kernel"] and
                   row["native_items"] <= sample["batch_native_items"] <= limit, name)
     check(not replays and ax == expected, f"{book} dependency totals {ax}")
+    check(names == lean.keys(), book+" matching Lean and AnTT names")
+    if book == "bible":
+        check(categories == {(True, True):1056, (True, False):6711,
+                             (False, True):3, (False, False):5769}, "Bible axiom comparison")
+        check(disappeared == {"Bible.Nile.frogs", "Bible.SirachChoices.choice",
+                              "Bible.SirachNeighbours.twoWorkers"}, "three examples")
+    else:
+        check(categories == {(True, True):2, (True, False):55377, (False, False):52711},
+              "Talmud axiom comparison")
+        check(lean["Talmud.Shema.onTime_mono"][1] == "none", "evening rule in Lean")
     check(counts == {k:int(v["targets"]) for k,v in batches.items()}, book+" report counts")
     check(sizes == {k:int(v["target_reports_bytes"]) for k,v in batches.items()}, book+" report sizes")
     if book == "talmud":
@@ -222,6 +242,12 @@ def bible(repo):
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
     entries=read(repo/"statements.json")
+    lean = dependencies.lean("bible")
+    check(all(lean[r["theorem"]][1] == (", ".join(r["axioms"]) or "none") for r in entries),
+          "Lean axiom reports in the Bible argument register")
+    first_proof = (root/"evidence/Frogs.lean").read_text().split("namespace Workshop\n")[1]
+    check(first_proof.split("theorem frogsByCases")[0].strip() in (repo/"Bible/Nile.lean").read_text(),
+          "first proof about frogs")
     indexed={e["theorem"]:e["proof"]for e in entries}
     proofs={}
     for p in (repo/"Bible").glob("*.lean"):

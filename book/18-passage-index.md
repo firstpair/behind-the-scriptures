@@ -8,6 +8,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | --- | --- |
 | Genesis 10:2 and Ezekiel 38:2 | [A son and a country called Magog](01-magog.md#what-was-on-the-cards) |
 | Genesis 49:32, Hebrew | [Eight words with no direct parallel](13-the-dog.md#the-difference-between-nothing-and-nothing) |
+| Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |
 | Numbers 13:6 and 1 Chronicles 5:14 | [Two entries for the printed name Huri](01-magog.md#two-names-a-few-thousand-lines-apart) |
 | Ruth 2–4 | [A proof moved to another name](08-the-moving-book.md#what-came-late-to-the-gate) |
@@ -20,6 +21,8 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Tobit 5:17 and 6:1–3, Russian | [The dog, the tears and the Tigris](13-the-dog.md#where-the-dog-went) |
 | Psalm 151:1–7, Russian | [One brother is enough](13-the-dog.md#after-the-last-psalm) |
 | Song of Songs 1:1, Hebrew | [The separate heading](13-the-dog.md#the-difference-between-nothing-and-nothing) |
+| Sirach 15:14–18 | [Fire and water](06b-frogs.md#the-choice-that-needed-no-choice) |
+| Sirach 31:1–6 | [The labourer and the clerk](06b-frogs.md#two-people-at-work) |
 | Ezekiel 1:14 | [A quotation and a biconditional](04-five-words.md#two-lights) |
 | Revelation 20:7–9 | [Whom does the index mean?](01-magog.md#can-the-computer-tell-us-whom-john-meant) |
 | Revelation 22:21 | [Looking one verse beyond the end](03-whole.md#the-trip-to-the-end-of-revelation) |
@@ -28,7 +31,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 
 | Passage | Question in the book |
 | --- | --- |
-| Mishnah Berakhot 1:1 | [A missing theorem](05-night.md#the-missing-address) and [a test at midnight](15-a-readers-bench.md#the-pencil) |
+| Mishnah Berakhot 1:1 | [A missing theorem](05-night.md#the-missing-address), [the meaning of every](06b-frogs.md#the-traffic-in-the-other-direction) and [a test at midnight](15-a-readers-bench.md#the-pencil) |
 | Bava Batra 2a:1 to 17a:7 | [The partners and the promise to return](16-return.md#the-partners) |
 | Bava Batra 123b:3–4 | [Seven men and six spellings](01-magog.md#seven-men-six-spellings) |
 | Bava Kamma 60b:2–3 | [Does the hour matter?](11-diagnosis.md#warnings-worth-listening-to) |

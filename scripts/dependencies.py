@@ -23,6 +23,28 @@ def rows(book):
             yield row
 
 
+def lean(book):
+    table = {}
+    with gzip.open(EVIDENCE / (book + '-lean.csv.gz'), 'rt',
+                   encoding='utf-8', newline='') as f:
+        for row in csv.DictReader(f):
+            name = row['theorem']
+            if name in table:
+                raise ValueError(name)
+            table[name] = (row['module'], row['lean_axioms'])
+    return table
+
+
+def compare(book, entries, arguments=False):
+    index = lean(book)
+    result = Counter()
+    for row in entries:
+        module, axioms = index[row['theorem']]
+        if not arguments or module.startswith('Bible.'):
+            result[axioms, row['axioms']] += 1
+    return result
+
+
 def counts(entries):
     return Counter((r['axioms'], r['native_items'] == 0) for r in entries)
 
@@ -44,17 +66,31 @@ def main():
     parser.add_argument('names', nargs='*', help='Exact theorem names')
     parser.add_argument('--book', choices=['talmud', 'bible'])
     parser.add_argument('--order', choices=FIELDS[2:5], help='Show the ten largest values in this column')
+    parser.add_argument('--compare', action='store_true', help='Compare reported Lean and AnTT axiom lists')
+    parser.add_argument('--arguments', action='store_true', help='Only the Bible argument modules')
     a = parser.parse_args()
+    if a.arguments:
+        if a.book == 'talmud':
+            parser.error('The Bible argument subset requires --book bible.')
+        a.book = 'bible'
     missing = set(a.names)
     for book in [a.book] if a.book else ['talmud', 'bible']:
         records = list(rows(book))
+        if a.arguments:
+            lookup = lean(book)
+            records = [r for r in records if lookup[r['theorem']][0].startswith('Bible.')]
         if a.names:
             records = [r for r in records if r['theorem'] in missing]
             missing.difference_update(r['theorem'] for r in records)
         if a.order:
             records.sort(key=lambda r: -r[a.order])
             records = records[:10]
-        if a.order or a.names:
+        if a.compare:
+            print(book.title(), '·', len(records), 'matches')
+            print(f"{'Lean':42} {'AnTT':45} {'Count':>7}")
+            for (source, target), n in sorted(compare(book, records).items()):
+                print(f"{source:42} {target:45} {n:>7,}")
+        elif a.order or a.names:
             for record in records:
                 print('   '.join(f"{k}={v}" for k, v in record.items()))
         else:

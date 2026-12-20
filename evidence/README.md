@@ -55,6 +55,29 @@ The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637
 
 The self-contained audit compares every batch’s target count and total report length with the individual rows. With the source checkouts, it compares target names, batch assignments and axiom lists against the released maps. To repeat the original extraction in the workshop, point [read-reports.py](../scripts/read-reports.py) at the directories of verified batches. It checks the ZIP digests and omissions, reads each statement to its end and compares the printed axioms with the structured report. We sort the resulting rows by name and compress the CSV with gzip.
 
+## Lean and AnTT by name
+
+The [Lean Talmud table](talmud-lean.csv.gz) and [Lean Bible table](bible-lean.csv.gz) come from a separate reading with Lean 4.35.0 and `#print axioms`. Each row identifies a theorem, the module imported to make it available, and its printed list, with line wrapping removed. We used the revised pot-lid module for both of its targets. The Bible argument comparison in [What happened to the frogs?](../book/06b-frogs.md) uses just the 13,539 arguments from the modules under `Bible.`, excluding the separate `Quotations`, `Canon` and `Register` jobs.
+
+```sh
+python3 scripts/dependencies.py --compare --arguments
+python3 scripts/dependencies.py --compare --book talmud
+lean -j1 -E hasSorry evidence/Frogs.lean
+```
+
+The third command runs both proofs on the identical proposition. It needs no project imports. For the full sets of printed names, run [lean-axioms.py](../scripts/lean-axioms.py) with the matching compiled Lean modules available. Here is a short check in the Talmud project.
+
+```sh
+book=$PWD
+cd ../verifiedtalmud
+lake env python3 "$book/scripts/lean-axioms.py" \
+  "$book/evidence/talmud-lean.csv.gz" --only VerifiedTalmud.Shema
+```
+
+For the complete table, leave out `--only` and compare the results by theorem name. Run the Bible check separately, with the Talmud revision pinned in that project. A theorem can mention another publication through an import. The tables report its own list in the project where it was checked.
+
+To follow the route through the evening rule, extract its batch as in [A reader at the bench](../book/15-a-readers-bench.md). In that batch `src/Init/Prelude.antt` has digest `2904004b1ef192e69c46bf90f3e7415ed620f1bd57b459725e76449ebdeb0f3d`. Follow the definition of `inst_le_nat` at line 501 back to `Nat-Leᵖ` at line 21. Then read `src/Base/Logic.antt` at line 22 and `src/Base/Prop.antt` at lines 32–34. Another batch’s prelude can put these definitions on different lines.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.
