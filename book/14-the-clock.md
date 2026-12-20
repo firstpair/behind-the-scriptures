@@ -1,0 +1,83 @@
+# How much longer?
+
+When we asked for an actual estimate of the time left, the Bible worker had a remarkably convincing wrong answer available.
+
+Here is a little of its diary. The time starts with the launch of the final main run. All three rows concern exactly the same snapshot. The job had seven worker slots. Some of the other work on the machine was running at the same time.
+
+| Seconds elapsed | Targets through | Still to come |
+| ---: | ---: | ---: |
+| 4,690 | 17,314 | 60 |
+| 5,324 | 17,326 | 48 |
+| 6,314 | 17,374 | 0 |
+
+Cover the last two rows with your hand. We have averaged a little under four results a second. Divide 60 by that rate. We should be done in sixteen seconds.
+
+Lift your hand.
+
+Twenty-seven minutes and four seconds.
+
+For the last quarter of the run, a monitor rounding to whole percentages could have displayed 100 per cent. In the other corner of the same display there could have been a perfectly accurate report of zero batches remaining in the queue. The two that still had to finish had already left it.
+
+## The question that weighs half a gigabyte
+
+Of the 164 successful batches in that run, 137 handled the 13,539 arguments. For these batches the middle time was 33 seconds. The slowest took 153.1 seconds. The entire collection of 3,472 quotations went through together in a batch that took 2,044.9 seconds.
+
+The last 48 names took 4,166.6 seconds in their own batch, much of it overlapping the other work. The batch was named after the Book of Wisdom. It also contained Zechariah, Zephaniah, two indexes and the register. How much of the delay can we blame on Wisdom?
+
+We know better than to try to answer that question from the name of a batch. Look at the sizes of the individual statements it printed.
+
+| Target, shortened | Bytes in its report |
+| --- | ---: |
+| Canon.book_complete | 16,080 |
+| Register.water_name_witness | 570,632,979 |
+
+The first and the last in order of size sit in the same archive. The report for a single question about water occupied more space than the sixty smallest argument archives put together.
+
+Here is [the question about water](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Register.lean#L183). You have chosen a catalogue key, a water topic and a verse. When should a joint search return the verse?
+
+One requirement is that the verse belongs to the topic. There are several ways to meet the other requirement. We may have a reading with a proof that uses the key at this address. The entry can also be supported by what is printed in the verse or by the title evidence recognised by the index. In the formal statement you can see the alternatives separated by two little signs shaped like a V.
+
+Consider what we have undertaken to supply if we print that statement *and everything its terms refer to*. We have named a library. The word “library” on this page costs us seven letters. Following a definition of the library in full will cost us rather more. Then we ask another question that mentions the same library and pay for it all over again.
+
+The 48 individual reports occupied 15,141,966,419 bytes. The archive, which included other files as well, occupied 1,450,848,932 bytes after compression. A person can read the proposition in four lines of Lean. A person would need a fairly particular reason for opening its complete report in a text editor.
+
+That is one measurement of the cost of making an answer inspectable. File size cannot tell us how long the kernel spent checking a proof. In this run we had already seen a single *translation* take over twelve minutes, before anyone could start checking the finished collection of declarations. There were several places to spend the time.
+
+## The fastest of the slow proofs
+
+We took the surviving receipts for the Talmud and sorted them by duration. It was a little like looking for the last finisher in a race after the field had left the stadium.
+
+| Accepted batch | Targets | Seconds |
+| --- | ---: | ---: |
+| ChapterEndingsBavaBatra | 96 | 143.5 |
+| ChapterEndingsKetubot | 90 | 137.9 |
+| ChapterEndingsSanhedrin | 99 | 132.6 |
+| WorldAsALidForGehenna, with the lemmas | 2 | 7.0 |
+
+The first three were the longest successful batches. The last line was the **shortest** of all 2,104. The median took 35.2 seconds.
+
+If the only record we had kept were the success table, the world and the pot lid would look like an almost absurdly easy problem. The 308 seconds, 559 seconds and 913 seconds in the refusal log would have vanished. So would the work of separating the two results, inspecting what was left out, reading the source again and finding a different proof.
+
+For anyone keeping a record of a long formalisation, we have a suggestion. Keep a place for attempts which did not produce an archive. Otherwise repairs to your worst problems will steadily remove the evidence of what made them difficult.
+
+We also owe a small debt to the names at the top of this table. Had we stopped after looking up the quickest proof, we might never have thought to open a file about the ends of chapters.
+
+## Keeping a receipt
+
+When the source of the Bible was moving, we had good reason to be generous with the copies of a successful archive. A new edition might use an old batch if the entire test for reuse succeeded. We could let each edition have its own directory, and its own receipt saying how the archive had got there.
+
+We had equally good reason to be very careful when the disk started filling up. Two receipts can have the same target name and refer to different proofs. Two archives of the same length can disagree. Even two archives containing proofs of the same statement might be useful to someone wanting to try a different proof.
+
+For the older snapshots we grouped the files by digest. We kept an independent copy of each of 654 archives that had duplicates, and checked those copies after they arrived on the Mac. We compared the old files *byte by byte* as well. In the worker we made the matching file names point to a common set of bytes. This is the operation called making a hard link. The snapshots keep their addresses. Treating the archives as immutable matters. Someone writing to one of the linked files in place would change what the other names mean.
+
+The operation covered 4,438 redundant copies and recovered 31,374,535,047 bytes. We had taken the live edition out of consideration altogether. The coincidence with the 4,438 reuse messages was satisfying. It was the byte comparisons that gave us leave to do it.
+
+## An honest clock
+
+A progress report became much more useful when we began to say what was still on the desks. How many Lean modules were ready? Which batches had been dispatched? Was the work in translation, in the two checks, in writing the statements, or in compressing and copying them? Had the Mac read the archive and agreed about its contents?
+
+Three workers were already on the extra selection while the main run was finishing. They had their own list of 1,851 names. We could use spare capacity to build some of the Lean modules they would want later. The receiving worker still checked the source digest, the imported objects and the compiler version before using one. This shortened a queue without changing what would count as an answer.
+
+We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.
+
+One should always ask which clock finished. In our case one should also ask which Bible.

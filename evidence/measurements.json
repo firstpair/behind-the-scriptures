@@ -8,21 +8,117 @@
   "bible_lean": "47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5",
   "bible_snapshot": "56f80f11d901674e55538594695637db2ef06aa7ae38a66db8eb9c9e8ba035cb",
   "talmud_imported_by_bible": "448b26fac52a38d5c1605f9d49daa2af772ae5df",
-  "smoke": {"targets":17,"kept":279,"items_per_kernel":4715,"seconds":15.3},
+  "smoke": {
+    "targets": 17,
+    "kept": 279,
+    "items_per_kernel": 4715,
+    "seconds": 15.3
+  },
   "pesachim": {
-    "refusals":[
-      {"targets_in_batch":57,"cause":"memory","GiB":8,"log_second":308},
-      {"targets_in_batch":2,"cause":"memory","GiB":13,"log_second":559},
-      {"targets_in_batch":2,"cause":"steps","steps":500000000,"log_second":913}
+    "refusals": [
+      {
+        "targets_in_batch": 57,
+        "cause": "memory",
+        "GiB": 8,
+        "log_second": 308
+      },
+      {
+        "targets_in_batch": 2,
+        "cause": "memory",
+        "GiB": 13,
+        "log_second": 559
+      },
+      {
+        "targets_in_batch": 2,
+        "cause": "steps",
+        "steps": 500000000,
+        "log_second": 913
+      }
     ],
-    "last_failed":{"kept":230,"declarations":232,"targets_passed":0},
-    "split":{"targets":2,"kept":276,"items_per_kernel":4682,"task_limit_GiB":4,"seconds":7.0}
+    "last_failed": {
+      "kept": 230,
+      "declarations": 232,
+      "targets_passed": 0
+    },
+    "split": {
+      "targets": 2,
+      "kept": 276,
+      "items_per_kernel": 4682,
+      "task_limit_GiB": 4,
+      "seconds": 7.0
+    }
   },
-  "translation_seconds":{
-    "Talmud.YehudaAndYoseOnTwoVisions.textualCase":{"talmud":0.4,"indexes-Canon.Library":733.7,"indexes-Canon.Books.BWis":744.0},
-    "Talmud.AbahuAndAbayeOnTheTwoFaces.consequence":{"indexes-Canon.Library":180.7,"indexes-Canon.Books.BWis":184.3}
+  "translation_seconds": {
+    "Talmud.YehudaAndYoseOnTwoVisions.textualCase": {
+      "talmud": 0.4,
+      "indexes-Canon.Library": 733.7,
+      "indexes-Canon.Books.BWis": 744.0
+    },
+    "Talmud.AbahuAndAbayeOnTheTwoFaces.consequence": {
+      "indexes-Canon.Library": 180.7,
+      "indexes-Canon.Books.BWis": 184.3
+    }
   },
-  "talmud_publication":{"targets":108090,"batches":2104,"ordinary_files":50554,"variants":22287,"promoted_modules":265,"promoted_targets":844},
-  "shared":{"imports":2517,"identical_text":2347,"target_modules":2514,"identical_target_text":2346,"identical_closures":2,"targets_in_matching_closures":40},
-  "bible_groups":{"Bible":13539,"Quotations":3472,"Canon":184,"Register":179,"Citations":50,"Concordance":144,"Editions":166,"Maritime":23,"Psalter":35,"Variants":191,"Versions":1242}
+  "talmud_publication": {
+    "targets": 108090,
+    "batches": 2104,
+    "ordinary_files": 50554,
+    "variants": 22287,
+    "promoted_modules": 265,
+    "promoted_targets": 844
+  },
+  "shared": {
+    "imports": 2517,
+    "identical_text": 2347,
+    "target_modules": 2514,
+    "identical_target_text": 2346,
+    "identical_closures": 2,
+    "targets_in_matching_closures": 40
+  },
+  "bible_groups": {
+    "Bible": 13539,
+    "Quotations": 3472,
+    "Canon": 184,
+    "Register": 179,
+    "Citations": 50,
+    "Concordance": 144,
+    "Editions": 166,
+    "Maritime": 23,
+    "Psalter": 35,
+    "Variants": 191,
+    "Versions": 1242
+  },
+  "shema_replay": {
+    "kept": 4677,
+    "modules": 208,
+    "items_per_kernel": 10438,
+    "native_answers": 4704
+  },
+  "bible_main": {
+    "batches": 164,
+    "targets": 17374,
+    "steps": [
+      {
+        "seconds": 4690,
+        "passed": 17314
+      },
+      {
+        "seconds": 5324,
+        "passed": 17326
+      },
+      {
+        "seconds": 6314,
+        "passed": 17374
+      }
+    ],
+    "first_60_estimate": 16,
+    "last_60_observed": 1624,
+    "water_report_bytes": 570632979,
+    "complete_report_bytes": 16080
+  },
+  "inactive_archives": {
+    "distinct_backups": 654,
+    "linked": 4438,
+    "bytes_freed": 31374535047
+  }
 }

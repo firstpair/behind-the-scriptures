@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the numerical examples and, optionally, their source collections."""
 import argparse
+import csv
 from collections import Counter
 import hashlib
 import json
@@ -23,6 +24,26 @@ def digest(file):
 data = read(root / "evidence/measurements.json")
 run = read(root / "evidence/live-run.json")
 
+def ledger(name):
+    with (root/"evidence"/(name+".csv")).open(newline="") as f:
+        return list(csv.DictReader(f))
+
+def verify_batches(folder, names):
+    seen=set()
+    for name in names:
+        for row in ledger(name):
+            label=row["batch"]
+            check(label not in seen, label)
+            seen.add(label)
+            b=read(folder/"batches"/(label+".json"))
+            check(b["archive_sha256"]==row["archive_sha256"],label)
+            check(len(b["targets"])==int(row["targets"]),label)
+            count=row["declarations"]
+            items=row["items_per_kernel"]
+            check(b["verdict"].startswith(
+                f"PASSED: {count} of {count} declarations; each kernel checked {items} items"),label)
+    check(seen=={f.stem for f in (folder/"batches").glob("*.json")},"batch register")
+
 def local():
     check(len(run["diagnostics"]) == 17, "diagnostic count")
     records = run["diagnostics"]
@@ -40,13 +61,32 @@ def local():
     check(areas[-1] == areas[2]*60**3 and not 0 < 60*0, "pot lid")
     check([sum(0 <= n <= 9 for n in range(t,t+12,3)) for t in [0,1]] == [4,3], "fleet")
     check([sum(t < d for d in [4,6,12]) for t in [0,4,6,12]] == [3,2,1,0], "night")
-    print("Checked the incident tally, counts and arithmetic examples.")
+    for inclusive in [False, True]:
+        rows=[[t<d or (inclusive and t==d) for d in [4,6,12]] for t in [0,4,6,12]]
+        check(all(row==sorted(row) for row in rows) and rows[2][1]==inclusive,"midnight test")
+    tm=sorted(ledger("talmud-batches"),key=lambda r:float(r["seconds"]))
+    check(len(tm)==2104 and sum(int(r["targets"]) for r in tm)==108090,"Talmud timings")
+    check(tm[0]["batch"]=="VerifiedTalmud.WorldAsALidForGehenna-lemmas","fastest batch")
+    check([float(r["seconds"]) for r in [tm[0],tm[-3],tm[-2],tm[-1]]]==[7,132.6,137.9,143.5],"timings")
+    check(statistics.median(float(r["seconds"]) for r in tm)==35.2,"Talmud median")
+    bible=ledger("bible-main")
+    check(len(bible)==164 and sum(int(r["targets"]) for r in bible)==17374,"Bible timings")
+    args=[r for r in bible if r["batch"].startswith("arguments-")]
+    check(len(args)==137 and statistics.median(float(r["seconds"]) for r in args)==33,"Bible median")
+    main=data["bible_main"]
+    check(sum(sorted(int(r["archive_bytes"]) for r in args)[:60]) < main["water_report_bytes"],"water report")
+    ends=main["steps"]
+    n=main["targets"]-ends[0]["passed"]
+    check(n==60 and round(n*ends[0]["seconds"]/ends[0]["passed"])==main["first_60_estimate"],"estimate")
+    check(ends[-1]["seconds"]-ends[0]["seconds"]==main["last_60_observed"],"tail")
+    print("Checked the incident tally, batch timings, counts and arithmetic examples.")
 
 def git(repo,*args):
     return subprocess.check_output(["git","-C",str(repo),*args])
 
 def talmud(repo):
     folder = repo / "AnTT"
+    verify_batches(folder,["talmud-batches"])
     idx = read(folder/"theorems.json")
     registered = [r["theorem"] for f in (repo/"statements").glob("*.json") for r in read(f)]
     check(set(registered) == idx.keys() and len(registered)==108090, "Talmud register")

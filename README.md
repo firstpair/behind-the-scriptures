@@ -34,6 +34,7 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [What kind of wrong?](book/11-diagnosis.md)
 - [The proof behind the link](book/12-the-last-mile.md)
 - [The dog goes on ahead](book/13-the-dog.md)
+- [How much longer?](book/14-the-clock.md)
 - [A reader at the bench](book/15-a-readers-bench.md)
 
 ## The proof collections

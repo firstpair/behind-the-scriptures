@@ -28,3 +28,13 @@ python3 scripts/audit.py --talmud ../verifiedtalmud \
 ```
 
 This compares the two Pesachim claims, the two releases’ source locations, the named Talmud register, axiom counts, batch sizes, Bible snapshot, theorem groups, quotation lengths, named dependencies and shared import closures. It reads the local collections and never changes them. It does not rerun the kernels or certify that a model captures every aspect of a passage. Use the verified repositories’ replay instructions to check proof terms.
+
+## Reading the clock
+
+The [Talmud table](talmud-batches.csv) contains all 2,104 accepted batches, including the revised pair from Pesachim. The [Bible main table](bible-main.csv) contains 164 batches covering the first 17,374 names. The three progress observations near the end of that run are in [measurements.json](measurements.json). The queue count excluded jobs already running.
+
+Each row describes **one successful batch**. The timer starts before creating the attempt directory, after Lean compilation. It includes export, translation, checking, statement reports and making and hashing the ZIP file. These times overlap. Do not add them to estimate wall time. The Talmud’s resource refusals appear separately in the measurements file. Failed attempts have no row among successful ones.
+
+The report size sums the uncompressed lengths of the individual targets’ text reports. Each includes the supporting definitions printed for that target. Two additional batch files, `eps_exists.txt` and `axioms.txt`, are excluded. The archive size is the byte length of the complete ZIP including other materials. The SHA-256 column identifies that original archive. The public collections distribute the source, verdicts and replay manifests. The raw ZIPs and the full statement dumps remain working records. The repository check can match the digest on a receipt to a published manifest. The original durations and file lengths are observations from that run.
+
+The tables use UTF-8, a header row and decimal seconds. The last column provides a key for matching the worker record to the published batch even when a storage location changes.
