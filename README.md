@@ -15,6 +15,8 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [The last two](book/00-the-lid.md)
 - [The country and the son](book/01-magog.md)
 - [How many sheep did the rich man own?](book/02-the-lamb.md)
+- [What does a whole book weigh?](book/03-whole.md)
+- [Five words of lightning](book/04-five-words.md)
 
 ## The proof collections
 
