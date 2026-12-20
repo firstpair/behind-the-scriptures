@@ -3,6 +3,7 @@
 from base64 import b64encode
 import datetime
 from html import escape
+import json
 from pathlib import Path
 import os
 import re
@@ -96,7 +97,10 @@ def browser():
         blocks.append(block[:-10]+f'<div class="next"><a href="#{dest}">{txt} →</a></div>\n</section>')
     cover=b64encode(Path("cover/cover.png").read_bytes()).decode("ascii")
     css=Path("style/reader.css").read_text()
-    js=Path("style/reader.js").read_text()
+    # Carry the recorded results in the offline edition. The browser does no proving.
+    experiments=json.loads(Path("evidence/esther.json").read_text())
+    results=json.dumps(experiments,separators=(",",":")).replace("<",r"\u003c")
+    js="const estherTrials="+results+";\n"+Path("style/reader.js").read_text()
     document=f"""<!doctype html>
 <html lang="en-GB">
 <head>

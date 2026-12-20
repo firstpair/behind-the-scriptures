@@ -75,6 +75,25 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 .frogs .windows{margin:1em 0 .75em}
 .frogs .windows div{flex:1 1 8em;display:flex;flex-direction:column;justify-content:space-between;background:#e7f0eb;text-align:center;color:#27504d;padding:.65em .3em;font-size:.9em}
 .frogs .windows b{font:1.7em/1.4 Georgia,serif}
+.lions{margin:1.7em 0;min-inline-size:0;background:#f9fcfa;color:#183b3c;scroll-margin-top:60px}
+.lions legend{padding:0 .45em;color:#7c3d1d;font-weight:650}
+.lions .trials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.6em,100%),1fr));gap:.45em;margin:1em 0}
+.lions label{padding:.47em .55em;min-height:44px;background:white;border:1px solid #9cb4ae;font-size:.91em}
+.lions input{margin:0}
+.lions label:has(input:checked){background:var(--sea);color:white}
+.lions label:has(input:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+.lions dl{display:grid;grid-template-columns:auto 1fr;gap:.58em .85em}
+.lions dt{font-size:.85em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:.2em}
+.lions dd{margin:0;font:1.13em/1.38 Georgia,serif}
+.lions .edited{background:#f9d692;color:#582309;padding:0 .14em}
+.lions output{padding:.74em .9em;background:#e7f0eb;color:#194248;border-left:3px solid #145557}
+.lions .refused{background:#ffefe3;color:#682d0e;border-color:var(--rust)}
+@media (max-width:440px){
+ .lions .trials{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lions label{line-height:1.25;overflow-wrap:anywhere}
+ .lions dl{display:block}
+ .lions dt{margin-top:.5em}
+}
 #backdrop{display:none}
 @media(max-width:930px){
  main{margin:0}

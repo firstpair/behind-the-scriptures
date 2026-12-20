@@ -25,6 +25,6 @@ epubcheck editions/behind-the-scriptures.epub
 node scripts/check-reader.cjs
 ```
 
-The first check uses Python and Poppler’s `pdfinfo` and `pdftotext`. The second uses EPUBCheck. The optional browser test needs the Playwright package and Chromium. Set the `CHROME` environment variable to the executable if using an installed browser. The test checks local navigation, downloads of external resources, text size, all eight frog settings and the midnight exercise at three screen widths. It leaves screenshots in `build/`.
+The first check uses Python and Poppler’s `pdfinfo` and `pdftotext`. The second uses EPUBCheck. The optional browser test needs the Playwright package and Chromium. Set the `CHROME` environment variable to the executable if using an installed browser. The test checks local navigation, downloads of external resources, text size, all eight frog settings, the six Esther experiments and the midnight exercise at three screen widths. It leaves screenshots in `build/`.
 
 Open the print proof too. Look at the Hebrew and the proof symbols, each chapter ending and the longest tables. The browser edition carries its jacket, styles and script in one file. Following links to outside sources needs a network connection.

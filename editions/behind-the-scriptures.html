@@ -83,6 +83,25 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 .frogs .windows{margin:1em 0 .75em}
 .frogs .windows div{flex:1 1 8em;display:flex;flex-direction:column;justify-content:space-between;background:#e7f0eb;text-align:center;color:#27504d;padding:.65em .3em;font-size:.9em}
 .frogs .windows b{font:1.7em/1.4 Georgia,serif}
+.lions{margin:1.7em 0;min-inline-size:0;background:#f9fcfa;color:#183b3c;scroll-margin-top:60px}
+.lions legend{padding:0 .45em;color:#7c3d1d;font-weight:650}
+.lions .trials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.6em,100%),1fr));gap:.45em;margin:1em 0}
+.lions label{padding:.47em .55em;min-height:44px;background:white;border:1px solid #9cb4ae;font-size:.91em}
+.lions input{margin:0}
+.lions label:has(input:checked){background:var(--sea);color:white}
+.lions label:has(input:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+.lions dl{display:grid;grid-template-columns:auto 1fr;gap:.58em .85em}
+.lions dt{font-size:.85em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:.2em}
+.lions dd{margin:0;font:1.13em/1.38 Georgia,serif}
+.lions .edited{background:#f9d692;color:#582309;padding:0 .14em}
+.lions output{padding:.74em .9em;background:#e7f0eb;color:#194248;border-left:3px solid #145557}
+.lions .refused{background:#ffefe3;color:#682d0e;border-color:var(--rust)}
+@media (max-width:440px){
+ .lions .trials{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lions label{line-height:1.25;overflow-wrap:anywhere}
+ .lions dl{display:block}
+ .lions dt{margin-top:.5em}
+}
 #backdrop{display:none}
 @media(max-width:930px){
  main{margin:0}
@@ -2405,7 +2424,8 @@ Talmud.InscribedStones.successful_copy</code></pre>
 <div class="next"><a href="#front">Back to the cover →</a></div>
 </section>
 </main>
-<script>(() => {
+<script>const estherTrials=[{"trial":"original","source_sha256":"49cb4aba0359f9a6b5d035d75229277cc198c1334ca3715d96f87d981f9df1da","extra_test":false,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":true,"export_sha256":"a7e5351b2ec8d1cff9b766703e941ab566221c18e6bb2bf503239937806ff9af","declarations":272,"items_per_kernel":4696,"report_sha256":{"Talmud.EstherInTheHouseOfIdols.textualCase":"67ef090c7225f9d5dd6041d97357d201964c8d558d2ff33a08618834a58926d6","Talmud.EstherInTheHouseOfIdols.consequence":"e93d0095e1317904ee0825456e8ebad0797dbbe0bf68ba85458b002fab997c88","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph7_18":"75f3c1493db9dd180b1f0d3a9848afb437de3fa8212caed59d3181a4e0f7bf73","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_9":"669768bdadacdb720efd48439a63cdadebd88e2e9f28317c2b60cd383e504b85","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_22":"a0008692a27db804c59b1ea1e28d5b2f75fbfa8a351039c52d41a1a0c9b822f3"}},{"trial":"comment","source_sha256":"eb638fed97cad0931b9582f35051e05026de0927762cc03e22b4d32e47c3f6e3","extra_test":false,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":true,"export_sha256":"a7e5351b2ec8d1cff9b766703e941ab566221c18e6bb2bf503239937806ff9af","declarations":272,"items_per_kernel":4696,"report_sha256":{"Talmud.EstherInTheHouseOfIdols.textualCase":"67ef090c7225f9d5dd6041d97357d201964c8d558d2ff33a08618834a58926d6","Talmud.EstherInTheHouseOfIdols.consequence":"e93d0095e1317904ee0825456e8ebad0797dbbe0bf68ba85458b002fab997c88","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph7_18":"75f3c1493db9dd180b1f0d3a9848afb437de3fa8212caed59d3181a4e0f7bf73","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_9":"669768bdadacdb720efd48439a63cdadebd88e2e9f28317c2b60cd383e504b85","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_22":"a0008692a27db804c59b1ea1e28d5b2f75fbfa8a351039c52d41a1a0c9b822f3"}},{"trial":"narrative","source_sha256":"b99cfeff5edf2c8cea28799c9f02f9253175d722b4ae9fb6cfc728fb4b431423","extra_test":false,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":true,"export_sha256":"cabb316ba095b24a950904577894364a302b06b2f55f1bddd305395b5c57faea","declarations":272,"items_per_kernel":4696,"report_sha256":{"Talmud.EstherInTheHouseOfIdols.textualCase":"2c147557cbfb494cd098307c5edd138005f0d9d0d2507f2f972e5b4b0d1b6cb9","Talmud.EstherInTheHouseOfIdols.consequence":"f71c5c2a58df03f8d1487c7d0ae0e4d68c32c2955aaac2b464342806da5e6d3c","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph7_18":"9f8cd51a805b23ee0271868f81bc201eaad093bffcca5b62e27145d35a9cd48e","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_9":"b3bc531fff28b1a91d31b33b7474e4be4e640f681dd0e9f7298c4b896379eed3","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_22":"290ec2f1203d330245d28d310d7b3f30086195ff565278f87e39842fb3c79ca5"}},{"trial":"quotation","source_sha256":"fca63453c338dfb067ac10dc5608eacc0f4ebf1a625e5ddc4208d94127fcbf9a","extra_test":false,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":false,"diagnostics":["Application type mismatch: The argument","Type mismatch"],"lean_message":"Quotations.lean:27:19: error: Application type mismatch: The argument\n  h\nhas type\n  List.take 3 (List.drop 0 verse_Psa_22_22) = q\nbut is expected to have type\n  List.take 3 (List.drop 22 Talmud.EstherInTheHouseOfIdols.paragraph8) = q\nin the application\n  And.intro h\nQuotations.lean:27:122: error: Type mismatch\n  h.left\nhas type\n  List.take 3 (List.drop 22 Talmud.EstherInTheHouseOfIdols.paragraph8) = q\nbut is expected to have type\n  List.take 3 (List.drop 0 verse_Psa_22_22) = q"},{"trial":"with_turn","source_sha256":"49cb4aba0359f9a6b5d035d75229277cc198c1334ca3715d96f87d981f9df1da","extra_test":true,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":true,"export_sha256":"00d858021a58e60314cbbde7b244a0fe0941a056787e72cebb0054948c128745","declarations":273,"items_per_kernel":4699,"report_sha256":{"Talmud.EstherInTheHouseOfIdols.textualCase":"979c2d31423b669ab717ee50a051c37f063c8f38008b272cf106744bb7693e8a","Talmud.EstherInTheHouseOfIdols.consequence":"cff5e4b19fb2006773dec521486353489a1e48980f2ab02431635f4f6ba1a705","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph7_18":"30ee4a08b4656e81be4da7462a912eecdf9e5fb0c0d31861280acf6724636acb","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_9":"96b0915cf74d4e761880301e7b1f7708f5fdd7338bae44f70d90c57b987296b7","Bible.Quotations.shared_EstherInTheHouseOfIdols_paragraph8_22":"e82156192ae249dc75c8651caf9d167e6b7d6d2310a53f18a2411073446dab6d","Workshop.turn":"b01e756780f958252a0da2cf5623b2538f0c90c33bb5730162c5929419a6875c"}},{"trial":"changed_turn","source_sha256":"b99cfeff5edf2c8cea28799c9f02f9253175d722b4ae9fb6cfc728fb4b431423","extra_test":true,"Person_accepted":true,"Catalog_accepted":true,"EstherInTheHouseOfIdols_accepted":true,"Quotations_accepted":false,"diagnostics":["Tactic `decide` proved that the proposition"],"lean_message":"Quotations.lean:34:2: error: Tactic `decide` proved that the proposition\n  List.take 3 (List.drop 15 Talmud.EstherInTheHouseOfIdols.paragraph8) = [\"\u05d7\u05d6\u05e8\u05d4\", \"\u05d5\u05e7\u05e8\u05d0\u05ea\u05d5\", \"\u05d0\u05e8\u05d9\u05d4\"]\nis false"}];
+(() => {
   const get = id => document.getElementById(id)
   const rail = get("rail"), toggle = get("toggle"), back = get("backdrop")
   const chapters = [...document.querySelectorAll(".level1")]
@@ -2463,6 +2483,65 @@ Talmud.InscribedStones.successful_copy</code></pre>
   addEventListener("scroll",refresh,{passive:true})
   addEventListener("resize",refresh)
   addEventListener("load",refresh)
+  const lions = document.querySelector('#three-words-in-the-gap a[href$="/evidence/esther.json"]')
+  if (lions) {
+    const panel = document.createElement("fieldset")
+    panel.className = "exercise lions"
+    panel.innerHTML = `
+      <legend>Which lion can we change?</legend>
+      <div class="intro">Choose a trial to see its recorded result.</div>
+      <div class="trials"></div>
+      <dl>
+        <dt>Comment</dt><dd>Esther meant <b></b>.</dd>
+        <dt>Narrative</dt><dd>She went back and called him a <b></b>.</dd>
+        <dt>Quotation</dt><dd>Save me from the mouth of a <b></b>.</dd>
+        <dt>Extra test</dt><dd></dd>
+      </dl>
+      <output aria-live="polite" aria-atomic="true"></output>`
+    const titles = ["Original", "Other name", "First lion", "Second lion", "Add a test", "Retest first lion"]
+    const fields = [...panel.querySelectorAll("dd b")]
+    const out=panel.querySelector("output")
+    const show = item => {
+      const {trial,extra_test,Quotations_accepted:passed} = item
+      const changes = [trial==="comment", trial==="narrative" || trial==="changed_turn", trial==="quotation"]
+      const normal = ["Haman","lion","lion"]
+      fields.forEach((field,i) => {
+        field.textContent = changes[i] ? ["Ahasuerus","dog","dog"][i] : normal[i]
+        field.classList.toggle("edited",changes[i])
+      })
+      panel.querySelector("dd:last-child").textContent = extra_test ?
+        "Check the three words of the retraction." : "No extra test."
+      out.classList.toggle("refused",!passed)
+      if (passed) {
+        const n=Object.keys(item.report_sha256).length
+        let note = ""
+        if (trial==="comment") note=" The export and every report are identical to the original."
+        if (trial==="narrative") note=" All five reports changed. The first lion lies between the samples."
+        if (trial==="with_turn") note=" We can now check the sentence between the quotations."
+        out.textContent = n+" proofs passed. Each AnTT kernel checked "+
+          item.items_per_kernel.toLocaleString("en-GB")+" items."+note
+      } else {
+        out.textContent = (extra_test ?
+          "Lean found the new proposition false. The narrator now says dog." :
+          "Lean rejected both directions of the comparison. The two quotations no longer agree.")+
+          " The run stopped before translation."
+      }
+      refresh()
+    }
+    estherTrials.forEach((item,i) => {
+      const label = document.createElement("label")
+      const input = document.createElement("input")
+      input.type = "radio"
+      input.name = "esther-trial"
+      input.value = item.trial
+      input.checked = i===0
+      input.addEventListener("change",()=>show(item))
+      label.append(input,titles[i])
+      panel.querySelector(".trials").append(label)
+    })
+    lions.closest("p").after(panel)
+    show(estherTrials[0])
+  }
   const frogProof = document.querySelector("#an-exception-for-the-river pre")
   if (frogProof) {
     const panel = document.createElement("fieldset")

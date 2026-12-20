@@ -51,6 +51,25 @@ const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).
         assert.deepEqual(await answers.allTextContents(), [mask&3 ? "Yes":"No",mask ? "Yes":"No"])
         assert.match(await page.locator(".frogs output").textContent(),mask&3 ? /Six settings/:/Only one/)
       }
+      const experiments=page.locator(".lions")
+      const options=experiments.locator("input")
+      assert.equal(await options.count(),6)
+      const expected=[/5 proofs passed.+4,696/,/identical/,/All five reports changed/,
+        /rejected both directions/,/6 proofs passed.+4,699/,/new proposition false/]
+      for (let i=0;i<6;i++) {
+        await options.nth(i).check()
+        assert.deepEqual(await experiments.locator("dd b").allTextContents(),
+          [i===1 ? "Ahasuerus":"Haman",i===2 || i===5 ? "dog":"lion",i===3 ? "dog":"lion"])
+        assert.equal(await experiments.locator(".edited").count(), i===0 || i===4 ? 0 : 1)
+        assert.equal(await experiments.locator(".refused").count(), i===3 || i===5 ? 1 : 0)
+        assert.match(await experiments.locator("output").textContent(),expected[i])
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      }
+      await experiments.evaluate(e=>e.scrollIntoView({block:"center"}))
+      await page.screenshot({path:path.join(root,"build","lions-"+width+".png")})
+      await options.nth(0).focus()
+      await page.keyboard.press("ArrowRight")
+      assert.equal(await options.nth(1).isChecked(),true)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       assert.deepEqual(net,[])
       assert.deepEqual(errors,[])

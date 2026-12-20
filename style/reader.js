@@ -56,6 +56,65 @@
   addEventListener("scroll",refresh,{passive:true})
   addEventListener("resize",refresh)
   addEventListener("load",refresh)
+  const lions = document.querySelector('#three-words-in-the-gap a[href$="/evidence/esther.json"]')
+  if (lions) {
+    const panel = document.createElement("fieldset")
+    panel.className = "exercise lions"
+    panel.innerHTML = `
+      <legend>Which lion can we change?</legend>
+      <div class="intro">Choose a trial to see its recorded result.</div>
+      <div class="trials"></div>
+      <dl>
+        <dt>Comment</dt><dd>Esther meant <b></b>.</dd>
+        <dt>Narrative</dt><dd>She went back and called him a <b></b>.</dd>
+        <dt>Quotation</dt><dd>Save me from the mouth of a <b></b>.</dd>
+        <dt>Extra test</dt><dd></dd>
+      </dl>
+      <output aria-live="polite" aria-atomic="true"></output>`
+    const titles = ["Original", "Other name", "First lion", "Second lion", "Add a test", "Retest first lion"]
+    const fields = [...panel.querySelectorAll("dd b")]
+    const out=panel.querySelector("output")
+    const show = item => {
+      const {trial,extra_test,Quotations_accepted:passed} = item
+      const changes = [trial==="comment", trial==="narrative" || trial==="changed_turn", trial==="quotation"]
+      const normal = ["Haman","lion","lion"]
+      fields.forEach((field,i) => {
+        field.textContent = changes[i] ? ["Ahasuerus","dog","dog"][i] : normal[i]
+        field.classList.toggle("edited",changes[i])
+      })
+      panel.querySelector("dd:last-child").textContent = extra_test ?
+        "Check the three words of the retraction." : "No extra test."
+      out.classList.toggle("refused",!passed)
+      if (passed) {
+        const n=Object.keys(item.report_sha256).length
+        let note = ""
+        if (trial==="comment") note=" The export and every report are identical to the original."
+        if (trial==="narrative") note=" All five reports changed. The first lion lies between the samples."
+        if (trial==="with_turn") note=" We can now check the sentence between the quotations."
+        out.textContent = n+" proofs passed. Each AnTT kernel checked "+
+          item.items_per_kernel.toLocaleString("en-GB")+" items."+note
+      } else {
+        out.textContent = (extra_test ?
+          "Lean found the new proposition false. The narrator now says dog." :
+          "Lean rejected both directions of the comparison. The two quotations no longer agree.")+
+          " The run stopped before translation."
+      }
+      refresh()
+    }
+    estherTrials.forEach((item,i) => {
+      const label = document.createElement("label")
+      const input = document.createElement("input")
+      input.type = "radio"
+      input.name = "esther-trial"
+      input.value = item.trial
+      input.checked = i===0
+      input.addEventListener("change",()=>show(item))
+      label.append(input,titles[i])
+      panel.querySelector(".trials").append(label)
+    })
+    lions.closest("p").after(panel)
+    show(estherTrials[0])
+  }
   const frogProof = document.querySelector("#an-exception-for-the-river pre")
   if (frogProof) {
     const panel = document.createElement("fieldset")

@@ -59,6 +59,7 @@ def trial(work, data, tools, bridge, label, before, after):
             raise ValueError(before)
         src = src.replace(before, after)
     env = dict(os.environ, LEAN_PATH=str(d), TR_THREADS="1", JOBS="1",
+               PATH=str(tools.parent.parent/"target/release")+os.pathsep+os.environ["PATH"],
                LEAN_SYSROOT=subprocess.check_output(["lean","--print-prefix"], text=True).strip(),
                LEAN_STACK_SIZE_KB="200000", TR_OV=str(bridge/"overrides.dump"),
                STEPS="500000000", TASK_MEMORY="4GiB")
@@ -99,9 +100,12 @@ def trial(work, data, tools, bridge, label, before, after):
         names.append("Workshop.turn")
     (d/"names").write_text("\n".join(names)+"\n")
     (d/"out").mkdir()
-    run("export",bridge/"bin/lean-dump","lean.dump","-i","Quotations","-f","names")
+    dump, translator = bridge/"bin/lean-dump", bridge/"bin/lean-to-antt"
+    if not dump.exists():
+        dump, translator = bridge/"lean-dump", bridge/"target/release/tr"
+    run("export",dump,"lean.dump","-i","Quotations","-f","names")
     record["export_sha256"] = digest((d/"lean.dump").read_bytes())
-    run("translate",bridge/"bin/lean-to-antt","run","lean.dump","out",tools/"translate/base",*names)
+    run("translate",translator,"run","lean.dump","out",tools/"translate/base",*names)
     out = run("check", sys.executable,tools/"check.py",d,tools.parent.parent,*names)
     ok = re.match(r"PASSED: (\d+) of (\d+) declarations; each kernel checked (\d+) items",
                   out.rstrip().splitlines()[-1])

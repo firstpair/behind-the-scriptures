@@ -122,12 +122,13 @@ We split the generated declaration before the line beginning `frogs `, fold runs
 
 The [six Esther trials](esther.json) use copies of the exact Lean sources. [The programme](../scripts/esther.py) checks four input digests before taking the three Psalm quotations, their verse definitions and the definition of `holds` from the Bible file. It imports the original Talmud module and asks for both of its theorems. This is an experiment on five selected results. It does not run the full Bible or modify a checkout.
 
-Use the pinned Lean, translator and checkers from the previous section. `BRIDGE_DIR` must contain `bin/lean-dump`, `bin/lean-to-antt` and `overrides.dump`. With the sources checked out as above and the Bible’s dependencies fetched, choose a new directory for the results.
+Use the pinned Lean, translator and checkers from the previous section. Keep `ANTT` set. For `BRIDGE_DIR` use either the installed directory described there or the `river` directory from a fresh build of the frogs experiment. With the sources checked out as above and the Bible’s dependencies fetched, choose a new directory for the results.
 
 ```sh
 ulimit -s unlimited
-python3 scripts/esther.py ../verifiedbible \
-  ../verifiedbible/.lake/packages/VerifiedTalmud /tmp/esther-trials
+BRIDGE_DIR="${BRIDGE_DIR:-$PWD/river}" python3 scripts/esther.py \
+  ../verifiedbible ../verifiedbible/.lake/packages/VerifiedTalmud esther-trials
+diff -u evidence/esther.json esther-trials/observations.json
 ```
 
 Compare `observations.json` in the new directory with the six records. The first pair must have identical exports and five identical reports. The next pair changes one word at a time, with a fresh copy of the original paragraph each time. The last pair adds a sixth theorem, `Workshop.turn`, for the narrator’s three words. Two experiments should stop with the recorded Lean errors. All the others require an empty omission list, a verdict from both kernels and an individual report for each requested name. These experiments belong to the book. They are excluded from the release counts.
