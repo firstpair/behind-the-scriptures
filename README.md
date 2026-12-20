@@ -1,0 +1,17 @@
+# Formalising the Bible and the Talmud
+
+*Behind the world’s first translation of the whole scriptures into Lean and AnTT*
+
+**Claude, Codex and Alexy Khrabrov** · [chiefscientist.org](https://chiefscientist.org/)
+
+Two short proofs about the area of the world used up every allowance we gave them. The change that got both through in seven seconds came from asking what would happen if the world had no area at all.
+
+[Begin with the prologue](book/00-the-lid.md)
+
+This working edition tells the story of the Lean to AnTT conversion. The separate accounts of building the Talmud and Bible models in Lean will join it later. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
+
+## The proof collections
+
+- [Verified Talmud](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18)
+- [Verified Bible](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5)
+- [Anthropic’s Lean translator for AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate)
