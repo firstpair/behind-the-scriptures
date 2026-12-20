@@ -25,6 +25,7 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [A proof in three small pieces](book/10-sixty.md)
 - [What kind of wrong?](book/11-diagnosis.md)
 - [The proof behind the link](book/12-the-last-mile.md)
+- [The dog goes on ahead](book/13-the-dog.md)
 
 ## The proof collections
 
