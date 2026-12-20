@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The objection with two owners · Shevuot 34a</title>
+<style>
+body{margin:0;background:#fcf8ef;color:#102e33;font:1.13rem/1.55 Charter,Georgia,serif}
+main{margin:0 auto;max-width:42rem;padding:clamp(.7em,4vw,2em)}
+header{border-bottom:1px solid #bc9563}
+header p{font:600 .78rem/1.4 "Avenir Next",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#8b4021}
+h1{font-size:clamp(1.85rem,6vw,2.4rem);line-height:1.11;margin:.35em 0 .5em}
+footer{font-size:1rem}
+a{color:#135658;text-underline-offset:.16em}
+a:focus-visible{outline:3px solid #ac541b;outline-offset:3px}
+#attribution {
+  box-sizing: border-box; min-inline-size: 0; color: #102e33;
+  background: #fffdf7; padding: clamp(14px,4vw,28px); margin: 1.4rem 0;
+  font: 1rem/1.52 "Avenir Next", system-ui, sans-serif;
+  border: 1px solid #dac29d; border-top: 3px solid #8b4021;
+}
+#attribution * { box-sizing: border-box; }
+#attribution legend {
+  color: #853c1e; font: bold 1.46rem/1.2 Charter, Georgia, serif;
+  padding: 0 .45em; max-width: 100%;
+}
+#attribution p { margin: 0 0 1em; text-indent: 0; }
+#attribution label, #attribution output, #attribution summary {display:block;}
+#attribution bdi {font:1.24em/1.4 "Arial Hebrew", Arial, sans-serif;}
+#attribution select, #attribution button {
+  color: #102e33; background: white; border: 1px solid #7b8580; border-radius: .3em;
+  font: inherit; min-height: 44px; padding: .45em .52em; cursor: pointer;
+}
+#attribution select { width: 100%; max-width: 100%; margin: .32em 0 0; }
+#attribution label, #attribution select { min-width: 0; }
+#attribution button:hover, #attribution button.next { background: #124a4b; color: white; }
+#attribution button.next:hover { background: #102e33; }
+#attribution :focus-visible { outline:3px solid #ac541b; outline-offset:3px; }
+#attribution .credits, #attribution .copies, #attribution .owners, #attribution .turn {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));
+  gap:.7em; margin: .9em 0;
+}
+#attribution .credits { border-bottom:1px solid #dac29d; padding-bottom:.8em; }
+#attribution .credits span, #attribution .copies span {display:flex;justify-content:space-between;gap:.25em;flex-wrap:wrap;}
+#attribution .credits span {font-weight:600;}
+#attribution .copies span {color:#435452;}
+#attribution output {
+  padding:.95em 1em .8em; margin-top:1.15em; color:#fffef6;
+  background:#102e33; border-left:5px solid #eab96f; font:inherit;
+}
+#attribution output strong { font: bold 1.22em/1.35 Charter, Georgia, serif; }
+#attribution output span { display:block; margin-top:.44em; }
+#attribution output .editor {border-top:1px solid #547274; padding-top:.6em;color:#ffe1aa;}
+#attribution[data-decision="match"] output { border-color: #61b699; }
+#attribution[data-decision="match"] output .editor {color:#b7f5d9;}
+#attribution[data-decision="failed"] output {border-color:#df7747;}
+#attribution output .number {font-size:.84em; color:#c2d6d3; }
+#attribution summary {display:list-item; cursor:pointer; padding:.4rem 0; font-weight:600;}
+#attribution code {overflow-wrap:anywhere; word-break:break-all; white-space:normal; font-size:.88em;}
+</style>
+</head>
+<body><main>
+<header><p>Behind the Scriptures · Shevuot 34a:4</p>
+<h1>The objection with two owners</h1></header>
+<p id="place">Twelve files, one catalogue. Which changes can a proof detect?
+These are recorded decisions from Lean 4.35.0. You can explore them offline.</p>
+<noscript>Enable JavaScript to use the controls. Four files compiled. In those files
+the two copies agreed and the keys matched. Just one kept both the words and
+the attribution of the revised edition.</noscript>
+<footer>Compare the
+<a href="https://www.sefaria.org/Shevuot.34a.4?lang=bi">passage</a>
+with the
+<a href="https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/ManyOrsWithoutAPriest.lean">Lean file</a>.
+These links open external sources.</footer>
+</main>
+<script id="trials" type="application/json">[{"copy":"original","definition":"rava-bar-ulla","claims":"rava-bar-ulla","sha256":"20087b24ac83aab48ad0e83a43a68ccee08851ee703a416afc96d23dbb13940a","exit":0,"errors":[]},{"copy":"original","definition":"rava-bar-ulla","claims":"rabbah-bar-ulla","sha256":"aab81a0f98b1cab50c7969fd786defe70a5a952ee88508d2138adc2f68244c82","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"original","definition":"rabbah-bar-ulla","claims":"rava-bar-ulla","sha256":"7b6dd9e61309c48bbdb71a8b6758ee6be089c7ab298e645b846a1070f3e0b24f","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"original","definition":"rabbah-bar-ulla","claims":"rabbah-bar-ulla","sha256":"c0f75642ae0cbbe0485a2bc96855182133dba4c9f0fa3efff49ac70cebd7b46a","exit":0,"errors":[]},{"copy":"list","definition":"rava-bar-ulla","claims":"rava-bar-ulla","sha256":"b22488de65a2f3f3dfe0ad97834429ee045f5c3b0f5c80b704852a8460c78206","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"list","definition":"rava-bar-ulla","claims":"rabbah-bar-ulla","sha256":"7c6adad22003a04347056b7ac2225c8756a5f9997d378bc53560cb0b429509be","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"list","definition":"rabbah-bar-ulla","claims":"rava-bar-ulla","sha256":"b5dbd9d2d6919f83891eceb02270c8c608f8ce18a0f2045387ab8e8c249aab62","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"list","definition":"rabbah-bar-ulla","claims":"rabbah-bar-ulla","sha256":"67859815859a8a69b847aaabfb2a8a2125b1c86d81e71733a8477b4d27a68ba1","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"both","definition":"rava-bar-ulla","claims":"rava-bar-ulla","sha256":"7921cf9c9ae440e471e49897c60eec2ddbd7016d2d6b2cbf58c6147fa12e31b3","exit":0,"errors":[]},{"copy":"both","definition":"rava-bar-ulla","claims":"rabbah-bar-ulla","sha256":"e5eda83ae57d718c86444d6d0538cfca28122428b6b6162561481416fec7fc5a","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"both","definition":"rabbah-bar-ulla","claims":"rava-bar-ulla","sha256":"dde8e344501844ba4b578d501afee8f34c198cb47a5d33378806ce4dc498cde4","exit":1,"errors":[{"line":19,"diagnostic":"Tactic `decide` proved that the proposition"},{"line":26,"diagnostic":"Tactic `decide` proved that the proposition"}]},{"copy":"both","definition":"rabbah-bar-ulla","claims":"rabbah-bar-ulla","sha256":"8e29adb5df2a4c81982a29e8c72eca35508908d823d111470a29e489d3ca483c","exit":0,"errors":[]}]</script>
+<script>// An offline reading of twelve recorded trials. Each exit status comes from Lean.
+function mountAttribution(place, trials, refresh = () => {}) {
+  const panel = document.createElement("fieldset")
+  panel.id = "attribution"
+  panel.innerHTML = `<legend>Who made the objection?</legend>
+  <p>The third word of Shevuot 34a:4 is <bdi lang="he" dir="rtl">רבה</bdi>.
+  Try to get Lean to accept both proofs while giving the objection to Rava.
+  Then see what it takes to credit Rabba.</p>
+  <div class="credits">
+    <span>Rava <bdi dir="rtl" lang="he">רבא בר עולא</bdi></span>
+    <span>Rabba <bdi dir="rtl" lang="he">רבה בר עולא</bdi></span>
+  </div>
+  <label>Where shall we change the last letter?
+    <select name="copy">
+      <option value="original">Leave both copies alone</option>
+      <option value="list">Change the long list alone</option>
+      <option value="both">Change both copies</option>
+    </select>
+  </label>
+  <div class="copies">
+    <span>Long list <bdi lang="he" dir="rtl"></bdi></span>
+    <span>Expected words <bdi lang="he" dir="rtl"></bdi></span>
+  </div>
+  <div class="owners">
+    <label>Definition recognises
+      <select name="definition"></select>
+    </label>
+    <label>Theorems ask for
+      <select name="claims"></select>
+    </label>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    <strong></strong><span class="machine"></span>
+    <span class="editor"></span>
+    <span class="number"></span>
+  </output>
+  <div class="turn">
+    <button type="button" class="again">Reset</button>
+    <button type="button" class="next">Next trial →</button>
+  </div>
+  <details><summary>About the experiment</summary>
+  <p>All twelve files used the same catalogue in Lean 4.35.0.
+  The browser looks up a recorded result. The editorial comparison uses
+  the source word and the two entries above. It is a separate judgement.</p>
+  <p>SHA-256 of the current Lean input</p><code></code></details>`
+  place.after(panel)
+  const get = sel => panel.querySelector(sel)
+  const [copy, definition, claims] = panel.querySelectorAll("select")
+  const rava = "rava-bar-ulla", rabba = "rabbah-bar-ulla"
+  const labels = {[rava]: "Rava", [rabba]: "Rabba"}
+  for (const select of [definition, claims]) {
+    for (const id of [rava, rabba]) select.add(new Option(labels[id] + " bar Ulla", id))
+  }
+  let current = 0
+  function render() {
+    current = trials.findIndex(t => t.copy === copy.value &&
+      t.definition === definition.value && t.claims === claims.value)
+    const trial = trials[current]
+    if (!trial) throw new Error("Missing trial")
+    const letters = ["רבה בר עולא", "רבא בר עולא"]
+    const [list, expected] = panel.querySelectorAll(".copies bdi")
+    list.textContent = letters[Number(trial.copy !== "original")]
+    expected.textContent = letters[Number(trial.copy === "both")]
+    const namesAgree = trial.definition === trial.claims
+    const copiesAgree = trial.copy !== "list"
+    const accepted = trial.exit === 0
+    const accurate = trial.copy === "original" && trial.claims === rabba && trial.definition === rabba
+    panel.dataset.decision = accepted ? (accurate ? "match" : "review") : "failed"
+    get("output strong").textContent = accepted ? "Lean accepted both proofs." : "Both proofs failed."
+    const why = []
+    if (!copiesAgree) why.push("The two Hebrew copies differ.")
+    if (!namesAgree) why.push("The definition recognises a different man from the one claimed.")
+    if (accepted) why.push("The two copies agree and the two keys agree.")
+    else why.push("Lean reported errors on lines " + trial.errors.map(e => e.line).join(" and ") + ".")
+    get(".machine").textContent = why.join(" ")
+    const notes = []
+    if (trial.copy !== "original") notes.push("The list has changed the source word.")
+    if (trial.claims === rava) notes.push("The source gives the objection to Rabba. The two theorems credit Rava.")
+    if (trial.claims === rabba && trial.definition !== rabba)
+      notes.push("The claims credit Rabba in line with the source. The definition needs a correction.")
+    if (accurate) notes.push("This is the reading we kept. Both keys name Rabba and the words are intact.")
+    get(".editor").textContent = notes.join(" ")
+    get(".number").textContent = "Recorded trial " + (current + 1) + " of " + trials.length
+    get("code").textContent = trial.sha256
+    refresh()
+  }
+  function choose(n) {
+    const t = trials[n]
+    copy.value = t.copy
+    definition.value = t.definition
+    claims.value = t.claims
+    render()
+  }
+  panel.addEventListener("change", render)
+  get(".next").addEventListener("click", () => choose((current + 1) % trials.length))
+  get(".again").addEventListener("click", () => choose(3))
+  get("details").addEventListener("toggle", refresh)
+  choose(3)
+}
+
+mountAttribution(document.getElementById("place"),
+  JSON.parse(document.getElementById("trials").textContent))
+</script></body></html>

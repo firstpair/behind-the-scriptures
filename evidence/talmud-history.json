@@ -1,0 +1,99 @@
+{
+  "stages": [
+    {
+      "commit": "bcda5fcc6095703d2eab724efe2fcaa9a46087f1",
+      "timestamp": "2026-12-12T16:52:39-08:00",
+      "results": 402,
+      "cited": 211,
+      "people_in_notes": 77
+    },
+    {
+      "commit": "2eb8d9334ab4a7db214d2f9ad608ec0d461ea6b0",
+      "timestamp": "2026-12-12T23:45:27-08:00",
+      "results": 6904,
+      "cited": 4263,
+      "people_in_notes": 1073
+    },
+    {
+      "commit": "37830c578306bff273d77c7b5d8a3149d6d7d732",
+      "timestamp": "2026-12-13T23:49:09-08:00",
+      "results": 58608,
+      "cited": 48908,
+      "people_in_notes": 1651
+    },
+    {
+      "commit": "448b26fac52a38d5c1605f9d49daa2af772ae5df",
+      "timestamp": "2026-12-14T21:32:04-08:00",
+      "results": 78766,
+      "cited": 68731,
+      "people_in_notes": 1826
+    },
+    {
+      "commit": "ef221b2da2656592ccf24ae451f710de7b5b98c4",
+      "timestamp": "2026-12-15T20:01:37-08:00",
+      "results": 89966,
+      "cited": 78160,
+      "people_in_notes": 1938
+    },
+    {
+      "commit": "50bc7129d78a5e20d28ace036f868fd1c07d3b9b",
+      "timestamp": "2026-12-16T01:55:36-08:00",
+      "results": 92206,
+      "cited": 79505,
+      "people_in_notes": 1977
+    },
+    {
+      "commit": "f2e6962663692cff47ade1b1c4399106089e3994",
+      "timestamp": "2026-12-18T21:09:35-08:00",
+      "results": 98926,
+      "cited": 84112,
+      "people_in_notes": 2544
+    },
+    {
+      "commit": "d3ac8425773da4baa9fe2d2d245ff1384a47c690",
+      "timestamp": "2026-12-19T07:04:21-08:00",
+      "results": 103983,
+      "cited": 89566,
+      "people_in_notes": 2574
+    },
+    {
+      "commit": "c99ee96bdec3de886529b024d1de3f8e80ce359a",
+      "timestamp": "2026-12-19T18:55:33-08:00",
+      "results": 108090,
+      "cited": 94045,
+      "people_in_notes": 2806
+    },
+    {
+      "commit": "9ff67c7907c670927e0779bbe252638bd9e3b797",
+      "timestamp": "2026-12-19T19:01:44-08:00",
+      "results": 108090,
+      "cited": 94045,
+      "people_in_notes": 2805
+    }
+  ],
+  "water": "019d87437e91a6877eff83e8abeb69633d2cc537",
+  "last_changes": [
+    {
+      "module": "RepeatInquiry",
+      "source": "Jerusalem Talmud Sotah 2:5:8",
+      "before": [
+        "nehemiah-the-ditch-digger",
+        "rabbi-akiva",
+        "shemaiah",
+        "avtalyon"
+      ],
+      "after": [
+        "nehemiah-the-ditch-digger",
+        "rabbi-akiva",
+        "shemaya-the-teacher",
+        "avtalyon"
+      ]
+    }
+  ],
+  "last_round": {
+    "new_modules": 1521,
+    "new_paragraphs": 4479,
+    "exclusively_old_addresses": 79,
+    "results_on_those_addresses": 170
+  }
+}

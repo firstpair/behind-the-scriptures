@@ -1,0 +1,73 @@
+{
+  "directory": {
+    "aliases": 4184,
+    "entries": 3300,
+    "no_sections": 65,
+    "notes": 250,
+    "section_links": 95892
+  },
+  "overlap": {
+    "VerifiedTalmud.Catalog": {
+      "added": 0,
+      "modules_mentioning_retired_key": [],
+      "newer": 1739,
+      "older": 1740,
+      "retired": [
+        "joshua-b-yehosadaq"
+      ]
+    },
+    "VerifiedTalmud.CatalogAdditions": {
+      "added": 960,
+      "modules_mentioning_retired_key": [],
+      "newer": 1561,
+      "older": 602,
+      "retired": [
+        "rav-huna-b-nira"
+      ]
+    },
+    "bible": "47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5",
+    "current": "104d875724e467f272a579a858723d1e6e183a18",
+    "different": {
+      "base": 163,
+      "extra": 5
+    },
+    "identical": {
+      "base": 2232,
+      "extra": 112,
+      "neither": 2
+    },
+    "ignoring_base": 2233,
+    "ignoring_both": 2345,
+    "imported": "448b26fac52a38d5c1605f9d49daa2af772ae5df",
+    "only_catalogues_differ": 2343,
+    "other_changes": {
+      "VerifiedTalmud.HorayotLotAndShechem": [
+        "VerifiedTalmud.LotAndShechemEcho"
+      ]
+    },
+    "unchanged_throughout": [
+      "VerifiedTalmud.Damages",
+      "VerifiedTalmud.KalVachomer"
+    ]
+  },
+  "register": {
+    "associated_only": [
+      "nahash-the-ammonite",
+      "ram",
+      "rav-hinnana-b-hiyya",
+      "rav-tovi-b-rav-nehemya",
+      "rebbi-abin-b-mamal",
+      "rebbi-jehudah-b-sisin"
+    ],
+    "direct": {
+      "entries": 2799,
+      "links": 149165
+    },
+    "people": {
+      "entries": 2805,
+      "links": 152606
+    },
+    "statements": 108090
+  },
+  "register_sha256": "8ce6527b2e743e00b5a5347dd4554e436b162fd2e634e8fe89dd45334ef18407"
+}

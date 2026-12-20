@@ -1,0 +1,203 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "module": "ManyOrsWithoutAPriest",
+  "revision": "104d875724e467f272a579a858723d1e6e183a18",
+  "history": [
+    {
+      "revision": "f53aeb500fc6f263dcd17cd7349a8e12e5c30c57",
+      "imports": {
+        "VerifiedTalmud/Person.lean": "51690d265fbd9b14118d3ba03f5bad7ec2d94b1dd163cd22a39f65a2f5902e3c",
+        "VerifiedTalmud/Catalog.lean": "5a1fa0ad882d769cc9c2b35e759947b1574110e5df00c05d0a6baf4c49e179ff"
+      },
+      "sha256": "3611b33c1065ec7f20cd4d2859035814df4fa7ee5cfb2ea0f51f2d37f9023898",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "revision": "ef221b2da2656592ccf24ae451f710de7b5b98c4",
+      "imports": {
+        "VerifiedTalmud/Person.lean": "51690d265fbd9b14118d3ba03f5bad7ec2d94b1dd163cd22a39f65a2f5902e3c",
+        "VerifiedTalmud/Catalog.lean": "5a1fa0ad882d769cc9c2b35e759947b1574110e5df00c05d0a6baf4c49e179ff",
+        "VerifiedTalmud/CatalogAdditions.lean": "c355402fd34faf71314d38efa2d6590d67f2242e5139fc168c247495a6ed387b"
+      },
+      "sha256": "c0f75642ae0cbbe0485a2bc96855182133dba4c9f0fa3efff49ac70cebd7b46a",
+      "exit": 0,
+      "errors": []
+    }
+  ],
+  "imports": {
+    "VerifiedTalmud/Person.lean": "51690d265fbd9b14118d3ba03f5bad7ec2d94b1dd163cd22a39f65a2f5902e3c",
+    "VerifiedTalmud/Catalog.lean": "15c27be99ff69f6390d52bcc535b75d52c075c7a5114f84597792797f033481c",
+    "VerifiedTalmud/CatalogAdditions.lean": "946b1952267fb21471790453a2543fd3794fc52e8073a4ab656d603918e2e82a"
+  },
+  "trials": [
+    {
+      "copy": "original",
+      "definition": "rava-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "20087b24ac83aab48ad0e83a43a68ccee08851ee703a416afc96d23dbb13940a",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "copy": "original",
+      "definition": "rava-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "aab81a0f98b1cab50c7969fd786defe70a5a952ee88508d2138adc2f68244c82",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "original",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "7b6dd9e61309c48bbdb71a8b6758ee6be089c7ab298e645b846a1070f3e0b24f",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "original",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "c0f75642ae0cbbe0485a2bc96855182133dba4c9f0fa3efff49ac70cebd7b46a",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "copy": "list",
+      "definition": "rava-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "b22488de65a2f3f3dfe0ad97834429ee045f5c3b0f5c80b704852a8460c78206",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "list",
+      "definition": "rava-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "7c6adad22003a04347056b7ac2225c8756a5f9997d378bc53560cb0b429509be",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "list",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "b5dbd9d2d6919f83891eceb02270c8c608f8ce18a0f2045387ab8e8c249aab62",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "list",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "67859815859a8a69b847aaabfb2a8a2125b1c86d81e71733a8477b4d27a68ba1",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "both",
+      "definition": "rava-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "7921cf9c9ae440e471e49897c60eec2ddbd7016d2d6b2cbf58c6147fa12e31b3",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "copy": "both",
+      "definition": "rava-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "e5eda83ae57d718c86444d6d0538cfca28122428b6b6162561481416fec7fc5a",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "both",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rava-bar-ulla",
+      "sha256": "dde8e344501844ba4b578d501afee8f34c198cb47a5d33378806ce4dc498cde4",
+      "exit": 1,
+      "errors": [
+        {
+          "line": 19,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        },
+        {
+          "line": 26,
+          "diagnostic": "Tactic `decide` proved that the proposition"
+        }
+      ]
+    },
+    {
+      "copy": "both",
+      "definition": "rabbah-bar-ulla",
+      "claims": "rabbah-bar-ulla",
+      "sha256": "8e29adb5df2a4c81982a29e8c72eca35508908d823d111470a29e489d3ca483c",
+      "exit": 0,
+      "errors": []
+    }
+  ]
+}

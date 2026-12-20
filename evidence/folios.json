@@ -1,0 +1,15 @@
+{
+  "verified_talmud": "104d875724e467f272a579a858723d1e6e183a18",
+  "lean_talmud": "0de9d47a1ff420f051ff4a0fbb1666dbf3eb0d9d",
+  "nazir": {
+    "33a": 2,
+    "33b": 0,
+    "34a": 10
+  },
+  "bavli": {
+    "tractates": 37,
+    "sides": 5349,
+    "paragraphs": 81793,
+    "ordered_rows_sha256": "6a5381e0db6b1cc8b9dc0cccb50dd632d5d339860abc99fc8a6f95a7f486a100"
+  }
+}

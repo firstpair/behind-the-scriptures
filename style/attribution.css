@@ -1,0 +1,44 @@
+#attribution {
+  box-sizing: border-box; min-inline-size: 0; color: #102e33;
+  background: #fffdf7; padding: clamp(14px,4vw,28px); margin: 1.4rem 0;
+  font: 1rem/1.52 "Avenir Next", system-ui, sans-serif;
+  border: 1px solid #dac29d; border-top: 3px solid #8b4021;
+}
+#attribution * { box-sizing: border-box; }
+#attribution legend {
+  color: #853c1e; font: bold 1.46rem/1.2 Charter, Georgia, serif;
+  padding: 0 .45em; max-width: 100%;
+}
+#attribution p { margin: 0 0 1em; text-indent: 0; }
+#attribution label, #attribution output, #attribution summary {display:block;}
+#attribution bdi {font:1.24em/1.4 "Arial Hebrew", Arial, sans-serif;}
+#attribution select, #attribution button {
+  color: #102e33; background: white; border: 1px solid #7b8580; border-radius: .3em;
+  font: inherit; min-height: 44px; padding: .45em .52em; cursor: pointer;
+}
+#attribution select { width: 100%; max-width: 100%; margin: .32em 0 0; }
+#attribution label, #attribution select { min-width: 0; }
+#attribution button:hover, #attribution button.next { background: #124a4b; color: white; }
+#attribution button.next:hover { background: #102e33; }
+#attribution :focus-visible { outline:3px solid #ac541b; outline-offset:3px; }
+#attribution .credits, #attribution .copies, #attribution .owners, #attribution .turn {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));
+  gap:.7em; margin: .9em 0;
+}
+#attribution .credits { border-bottom:1px solid #dac29d; padding-bottom:.8em; }
+#attribution .credits span, #attribution .copies span {display:flex;justify-content:space-between;gap:.25em;flex-wrap:wrap;}
+#attribution .credits span {font-weight:600;}
+#attribution .copies span {color:#435452;}
+#attribution output {
+  padding:.95em 1em .8em; margin-top:1.15em; color:#fffef6;
+  background:#102e33; border-left:5px solid #eab96f; font:inherit;
+}
+#attribution output strong { font: bold 1.22em/1.35 Charter, Georgia, serif; }
+#attribution output span { display:block; margin-top:.44em; }
+#attribution output .editor {border-top:1px solid #547274; padding-top:.6em;color:#ffe1aa;}
+#attribution[data-decision="match"] output { border-color: #61b699; }
+#attribution[data-decision="match"] output .editor {color:#b7f5d9;}
+#attribution[data-decision="failed"] output {border-color:#df7747;}
+#attribution output .number {font-size:.84em; color:#c2d6d3; }
+#attribution summary {display:list-item; cursor:pointer; padding:.4rem 0; font-weight:600;}
+#attribution code {overflow-wrap:anywhere; word-break:break-all; white-space:normal; font-size:.88em;}

@@ -1,0 +1,51 @@
+{
+  "earlier": "6f36bae89559a9d457c78cfd1a703beacc8bb7f9",
+  "later": "11b648d003c2165abbe54acfdfe35b022ffdd328",
+  "lean": "Lean (version 4.35.0, x86_64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "imports": {
+    "VerifiedTalmud/Person.lean": "51690d265fbd9b14118d3ba03f5bad7ec2d94b1dd163cd22a39f65a2f5902e3c",
+    "VerifiedTalmud/Catalog.lean": "5a668b324e8e87d6c897db753bb6c9944bd3e0170846d153a09f0e3d3390d901"
+  },
+  "trials": [
+    {
+      "file": "JochebedAtOneHundredThirty",
+      "namespace": "JochebedAtOneHundredThirty",
+      "sha256": "8f7e9570f3e934f64db11cb0e3542ff1f6fa8af6152b372e07123cb8519475b7",
+      "build": 0,
+      "replay": 1,
+      "diagnostic": [
+        "uncaught exception: while replaying declaration 'Talmud.JochebedAtOneHundredThirty.consequence':",
+        "(kernel) application type mismatch",
+        "  id (Eq.refl Bool.true)"
+      ]
+    },
+    {
+      "file": "JochebedAtOneHundredThirty",
+      "namespace": "JochebedYouthRestored",
+      "sha256": "6f1dbcd0ad0c2853283e17ed93a68332e395a0d6e1d91f6ccf4a603ebab633f9",
+      "build": 0,
+      "replay": 0,
+      "diagnostic": []
+    },
+    {
+      "file": "JochebedYouthRestored",
+      "namespace": "JochebedAtOneHundredThirty",
+      "sha256": "8f7e9570f3e934f64db11cb0e3542ff1f6fa8af6152b372e07123cb8519475b7",
+      "build": 0,
+      "replay": 1,
+      "diagnostic": [
+        "uncaught exception: while replaying declaration 'Talmud.JochebedAtOneHundredThirty.consequence':",
+        "(kernel) application type mismatch",
+        "  id (Eq.refl Bool.true)"
+      ]
+    },
+    {
+      "file": "JochebedYouthRestored",
+      "namespace": "JochebedYouthRestored",
+      "sha256": "6f1dbcd0ad0c2853283e17ed93a68332e395a0d6e1d91f6ccf4a603ebab633f9",
+      "build": 0,
+      "replay": 0,
+      "diagnostic": []
+    }
+  ]
+}

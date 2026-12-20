@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "Bavli": {
+      "distinct": 1219118,
+      "listed": 1314496,
+      "lists": 61571,
+      "no_words": 0,
+      "paragraphs": 81793,
+      "range_only_all": 41603,
+      "range_only_none": 20046,
+      "range_only_part": 102,
+      "single_all": 14875,
+      "single_none": 5035,
+      "single_part": 132,
+      "tokens": 1858059,
+      "whole_by_union": 0,
+      "whole_in_one": 56478
+    },
+    "Yerushalmi": {
+      "distinct": 254363,
+      "listed": 260439,
+      "lists": 4820,
+      "no_words": 0,
+      "paragraphs": 12252,
+      "range_only_all": 1324,
+      "range_only_none": 2171,
+      "range_only_part": 8,
+      "single_all": 3331,
+      "single_none": 5372,
+      "single_part": 46,
+      "tokens": 811762,
+      "whole_by_union": 1,
+      "whole_in_one": 4654
+    },
+    "total": {
+      "distinct": 1473481,
+      "listed": 1574935,
+      "lists": 66391,
+      "no_words": 0,
+      "paragraphs": 94045,
+      "range_only_all": 42927,
+      "range_only_none": 22217,
+      "range_only_part": 110,
+      "single_all": 18206,
+      "single_none": 10407,
+      "single_part": 178,
+      "tokens": 2669821,
+      "whole_by_union": 1,
+      "whole_in_one": 61132
+    }
+  },
+  "divided": [
+    [
+      "Jerusalem Talmud Yevamot",
+      "10:7",
+      8,
+      36,
+      [
+        [
+          0,
+          16
+        ],
+        [
+          16,
+          36
+        ]
+      ]
+    ]
+  ],
+  "revision": "104d875724e467f272a579a858723d1e6e183a18"
+}
