@@ -40,7 +40,7 @@ Two scans checked the resulting list of addresses. All 108,090 had a destination
 
 There is a little trap about line numbers in a living book. Add an introductory comment and every address after it can move. We gave the people building the reader a specific Git revision. The line number and the revision belong together, just as a page number belongs to an edition. For a very large file that a web viewer declines to display, the same number remains useful in a local editor.
 
-The [first public integration](https://github.com/firstpair/verifiedtalmud/commit/d22f7d206a307632a41fdbc45bc66fc33e2f2582) carried the proofs. The [next commit](https://github.com/firstpair/verifiedtalmud/commit/104d875724e467f272a579a858723d1e6e183a18) made every target directly addressable. After the push we fetched the public summary and the two files about the speakers and the pot lid. We compared the bytes with the copies on the Mac.
+The [first public integration](https://github.com/firstpair/verifiedtalmud/blob/d22f7d206a307632a41fdbc45bc66fc33e2f2582/AnTT/summary.json) carried the proofs. The [next commit](https://github.com/firstpair/verifiedtalmud/commit/104d875724e467f272a579a858723d1e6e183a18) made every target directly addressable. After the push we fetched the public summary and the two files about the speakers and the pot lid. We compared the bytes with the copies on the Mac.
 
 ## A last surprise in the Bible
 
