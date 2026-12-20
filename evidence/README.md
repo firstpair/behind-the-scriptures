@@ -39,6 +39,22 @@ The report size sums the uncompressed lengths of the individual targets’ text 
 
 The tables use UTF-8, a header row and decimal seconds. The last column provides a key for matching the worker record to the published batch even when a storage location changes.
 
+## Two questions about one proof
+
+The [Talmud](talmud-dependencies.csv.gz) and [main Bible](bible-dependencies.csv.gz) tables give one line per requested theorem. They include the last line of each `--show` report in separate columns and the uncompressed length of the whole report in bytes. Read them without unpacking them first.
+
+```sh
+python3 scripts/dependencies.py
+python3 scripts/dependencies.py Talmud.Shema.onTime_mono Bible.TwoSamuelMighty.according
+python3 scripts/dependencies.py --book bible --order bytes
+```
+
+The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217) subtracts one from the size of the set for `other_items`. It measures `native_items` over the whole set, **including** the target. Each item taking an answer from native code counts once. The axiom column preserves the original spellings and quotation marks. An empty axiom list prints as `none`. A proof can have an empty axiom list and a positive count of items using native code.
+
+[Fresh checks](replays.json) record the results of extracting nine Talmud batches, checking from empty caches and asking both kernels about the named targets. The item and native counts for the whole batch are given alongside the individual measurements. The reader’s chapter gives commands for the evening rule. Substitute the other translated names in `--show` when checking their batches.
+
+The self-contained audit compares every batch’s target count and total report length with the individual rows. With the source checkouts, it compares target names, batch assignments and axiom lists against the released maps. To repeat the original extraction in the workshop, point [read-reports.py](../scripts/read-reports.py) at the directories of verified batches. It checks the ZIP digests and omissions, reads each statement to its end and compares the printed axioms with the structured report. We sort the resulting rows by name and compress the CSV with gzip.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

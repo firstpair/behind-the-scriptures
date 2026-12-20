@@ -13,6 +13,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Ruth 2–4 | [A proof moved to another name](08-the-moving-book.md#what-came-late-to-the-gate) |
 | 2 Samuel 12:1–4 | [An unspecified flock](02-the-lamb.md#the-variable-that-got-in) |
 | 2 Samuel 12:5–9 | [The obligation of the king](02-the-lamb.md#who-owes-four) |
+| 2 Samuel 22:21–26 | [Two native items for a one-letter proof](06-the-second-reading.md#the-reward-of-one-letter) |
 | 1 Kings 10:22 and 2 Chronicles 9:21 | [Four voyages, three intervals](02-the-lamb.md#a-fleet-without-a-calendar) |
 | 1 Kings 14:15 | [The dry reed](02-the-lamb.md#a-reed-and-a-superfluous-instruction) |
 | 1 Chronicles 2:30–31 | [Appaim and Apphaim](01-magog.md#two-names-a-few-thousand-lines-apart) |
@@ -32,6 +33,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Bava Batra 123b:3–4 | [Seven men and six spellings](01-magog.md#seven-men-six-spellings) |
 | Bava Kamma 60b:2–3 | [Does the hour matter?](11-diagnosis.md#warnings-worth-listening-to) |
 | Chagigah 13b:2 | [Two lights](04-five-words.md#two-lights) and [their translation cost](09-the-import.md#the-expensive-flash) |
+| Chullin 6b:5 and 7a:4–9 | [What the city can learn from a leaf](06-the-second-reading.md#the-reward-of-one-letter) |
 | Moed Katan 16a:11 | [A proof hidden in another file](12-the-last-mile.md#a-man-called-adda-mari) |
 | Pesachim 94a:4–8 | [Two possible denominators](16-return.md#who-is-being-answered) |
 | Pesachim 94a:9 | [The pot lid](00-the-lid.md#a-kitchen-measure), [three refusals](10-sixty.md#a-record-of-three-refusals) and [the refutation](16-return.md#who-is-being-answered) |

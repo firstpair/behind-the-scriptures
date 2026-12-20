@@ -1,0 +1,92 @@
+[
+  {
+    "theorem": "Talmud.AddaMariOnEnforcement.fourSpeakers",
+    "batch": "VerifiedTalmud.AbsentOwnersSaleScope-24",
+    "translated": "ml.VerifiedTalmud.AddaMariOnEnforcement.four_speakers",
+    "items_per_kernel": 10627,
+    "axioms": "\"Prim.Axiom.lem\"",
+    "batch_native_items": 4860,
+    "other_items": 1989,
+    "native_items": 310
+  },
+  {
+    "theorem": "Talmud.BundledLeaf.restrict_conclusion",
+    "batch": "VerifiedTalmud.BundleOfDeedsReturned-24",
+    "translated": "ml.VerifiedTalmud.BundledLeaf.restrict_conclusion",
+    "items_per_kernel": 10413,
+    "axioms": "\"Prim.Axiom.lem\"",
+    "batch_native_items": 4689,
+    "other_items": 49,
+    "native_items": 0
+  },
+  {
+    "theorem": "Talmud.ChapterEndingsBavaBatra.chapter1",
+    "batch": "VerifiedTalmud.ChapterEndingsBavaBatra-12",
+    "translated": "ml.VerifiedTalmud.ChapterEndingsBavaBatra.Talmud-ChapterEndingsBavaBatra-chapter1",
+    "items_per_kernel": 8710,
+    "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+    "batch_native_items": 3874,
+    "other_items": 5755,
+    "native_items": 2878
+  },
+  {
+    "theorem": "Talmud.EgyptAndTheSixtieths.textualCase",
+    "batch": "VerifiedTalmud.EchoDuration-24",
+    "translated": "ml.VerifiedTalmud.EgyptAndTheSixtieths.Talmud-EgyptAndTheSixtieths-textual_case",
+    "items_per_kernel": 8399,
+    "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+    "batch_native_items": 3181,
+    "other_items": 3195,
+    "native_items": 1053
+  },
+  {
+    "theorem": "Talmud.FieldVegetables.same_years",
+    "batch": "VerifiedTalmud.FieldIncomeBeforeFinalPayment-24",
+    "translated": "ml.VerifiedTalmud.FieldVegetables.same_years",
+    "items_per_kernel": 10535,
+    "axioms": "none",
+    "batch_native_items": 4689,
+    "other_items": 18,
+    "native_items": 0
+  },
+  {
+    "theorem": "Talmud.InscribedStones.successful_copy",
+    "batch": "VerifiedTalmud.InscribedStones-24",
+    "translated": "ml.VerifiedTalmud.InscribedStones.successful_copy",
+    "items_per_kernel": 10430,
+    "axioms": "none",
+    "batch_native_items": 4663,
+    "other_items": 18,
+    "native_items": 0
+  },
+  {
+    "theorem": "Talmud.Shema.onTime_mono",
+    "batch": "VerifiedTalmud.ShemFromShimonAndTheOpenedMem-24",
+    "translated": "ml.VerifiedTalmud.Shema.OnTime_mono",
+    "items_per_kernel": 10438,
+    "axioms": "\"Prim.Axiom.lem\"",
+    "batch_native_items": 4704,
+    "other_items": 285,
+    "native_items": 47
+  },
+  {
+    "theorem": "Talmud.SkyRatio.no_common_base",
+    "batch": "VerifiedTalmud.SkinLikeFlesh-24",
+    "translated": "ml.VerifiedTalmud.SkyRatio.no_common_base",
+    "items_per_kernel": 10233,
+    "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+    "batch_native_items": 4589,
+    "other_items": 5721,
+    "native_items": 2845
+  },
+  {
+    "theorem": "Talmud.WorldAsALidForGehenna.consequence",
+    "batch": "VerifiedTalmud.WorldAsALidForGehenna-lemmas",
+    "translated": "ml.VerifiedTalmud.WorldAsALidForGehenna.consequence",
+    "items_per_kernel": 4682,
+    "axioms": "\"Prim.Axiom.lem\"",
+    "batch_native_items": 1003,
+    "other_items": 2008,
+    "native_items": 336
+  }
+]

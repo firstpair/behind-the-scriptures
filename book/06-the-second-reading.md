@@ -14,13 +14,26 @@ The last line makes a pair. The first piece, `ht.1`, is evidence that the window
 
 On the [AnTT side](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/AnTT/sources/src/VerifiedTalmud/Shema.antt#L69), it takes a moment to recognise our old friend. There is a record with a field called `out`. There are temporary names `s2` and `s3`. There are separate operations for taking the left and right parts of a conjunction. The name of the order fact has acquired a hyphen.
 
+Here is the generated body, with the lines broken to show the parts.
+
+```text
+OnTime_mono n r s t h ht =
+  let s2 : Ω = (inst_le_nat).le n.opening t in
+  let s3 : Ω = (inst_lt_nat).lt t (deadline n r) in
+  record { out =
+    ∧ᵖ_intro s2 ((inst_lt_nat).lt t (deadline n s))
+      (∧ᵖ_left s2 s3 ht.out)
+      (Nat-lt_of_lt_of_le t (deadline n r) (deadline n s)
+        (record { out = ∧ᵖ_right s2 s3 ht.out }) h).out }
+```
+
 Follow `s2`. It says that the opening of the night precedes or equals *t*. Follow `s3`. It says that *t* precedes the deadline under *r*. Take the left proof out of the record. Feed the right proof and *h* to the order fact. Put the results together and put them in a record again.
 
 We have just done something that counted for more than seeing the word *passed* twice. We have checked, for a small example, what the second proposition means and how its evidence corresponds to the first.
 
 ## Where the tactics went
 
-People would ask whether we had written a programme to turn a Lean tactic into the equivalent AnTT tactic. Consider the lamb, the voyages and the reed. What should the translation of `decide` be in the branch where the best thing to do was erase it?
+Could a translator simply replace each Lean tactic with an AnTT tactic? Consider the lamb, the voyages and the reed. What should the translation of `decide` be in the branch where the best thing to do was erase it?
 
 By the time our translator arrives, Lean has already run the tactics. Its compiled declarations contain terms that serve as evidence for their types. We can open those declarations and ask which other declarations they need. A proof of the evening rule brings along the definitions of a night, a rule, a deadline, the order of natural numbers, and a great deal that the short printed proof leaves to the reader and Lean’s libraries.
 
@@ -79,3 +92,37 @@ These results supply instructive contrast cases for the other 108,088. A reporte
 Our project allowed excluded middle, choice for sets and a choice function for coded types called `eps`. The upstream check examines the type of that function against a separate existence result and rejects a displayed target resting on the set-choice axiom `ac`. The [trust discussion](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/DETAILS.md) distinguishes what is checked there from the mathematical argument about eliminating a choice function. The table is a report on actual dependencies, with all those qualifications.
 
 The two proofs about endives and stones and the two proofs about the world make four theorems. We mention this because “the two exceptions” came to mean quite different things at different ends of the workbench.
+
+## The reward of one letter
+
+Try to predict the last line of the report for [2 Samuel 22:21–26](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelMighty.lean#L214). David sings of being rewarded according to his righteousness. Here is the whole Lean theorem in our collection, with room to see both sides of the implication.
+
+```lean
+theorem according (justice reward : Nat)
+    (h : reward = justice) : reward = justice := h
+```
+
+Everything to the right of the last equals sign is a single letter. If somebody gives you the equality, hand it back. The model takes a considerable liberty in measuring both reward and justice in natural numbers. It also takes the relation between them as given. What arithmetic could there possibly be for the computer to do?
+
+We opened the report. Four other items. Two items that took an answer from native code. Axioms, none.
+
+We had been asking the wrong question. The number two counts items, and the checker has had to handle natural numbers even to *state* this theorem. The [counting code](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217) looks at the target together with everything it rests on. It counts each item that used the extension once, however often it may have used it. One cannot work backwards from two to two arithmetical operations in David’s song.
+
+There is a pleasing converse in the Talmud. At the end of [a study of a bundled leaf](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/BundledLeaf.lean#L66) we are invited to reason from a local exemption to an exemption for a city. Someone supplies a rule for crossing that distance, provided we can establish that the areas agree. Can we always get across with just the local fact and the rule?
+
+If the areas agree, of course. To test the converse, choose the easiest local fact in the world, `True`. For the conclusion we want in the city, choose the very proposition that the areas agree. The rule now says that if the areas agree, and we have our easy fact, then the areas agree. We can furnish that rule on the spot. Anyone who can get us across in every case has just established that the areas agree.
+
+The translated proof rests on 49 other items. Here the native count is zero. The report lists excluded middle. A reader who has just followed the argument may find that last detail surprising. It is a good reason to remember the difference between a dependency of the particular translation and a logical necessity.
+
+We took the two questions to the first 17,374 Bible reports. Do any items in the proof and its dependencies use native code? Does the axiom list contain anything? All four answers occur.
+
+| Report for a Bible target | No native items | One or more |
+| --- | ---: | ---: |
+| Empty axiom list | 770 | 289 |
+| At least one axiom | 811 | 15,504 |
+
+And the endives and the stones? We unpacked the two Talmud batches again, started with empty caches and asked for those proofs by name. For the endives the checker counted 4,689 items using native code in the batch. For the stones it counted 4,663. Each named proof rested on exactly eighteen other items. Each had a native count of zero.
+
+We read the last lines of all 108,090 Talmud reports to see how unusual that was. Seventy-eight had a native count of zero. Seventy-six of those named excluded middle. Only the endives and the stones had both columns clear. They shared another distinction. Eighteen was the smallest number of supporting items we found anywhere in that collection. The next smallest was forty-two.
+
+In each of those batches there are over ten thousand items. One can tell a very misleading story about an endive by quoting the right number from the wrong line.

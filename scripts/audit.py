@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import statistics
 import subprocess
+import dependencies
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -86,8 +87,54 @@ def check_history():
     check(history[-1]["source"]=="13539" and not counts[history[-1]["start"]],"last register")
     check(data["bible_snapshot"].startswith(starts[-1]["snapshot"]),"last snapshot")
 
+def check_reports(book, files, expected):
+    batches = {r["batch"]:r for f in files for r in ledger(f)}
+    replays = {r["theorem"]:r for r in read(root/"evidence/replays.json")
+               if r["batch"] in batches}
+    names = set()
+    counts, sizes, ax, depths = Counter(), Counter(), Counter(), Counter()
+    for row in dependencies.rows(book):
+        name, group = row["theorem"], row["batch"]
+        check(name not in names and group in batches, name)
+        names.add(name)
+        limit = int(batches[group]["items_per_kernel"])
+        check(0 <= row["native_items"] <= row["other_items"]+1 <= limit, name)
+        counts[group] += 1
+        sizes[group] += row["bytes"]
+        depths[row["other_items"]] += 1
+        ax[row["axioms"], row["native_items"] == 0] += 1
+        if name in replays:
+            sample = replays.pop(name)
+            check(all(row[k] == sample[k] for k in ("batch", "other_items", "native_items", "axioms")), name)
+            check(limit == sample["items_per_kernel"] and
+                  row["native_items"] <= sample["batch_native_items"] <= limit, name)
+    check(not replays and ax == expected, f"{book} dependency totals {ax}")
+    check(counts == {k:int(v["targets"]) for k,v in batches.items()}, book+" report counts")
+    check(sizes == {k:int(v["target_reports_bytes"]) for k,v in batches.items()}, book+" report sizes")
+    if book == "talmud":
+        check(sorted(depths)[:2] == [18,42] and depths[18] == 2, "shortest dependency lists")
+    print(f"Matched {len(names):,} {book.title()} reports to {len(batches):,} batch totals.")
+
+def compare_reports(repo, book, idx):
+    samples = {s["theorem"]:s for s in read(root/"evidence/replays.json")}
+    for r in dependencies.rows(book):
+        name = r["theorem"]
+        batch, path, sym, ax = idx[name]
+        check((batch, ax) == (r["batch"], r["axioms"]), name)
+        if name in samples:
+            manifest = read(repo/"AnTT"/"batches"/(batch+".json"))
+            mod = path.removeprefix("sources/src/").removesuffix(".antt").replace("/",".")
+            check(samples[name]["translated"] == ".".join([manifest["project"]["name"],mod,sym]),name)
+
 def local():
     check_history()
+    lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
+    check_reports("bible", ["bible-main"], {
+        (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
+    check_reports("talmud", ["talmud-batches"], {
+        (lem,True):76, (lem,False):79742, (both,False):28270, ("none",True):2})
+    samples = read(root/"evidence/replays.json")
+    check(len({r["theorem"] for r in samples}) == len(samples) == 9, "fresh replays")
     check(len(run["diagnostics"]) == 17, "diagnostic count")
     records = run["diagnostics"]
     check(len({(r["file"],r["snapshot"]) for r in records}) == run["lean_invocation_failures"] == 16,
@@ -131,6 +178,10 @@ def talmud(repo):
     folder = repo / "AnTT"
     verify_batches(folder,["talmud-batches"])
     idx = read(folder/"theorems.json")
+    compare_reports(repo, "talmud", idx)
+    printed = (root/"book/06-the-second-reading.md").read_text().split("```text\n")[1].split("```")[0]
+    original = (folder/idx["Talmud.Shema.onTime_mono"][1]).read_text()
+    check(" ".join(printed.split()) in " ".join(original.split()), "Shema proof body")
     registered = [r["theorem"] for f in (repo/"statements").glob("*.json") for r in read(f)]
     check(set(registered) == idx.keys() and len(registered)==108090, "Talmud register")
     check(len({row[1] for row in idx.values()})==50354, "Talmud source locations")
@@ -190,6 +241,7 @@ def bible(repo):
     lengths=[len(r["words"]) for r in q]
     check((min(lengths),lengths.count(3),max(lengths))==(3,993,27),"quotation lengths")
     if (repo/"AnTT"/"theorems.json").exists():
+        compare_reports(repo, "bible", read(repo/"AnTT"/"theorems.json"))
         check(len(read(repo/"AnTT"/"theorems.json"))==sum(groups.values()), "Bible AnTT coverage")
     print("Checked the Bible source snapshot, inventory and quotation analysis.")
 

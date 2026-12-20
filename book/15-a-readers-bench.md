@@ -103,6 +103,22 @@ passed
 
 There are three names on the command line after we expand the variable `axioms`. There was just one in the report for the movement theorem. The command specifies what we would allow in the project. The theorem’s own report records what it used.
 
-To try the pot lid, set the name to `Talmud.WorldAsALidForGehenna.consequence` and use a fresh directory in place of `shema` in **both** commands. Look for 4,682 items. To explore the two unusually economical proofs, begin by looking up `Talmud.FieldVegetables.same_years` and `Talmud.InscribedStones.successful_copy`. Check the last word on the line where the earlier result reported excluded middle.
+Ask for that report from your own cache. The translated name has a capital O where the Lean name had a small one.
+
+```sh
+(
+  set -e
+  cd "$work/shema"
+  axioms=Prim.Axiom.ac,Prim.Axiom.lem,ml.Base.Choice.eps
+  antt-core --kernel both -j 1 --memory-limit 4GiB \
+    --step-limit 500000000 --arena-nodes 1073741823 \
+    --allow-native-ext nat --allow-axioms "$axioms" \
+    --show ml.VerifiedTalmud.Shema.OnTime_mono "$PWD/cache"
+)
+```
+
+Look near the end. The evening rule rests on 285 other items. For the named proof and its dependencies you should read 47 where the whole batch said 4,704. Only excluded middle appears on this line.
+
+To try the pot lid, set the name to `Talmud.WorldAsALidForGehenna.consequence` and use a fresh directory in place of `shema` in the extraction and first check. Look for 4,682 items. The name for `--show` is `ml.VerifiedTalmud.WorldAsALidForGehenna.consequence`. To explore the two unusually economical proofs, begin by looking up `Talmud.FieldVegetables.same_years` and `Talmud.InscribedStones.successful_copy`. Check the last word on the line where the earlier result reported excluded middle.
 
 Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.

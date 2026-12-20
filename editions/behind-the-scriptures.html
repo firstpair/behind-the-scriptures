@@ -729,11 +729,20 @@ fun _ =&gt; (YehudaAndYoseOnTwoVisions.textualCase).2</code></pre>
   ⟨ht.1, Nat.lt_of_lt_of_le ht.2 h⟩</code></pre>
 <p>The last line makes a pair. The first piece, <code>ht.1</code>, is evidence that the window has opened. Both rules have the same opening. Keep that evidence. The second piece needs a small argument. We know that <em>t</em> precedes the first deadline, and that the first deadline is no later than the second. A library fact about the order of natural numbers gives us what we want.</p>
 <p>On the <a href="https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/AnTT/sources/src/VerifiedTalmud/Shema.antt#L69">AnTT side</a>, it takes a moment to recognise our old friend. There is a record with a field called <code>out</code>. There are temporary names <code>s2</code> and <code>s3</code>. There are separate operations for taking the left and right parts of a conjunction. The name of the order fact has acquired a hyphen.</p>
+<p>Here is the generated body, with the lines broken to show the parts.</p>
+<pre class="text"><code>OnTime_mono n r s t h ht =
+  let s2 : Ω = (inst_le_nat).le n.opening t in
+  let s3 : Ω = (inst_lt_nat).lt t (deadline n r) in
+  record { out =
+    ∧ᵖ_intro s2 ((inst_lt_nat).lt t (deadline n s))
+      (∧ᵖ_left s2 s3 ht.out)
+      (Nat-lt_of_lt_of_le t (deadline n r) (deadline n s)
+        (record { out = ∧ᵖ_right s2 s3 ht.out }) h).out }</code></pre>
 <p>Follow <code>s2</code>. It says that the opening of the night precedes or equals <em>t</em>. Follow <code>s3</code>. It says that <em>t</em> precedes the deadline under <em>r</em>. Take the left proof out of the record. Feed the right proof and <em>h</em> to the order fact. Put the results together and put them in a record again.</p>
 <p>We have just done something that counted for more than seeing the word <em>passed</em> twice. We have checked, for a small example, what the second proposition means and how its evidence corresponds to the first.</p>
 <section id="where-the-tactics-went" class="level2">
 <h2>Where the tactics went</h2>
-<p>People would ask whether we had written a programme to turn a Lean tactic into the equivalent AnTT tactic. Consider the lamb, the voyages and the reed. What should the translation of <code>decide</code> be in the branch where the best thing to do was erase it?</p>
+<p>Could a translator simply replace each Lean tactic with an AnTT tactic? Consider the lamb, the voyages and the reed. What should the translation of <code>decide</code> be in the branch where the best thing to do was erase it?</p>
 <p>By the time our translator arrives, Lean has already run the tactics. Its compiled declarations contain terms that serve as evidence for their types. We can open those declarations and ask which other declarations they need. A proof of the evening rule brings along the definitions of a night, a rule, a deadline, the order of natural numbers, and a great deal that the short printed proof leaves to the reader and Lean’s libraries.</p>
 <p>The source file is an account of how to obtain evidence. A compiled declaration gives us the evidence in the form Lean has accepted. The translation begins there.</p>
 <p>There is a price for beginning so late. We have lost the convenience of knowing that a few thousand operations were once the author’s casual <code>by decide</code>. An expensive computation has become part of the object we have undertaken to translate. That is how an exercise involving a pot lid could become the hardest little calculation in the Talmud run.</p>
@@ -790,6 +799,43 @@ fun _ =&gt; (YehudaAndYoseOnTwoVisions.textualCase).2</code></pre>
 <p>These results supply instructive contrast cases for the other 108,088. A reported dependency tells us about the proof and its imported definitions as translated. It cannot tell us that every conceivable proof of the underlying claim requires the same axiom. Deciding that question would be another project.</p>
 <p>Our project allowed excluded middle, choice for sets and a choice function for coded types called <code>eps</code>. The upstream check examines the type of that function against a separate existence result and rejects a displayed target resting on the set-choice axiom <code>ac</code>. The <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/DETAILS.md">trust discussion</a> distinguishes what is checked there from the mathematical argument about eliminating a choice function. The table is a report on actual dependencies, with all those qualifications.</p>
 <p>The two proofs about endives and stones and the two proofs about the world make four theorems. We mention this because “the two exceptions” came to mean quite different things at different ends of the workbench.</p>
+</section>
+<section id="the-reward-of-one-letter" class="level2">
+<h2>The reward of one letter</h2>
+<p>Try to predict the last line of the report for <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelMighty.lean#L214">2 Samuel 22:21–26</a>. David sings of being rewarded according to his righteousness. Here is the whole Lean theorem in our collection, with room to see both sides of the implication.</p>
+<pre class="lean"><code>theorem according (justice reward : Nat)
+    (h : reward = justice) : reward = justice := h</code></pre>
+<p>Everything to the right of the last equals sign is a single letter. If somebody gives you the equality, hand it back. The model takes a considerable liberty in measuring both reward and justice in natural numbers. It also takes the relation between them as given. What arithmetic could there possibly be for the computer to do?</p>
+<p>We opened the report. Four other items. Two items that took an answer from native code. Axioms, none.</p>
+<p>We had been asking the wrong question. The number two counts items, and the checker has had to handle natural numbers even to <em>state</em> this theorem. The <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217">counting code</a> looks at the target together with everything it rests on. It counts each item that used the extension once, however often it may have used it. One cannot work backwards from two to two arithmetical operations in David’s song.</p>
+<p>There is a pleasing converse in the Talmud. At the end of <a href="https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/BundledLeaf.lean#L66">a study of a bundled leaf</a> we are invited to reason from a local exemption to an exemption for a city. Someone supplies a rule for crossing that distance, provided we can establish that the areas agree. Can we always get across with just the local fact and the rule?</p>
+<p>If the areas agree, of course. To test the converse, choose the easiest local fact in the world, <code>True</code>. For the conclusion we want in the city, choose the very proposition that the areas agree. The rule now says that if the areas agree, and we have our easy fact, then the areas agree. We can furnish that rule on the spot. Anyone who can get us across in every case has just established that the areas agree.</p>
+<p>The translated proof rests on 49 other items. Here the native count is zero. The report lists excluded middle. A reader who has just followed the argument may find that last detail surprising. It is a good reason to remember the difference between a dependency of the particular translation and a logical necessity.</p>
+<p>We took the two questions to the first 17,374 Bible reports. Do any items in the proof and its dependencies use native code? Does the axiom list contain anything? All four answers occur.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Report for a Bible target</th>
+<th style="text-align: right;">No native items</th>
+<th style="text-align: right;">One or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty axiom list</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">289</td>
+</tr>
+<tr>
+<td>At least one axiom</td>
+<td style="text-align: right;">811</td>
+<td style="text-align: right;">15,504</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the endives and the stones? We unpacked the two Talmud batches again, started with empty caches and asked for those proofs by name. For the endives the checker counted 4,689 items using native code in the batch. For the stones it counted 4,663. Each named proof rested on exactly eighteen other items. Each had a native count of zero.</p>
+<p>We read the last lines of all 108,090 Talmud reports to see how unusual that was. Seventy-eight had a native count of zero. Seventy-six of those named excluded middle. Only the endives and the stones had both columns clear. They shared another distinction. Eighteen was the smallest number of supporting items we found anywhere in that collection. The next smallest was forty-two.</p>
+<p>In each of those batches there are over ten thousand items. One can tell a very misleading story about an endive by quoting the right number from the wrong line.</p>
 </section>
 <div class="next"><a href="#the-machine-in-the-next-room">The machine in the next room →</a></div>
 </section><section id="the-machine-in-the-next-room" class="level1">
@@ -1675,7 +1721,18 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
 <p>For this chapter we extracted the evening prayer’s batch anew and checked it on the Linux worker with the installed library. We saw the names of the kernels, <code>new</code> and <code>proved</code>. Each processed 208 modules. The report gave us the same 10,438 items, with 4,704 items taking an answer from native code. The last line was one word.</p>
 <pre class="text"><code>passed</code></pre>
 <p>There are three names on the command line after we expand the variable <code>axioms</code>. There was just one in the report for the movement theorem. The command specifies what we would allow in the project. The theorem’s own report records what it used.</p>
-<p>To try the pot lid, set the name to <code>Talmud.WorldAsALidForGehenna.consequence</code> and use a fresh directory in place of <code>shema</code> in <strong>both</strong> commands. Look for 4,682 items. To explore the two unusually economical proofs, begin by looking up <code>Talmud.FieldVegetables.same_years</code> and <code>Talmud.InscribedStones.successful_copy</code>. Check the last word on the line where the earlier result reported excluded middle.</p>
+<p>Ask for that report from your own cache. The translated name has a capital O where the Lean name had a small one.</p>
+<pre class="sh"><code>(
+  set -e
+  cd &quot;$work/shema&quot;
+  axioms=Prim.Axiom.ac,Prim.Axiom.lem,ml.Base.Choice.eps
+  antt-core --kernel both -j 1 --memory-limit 4GiB \
+    --step-limit 500000000 --arena-nodes 1073741823 \
+    --allow-native-ext nat --allow-axioms &quot;$axioms&quot; \
+    --show ml.VerifiedTalmud.Shema.OnTime_mono &quot;$PWD/cache&quot;
+)</code></pre>
+<p>Look near the end. The evening rule rests on 285 other items. For the named proof and its dependencies you should read 47 where the whole batch said 4,704. Only excluded middle appears on this line.</p>
+<p>To try the pot lid, set the name to <code>Talmud.WorldAsALidForGehenna.consequence</code> and use a fresh directory in place of <code>shema</code> in the extraction and first check. Look for 4,682 items. The name for <code>--show</code> is <code>ml.VerifiedTalmud.WorldAsALidForGehenna.consequence</code>. To explore the two unusually economical proofs, begin by looking up <code>Talmud.FieldVegetables.same_years</code> and <code>Talmud.InscribedStones.successful_copy</code>. Check the last word on the line where the earlier result reported excluded middle.</p>
 <p>Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.</p>
 </section>
 <div class="next"><a href="#the-last-word">The last word →</a></div>
@@ -1794,6 +1851,10 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
 <td><a href="#who-owes-four">The obligation of the king</a></td>
 </tr>
 <tr>
+<td>2 Samuel 22:21–26</td>
+<td><a href="#the-reward-of-one-letter">Two native items for a one-letter proof</a></td>
+</tr>
+<tr>
 <td>1 Kings 10:22 and 2 Chronicles 9:21</td>
 <td><a href="#a-fleet-without-a-calendar">Four voyages, three intervals</a></td>
 </tr>
@@ -1865,6 +1926,10 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
 <tr>
 <td>Chagigah 13b:2</td>
 <td><a href="#two-lights">Two lights</a> and <a href="#the-expensive-flash">their translation cost</a></td>
+</tr>
+<tr>
+<td>Chullin 6b:5 and 7a:4–9</td>
+<td><a href="#the-reward-of-one-letter">What the city can learn from a leaf</a></td>
 </tr>
 <tr>
 <td>Moed Katan 16a:11</td>
