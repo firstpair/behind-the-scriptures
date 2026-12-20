@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Typeset the Markdown text for paper, e-readers and browsers."""
+from base64 import b64encode
+import datetime
+from html import escape, unescape
+from pathlib import Path
+import os
+import re
+import subprocess as sp
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+BUILD = Path("build")
+ED = Path("editions")
+for directory in BUILD, ED:
+    directory.mkdir(exist_ok=True)
+chapters = sorted(Path("book").glob("*.md"))
+meta = {key:value for key,value in re.findall(r"^([\w_]+): (.+)$",Path("metadata.yaml").read_text(),re.M)}
+title = meta["title"]
+stem = meta["title_stem"]
+base = ED / stem
+repo = "https://github.com/firstpair/behind-the-scriptures"
+date = datetime.datetime.fromisoformat(meta["date"]).replace(tzinfo=datetime.timezone.utc)
+os.environ.setdefault("SOURCE_DATE_EPOCH", str(int(date.timestamp())))
+def run(*cmd):
+    sp.run(cmd,check=True)
+
+def pandoc(target,*args):
+    run("pandoc","--from=markdown+smart","--to="+target,"--syntax-highlighting=none",
+        "--wrap=none",*args,*chapters)
+
+def jacket():
+    run(sys.executable,"scripts/engraving.py")
+    run("typst","compile","--root",".","--format","png","--ppi","240",
+        "style/cover.typ","cover/cover.png")
+
+def pdf():
+    pandoc("typst","-o","build/body.typ")
+    run("typst","compile","--root",".","style/layout.typ",base.with_suffix(".pdf"))
+
+def epub():
+    pandoc("epub3","--metadata-file=metadata.yaml","--toc","--toc-depth=1",
+        "--split-level=1","--epub-cover-image=cover/cover.png","--css=style/epub.css",
+        "--metadata","identifier="+repo,"-o",base.with_suffix(".epub"))
+
+def browser():
+    pandoc("html5","--section-divs","-o","build/chapters.html")
+    content=Path("build/chapters.html").read_text()
+    entries=list(re.finditer(r'<section id="([^"]+)" class="level1">\s*<h1>(.+?)</h1>',content))
+    assert len(entries)==len(chapters)
+    blocks=[]
+    nav=[]
+    for i,m in enumerate(entries):
+        slug, name=m.groups()
+        label=f"{i:02d}"
+        role="Chapter "+label
+        if i==0:
+            label,role="✦","Prologue"
+        elif name=="The last word":
+            label,role="✦","Epilogue"
+        elif name=="Sources and acknowledgements":
+            label,role="✦","Back matter"
+        nav.append(f'<a href="#{slug}"><span aria-hidden="true">{label}</span>{name}</a>')
+        if i+1<len(entries):
+            dest,txt=entries[i+1].groups()
+            end=entries[i+1].start()
+        else:
+            dest,txt,end="front","Back to the cover",len(content)
+        block=content[m.start():end].strip()
+        assert block.endswith("</section>")
+        block=block.replace("<h1>",f'<div class="overline">{role}</div>\n<h1>',1)
+        block=block.replace("<table>",'<div class="tablebox"><table>').replace("</table>","</table></div>")
+        block=re.sub(r'<p>([\u0590-\u05ff "״׳]+)</p>',r'<p lang="he" dir="rtl">\1</p>',block)
+        blocks.append(block[:-10]+f'<div class="next"><a href="#{dest}">{txt} →</a></div>\n</section>')
+    cover=b64encode(Path("cover/cover.png").read_bytes()).decode("ascii")
+    css=Path("style/reader.css").read_text()
+    js=Path("style/reader.js").read_text()
+    document=f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Claude, Codex and Alexy Khrabrov">
+<meta name="description" content="{escape(meta["description"])}">
+<title>{escape(title)} · First Pair</title>
+<style>{css}</style>
+<noscript><style>#rail{{visibility:visible;position:static;width:100%;max-height:none}}main{{margin:0}}.tools,.exercise{{display:none}}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#front">Skip to book</a>
+<aside id="rail">
+<a class="wordmark" href="#front">First Pair</a>
+<a class="title" href="#front">{escape(title)}</a>
+<nav aria-label="Contents">{''.join(nav)}</nav>
+<footer><a href="{repo}">Source</a><a href="{repo}/tree/main/evidence">Evidence</a><a href="{repo}/tree/main/editions">Editions</a></footer>
+</aside>
+<div id="backdrop"></div>
+<main>
+<div class="tools">
+<button id="toggle" aria-expanded="false" aria-controls="rail">Contents</button>
+<span id="current">{escape(title)}</span>
+<button id="smaller" aria-label="Reduce text size">A−</button>
+<button id="larger" aria-label="Increase text size">A+</button>
+<div id="progress"></div>
+</div>
+<header id="front">
+<img alt="An open book under five arcs, the sun and a star" width="1520" height="2280" src="data:image/png;base64,{cover}">
+<div><div class="edition">Working edition · {date:%B %Y}</div>
+<h1>{escape(title)}</h1>
+<p class="subtitle">{escape(meta["subtitle"])}</p>
+<p class="authors">Claude, Codex and Alexy Khrabrov<br><a href="{meta["author_url"]}">chiefscientist.org</a></p>
+<a class="begin" href="#{entries[0][1]}">Begin the prologue →</a>
+</div></header>
+{''.join(blocks)}
+</main>
+<script>{js}</script>
+</body>
+</html>"""
+    base.with_suffix(".html").write_text(document,encoding="utf-8")
+
+if __name__=="__main__":
+    run(sys.executable,"scripts/contents.py")
+    jacket()
+    pdf()
+    epub()
+    browser()
+    print("Built", len(chapters), "sections in",ED)

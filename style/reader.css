@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+:root{--sea:#102e33;--rust:#8b4021;--gold:#efc381;--rule:#dac29d;--muted:#526361;--page:1.24rem;--rail:clamp(285px,24vw,340px);color-scheme:light}
+body{margin:0;background:#fff;color:#111a18;font:var(--page)/1.63 Charter,"Iowan Old Style",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:#145557;text-decoration-color:#9dbdb8;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #c37a32;outline-offset:4px}
+.skip{position:absolute;top:-100px;left:12px;background:white;padding:10px;z-index:10}
+.skip:focus{top:10px}
+#rail{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;background:var(--sea);color:#fff7e1;padding:32px 15px 18px;z-index:3;font:15px/1.36 "Avenir Next",system-ui,sans-serif}
+.wordmark,.overline,.edition,.tag{font:600 .69rem/1.4 "Avenir Next",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.wordmark{color:var(--gold);text-decoration:none;margin:0 15px 12px}
+.wordmark:before{content:"✦";font-size:1.05em;margin-right:12px}
+#rail a:hover{color:#fff}
+#rail .title{font:1.55rem/1.16 Baskerville,Georgia,serif;color:#fff4d8;text-decoration:none;margin:0 15px 23px}
+#rail nav{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#536c6c transparent;border-top:1px solid #406064;padding:12px 0}
+#rail nav a{display:grid;align-items:baseline;grid-template-columns:28px 1fr;padding:9px 12px;color:#e0e8e4;text-decoration:none;border-left:2px solid transparent}
+#rail nav a:hover{background:#1d4347}
+#rail nav a[aria-current]{background:#21484b;color:#fff6e1;border-left-color:var(--gold)}
+#rail nav span{font-size:.72rem;color:var(--gold);font-variant-numeric:tabular-nums}
+#rail footer{margin-top:auto;border-top:1px solid #406064;padding:16px 14px 0;font-size:.83rem;display:flex;gap:18px}
+#rail footer a{color:#dfebe6}
+main{margin-left:var(--rail);display:flow-root}
+.tools{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:2;background:white;border-bottom:1px solid #e3eae6;line-height:1;padding:11px clamp(12px,4vw,68px);font:600 .82rem/1.3 "Avenir Next",system-ui,sans-serif;color:#375453}
+#current{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;cursor:pointer;color:var(--sea);background:white;border:1px solid #c7d7d2;border-radius:5px;padding:7px 11px}
+button:hover{background:#ebf3ee}
+button:disabled{opacity:.48;cursor:default}
+#toggle{display:none}
+#progress{position:absolute;bottom:-1px;left:0;height:2px;width:100%;background:#aa5a28;transform-origin:left;transform:scaleX(0)}
+#front,.level1{margin:0 auto;max-width:calc(35em + 96px);padding:3.4em 48px 0;scroll-margin-top:56px}
+#front{display:grid;grid-template-columns:37% minmax(0,1fr);gap:7%;align-items:center;max-width:calc(40em + 80px);padding-top:clamp(50px,9vh,120px);padding-bottom:3em}
+#front img{display:block;width:100%;height:auto;box-shadow:0 15px 26px -10px #0f292d69}
+#front h1{font:normal clamp(2.35rem,4.3vw,3.45rem)/1.03 Baskerville,Georgia,serif;letter-spacing:-.03em;color:var(--sea);margin:.35em 0}
+#front .subtitle{font:italic 1.16em/1.34 Baskerville,Georgia,serif;color:var(--rust);margin:0 0 1em}
+#front .authors{line-height:1.4;font-size:.97em}
+#front .authors a{font-size:.87em}
+#front .begin{display:inline-block;color:#fffbe9;background:var(--sea);border-radius:4px;padding:.85em 1.1em;text-decoration:none;font:600 .9rem/1.3 "Avenir Next",system-ui,sans-serif}
+.edition,.tag,.overline{color:var(--rust)}
+.level1{border-top:1px solid var(--rule);padding-bottom:4em}
+.level1>h1{font:normal 2.15em/1.1 Baskerville,Georgia,serif;margin:.32em 0 .8em;color:var(--sea);letter-spacing:-.02em;text-wrap:balance}
+.level2{scroll-margin-top:86px}
+h2{font:normal 1.5em/1.18 Baskerville,Georgia,serif;color:#143e40;margin:1.45em 0 .5em;text-wrap:balance}
+p,li{overflow-wrap:anywhere;orphans:3;widows:3}
+p{margin:.8em 0}
+blockquote{margin:1.2em 0;border-left:2px solid #b96c3c;padding:.12em 1.1em;font-size:1.06em;color:#184446}
+blockquote p{margin:0}
+[dir=rtl]{font-size:1.22em}
+pre,code{font: .83em/1.52 "SFMono-Regular",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+code{color:#143f40}
+pre{background:#eef5f2;border-left:3px solid #54948b;padding:1em;white-space:pre-wrap;tab-size:2}
+pre code{font-size:1em;color:#102e33}
+.tablebox{overflow-x:auto;margin:1.6em 0}
+table{width:100%;border-collapse:collapse;font:.78em/1.43 "Avenir Next",system-ui,sans-serif}
+th,td{text-align:left;padding:.62em .75em;border-bottom:1px solid #d1dedb}
+thead{color:#fff;background:#183e40}
+tbody tr:nth-child(even){background:#f1f6f4}
+td.changed{background:#f7d799;color:#582309;font-weight:bold}
+.next{display:flex;justify-content:flex-end;margin-top:2.3em;font:600 .81rem/1.4 "Avenir Next",system-ui,sans-serif}
+.next a{text-decoration:none;text-align:right;max-width:95%}
+.next a:hover{text-decoration:underline}
+.exercise{border:1px solid #b1c9bf;padding:1em;margin:-.65em 0 1.65em;font:.85em/1.5 "Avenir Next",system-ui,sans-serif}
+.exercise label{display:flex;align-items:center;gap:.55em;font-weight:600;cursor:pointer}
+.exercise input{width:1.1em;height:1.1em;accent-color:#135158;flex:none}
+.exercise output{display:block;color:#324f4e;margin-top:.45em}
+#backdrop{display:none}
+@media(max-width:930px){
+ main{margin:0}
+ #rail{width:min(87vw,345px);visibility:hidden;max-height:100dvh}
+ body.open #rail{visibility:visible}
+ #toggle{display:block}
+ body.open #backdrop{position:fixed;inset:0;display:block;background:#0d232984;z-index:2}
+ body.open{overflow:hidden}
+}
+@media(max-width:630px){
+ :root{--page:1.12rem}
+ #front,.level1{padding:2.4em 1.2em}
+ #front{display:block;padding-top:2em;text-align:center}
+ #front img{width:min(60vw,208px);margin:0 auto 1.7em}
+ #front h1{font-size:2.23rem}
+ #front .subtitle{font-size:1.11em;max-width:20em;margin:0 auto}
+ .level1>h1{font-size:1.93em}
+ h2{font-size:1.4em}
+ .tools{gap:5px;font-size:.76rem}
+ table{font-size:.77em}
+ td,th{padding:.47em .53em}
+}
+@media print{
+ #rail,.tools,.skip,.next,#backdrop,.exercise,#front .begin{display:none}
+ main{margin:0}
+ body{color:black;font-size:11pt}
+ .level1{break-before:page;padding:0;border:none}
+ pre,table,blockquote{break-inside:avoid}
+ h1,h2{break-after:avoid}
+}

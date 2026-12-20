@@ -1,0 +1,51 @@
+// Optional browser checks. Install Playwright with Chromium, then run with Node.
+const { chromium } = require("playwright")
+const assert = require("node:assert/strict")
+const path = require("node:path")
+const fs = require("node:fs")
+const { pathToFileURL } = require("node:url")
+const root=path.resolve(__dirname,"..")
+const file=pathToFileURL(path.join(root,"editions/behind-the-scriptures.html")).href
+const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).length
+;(async () => {
+  const browser=await chromium.launch({executablePath:process.env.CHROME || undefined})
+  try {
+    for (const [width,height] of [[1420,920],[390,844],[320,740]]) {
+      const page=await browser.newPage({viewport:{width,height}})
+      const errors=[]
+      page.on("pageerror", err=>errors.push(err.message))
+      const net=[]
+      page.on("request", req=>{if(req.url().startsWith("http"))net.push(req.url())})
+      await page.goto(file)
+      assert.equal(await page.locator(".level1").count(),count)
+      assert.equal(await page.locator("#rail nav a").count(),count)
+      assert.equal(await page.locator("#front img").evaluate(img=>img.naturalWidth),1520)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      assert.equal(await page.evaluate(()=>[...document.querySelectorAll("a[href^='#']")].every(a=>document.getElementById(a.hash.slice(1)))),true)
+      await page.screenshot({path:path.join(root,"build","reader-"+width+".png")})
+      await page.locator(".begin").click()
+      await page.waitForSelector("#rail nav a[aria-current]",{state:"attached"})
+      const initial=await page.locator("body").evaluate(e=>parseFloat(getComputedStyle(e).fontSize))
+      await page.locator("#larger").click()
+      assert.ok(await page.locator("body").evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>initial)
+      await page.locator("#smaller").click()
+      if(width<930)await page.locator("#toggle").click()
+      await page.locator("#rail nav a").filter({hasText:"A reader at the bench"}).click()
+      if(width<930)await page.locator("#rail").waitFor({state:"hidden"})
+      const pencil = page.locator("#the-pencil")
+      const control = pencil.locator(".exercise input")
+      await control.check()
+      assert.equal(await pencil.locator(".changed").count(),3)
+      assert.equal(await pencil.locator("tbody tr").nth(2).locator("td").nth(2).textContent(),"yes")
+      await page.evaluate(()=>document.querySelector("#the-pencil .tablebox").scrollIntoView({block:"center"}))
+      await page.screenshot({path:path.join(root,"build","test-"+width+".png")})
+      await control.uncheck()
+      assert.equal(await pencil.locator(".changed").count(),0)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      assert.deepEqual(net,[])
+      assert.deepEqual(errors,[])
+      await page.close()
+      console.log("Passed at",width)
+    }
+  } finally { await browser.close() }
+})().catch(e=>{console.error(e);process.exitCode=1})

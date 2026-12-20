@@ -10,6 +10,10 @@ Two short proofs about the area of the world used up every allowance we gave the
 
 [Begin with the prologue](book/00-the-lid.md)
 
+Download the **[PDF](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.pdf)** · **[EPUB](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.epub)** · **[Offline HTML](https://github.com/firstpair/behind-the-scriptures/raw/refs/heads/main/editions/behind-the-scriptures.html)**
+
+Save the HTML file and open it in a browser to try the midnight exercise in *A reader at the bench*.
+
 This working edition tells the story of the Lean to AnTT conversion. The separate accounts of building the Talmud and Bible models in Lean will join it later. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
 
 <br clear="all">
@@ -40,6 +44,6 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 
 ## For readers and contributors
 
-[Incident records and reproducible counts](evidence/README.md) · [Notes for the two Lean accounts](EDITORIAL.md)
+[Incident records and reproducible counts](evidence/README.md) · [Notes for the two Lean accounts](EDITORIAL.md) · [Building the editions](BUILD.md)
 
 Run `python3 scripts/audit.py` for the self-contained examples. The evidence guide explains how to repeat the full comparison with local checkouts of the two proof collections.

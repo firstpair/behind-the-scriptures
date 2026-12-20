@@ -2,8 +2,10 @@
 import math
 from pathlib import Path
 
-def engraving():
+def engraving(light=False):
     ink, gold, copper, page = '#102e33', '#e6b977', '#bd754e', '#fff4d8'
+    if light:
+        ink, gold, copper, page = '#ffffff', '#99542b', '#be8a57', '#175559'
     lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="800" height="416" viewBox="0 0 800 416">']
     def stroke(data, width=1.6, colour=gold, fill="none", extra=""):
         lines.append(f'<path d="{data}" fill="{fill}" stroke="{colour}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round" {extra}/>')
@@ -61,3 +63,4 @@ if __name__=="__main__":
     path=Path(__file__).resolve().parents[1]/'cover'
     path.mkdir(exist_ok=True)
     (path/'folio.svg').write_text(engraving())
+    (path/'folio-light.svg').write_text(engraving(light=True))

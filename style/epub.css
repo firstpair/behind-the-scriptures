@@ -1,0 +1,24 @@
+html, body, body.epub, section, main, article, p, li, blockquote {
+  background-color: #fff;
+  color: #000;
+}
+body {margin: 0 4%; font-family:serif; line-height:1.48; text-align:left;}
+h1,h2,h3 {line-height:1.19; text-align:left; font-weight:normal; page-break-after:avoid; color:#153738;}
+h1 {font-size:1.75em; margin: 1.7em 0 .9em;}
+h2 {font-size:1.34em; margin: 1.45em 0 .6em;}
+p {text-indent:0; margin:.75em 0; orphans:2; widows:2;}
+li {margin-bottom:.4em;}
+a {color:#00474b; text-decoration:underline;}
+nav ol{padding-left:1.25em;}
+nav li a {color:#000;}
+blockquote {border-left:2px solid #79512f; margin:1.2em .3em; padding-left:1em;}
+pre,code {font-family:monospace; font-size:.86em; color:#000; overflow-wrap:anywhere; word-wrap:break-word;}
+pre {white-space:pre-wrap; font-size:.78em; line-height:1.36; padding:.6em; background-color:#f0f2f1;}
+pre code {font-size:1em;}
+table {width:100%; border-collapse:collapse; margin:1em 0; font-size:.83em; color:#000;}
+td,th {border-bottom:1px solid #888; text-align:left; padding:.32em .24em; overflow-wrap:anywhere;}
+th {background-color:#edf2f0;}
+tr {page-break-inside:avoid;}
+#titlepage,.titlepage,.author,.subtitle,.date {text-align:center;}
+.subtitle {font-style:italic;}
+img {max-width:100%; height:auto;}
