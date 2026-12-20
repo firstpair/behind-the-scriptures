@@ -32,7 +32,7 @@
   }
 }
 #set page(width:456pt,height:684pt,
- margin:(x:45pt,top:55pt,bottom:51pt),
+ margin:(x:44pt,top:55pt,bottom:51pt),
  header-ascent:38%,footer-descent:35%,
  header:running,footer:context {
    if here().page()>2 {
@@ -40,8 +40,8 @@
      align(center,counter(page).display("1"))
    }
  })
-#set text(font:bodyface,size:11.6pt,fill:ink,lang:"en",region:"GB",hyphenate:false)
-#set par(leading: .54em, spacing:1.02em, justify:false)
+#set text(font:bodyface,size:11.5pt,fill:ink,lang:"en",region:"GB",hyphenate:true)
+#set par(leading: .56em, spacing:1em, justify:true)
 #set block(spacing:.84em)
 #show link: set text(fill:rgb("075a60"))
 #show link: underline.with(stroke:.38pt+rgb("80b1ae"), offset:.15em)
@@ -78,7 +78,7 @@
   pagebreak(weak:true)
   block(above:0pt,below:17pt,sticky:true,{
     let i=query(selector(chapters).before(it.location())).len() - 1
-    let label=if i==0 {[PROLOGUE]} else if it.body==[The last word] {[EPILOGUE]} else if it.body==[Sources and acknowledgements] {[SOURCES]} else {[CHAPTER #numstr(i)]}
+    let label=if i==0 {[PROLOGUE]} else if it.body==[The last word] {[EPILOGUE]} else if it.body==[Sources and acknowledgements] {[SOURCES]} else if it.body==[Passage index] {[INDEX]} else {[CHAPTER #numstr(i)]}
     eyebrow(label)
     v(10pt)
     set text(font:serif,weight:"regular",size:29pt,tracking:-.25pt,fill:sea)
@@ -122,7 +122,7 @@
   for (i,head) in query(chapters).enumerate() {
     let loc=head.location()
     let num=counter(page).at(loc).first()
-    let idx=if i==0 or head.body in ([The last word],[Sources and acknowledgements]) {diamond()} else {eyebrow(numstr(i))}
+    let idx=if i==0 or head.body in ([The last word],[Sources and acknowledgements],[Passage index]) {diamond()} else {eyebrow(numstr(i))}
     block(width:100%, grid(columns:(25pt,1fr,24pt),align:(left+horizon,left+horizon,right+horizon),idx,link(loc,head.body),text(font:sans,size:9pt,fill:muted,str(num))))
   }
 }

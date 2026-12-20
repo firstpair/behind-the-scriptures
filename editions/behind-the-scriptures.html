@@ -108,7 +108,7 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 <aside id="rail">
 <a class="wordmark" href="#front">First Pair</a>
 <a class="title" href="#front">Formalising the Bible and the Talmud</a>
-<nav aria-label="Contents"><a href="#the-last-two"><span aria-hidden="true">✦</span>The last two</a><a href="#the-country-and-the-son"><span aria-hidden="true">01</span>The country and the son</a><a href="#how-many-sheep-did-the-rich-man-own"><span aria-hidden="true">02</span>How many sheep did the rich man own?</a><a href="#what-does-a-whole-book-weigh"><span aria-hidden="true">03</span>What does a whole book weigh?</a><a href="#five-words-of-lightning"><span aria-hidden="true">04</span>Five words of lightning</a><a href="#the-theorem-that-missed-its-train"><span aria-hidden="true">05</span>The theorem that missed its train</a><a href="#reading-the-same-proof-twice"><span aria-hidden="true">06</span>Reading the same proof twice</a><a href="#the-machine-in-the-next-room"><span aria-hidden="true">07</span>The machine in the next room</a><a href="#the-bible-changed-while-we-were-reading-it"><span aria-hidden="true">08</span>The Bible changed while we were reading it</a><a href="#two-talmuds-on-the-same-desk"><span aria-hidden="true">09</span>Two Talmuds on the same desk</a><a href="#a-proof-in-three-small-pieces"><span aria-hidden="true">10</span>A proof in three small pieces</a><a href="#what-kind-of-wrong"><span aria-hidden="true">11</span>What kind of wrong?</a><a href="#the-proof-behind-the-link"><span aria-hidden="true">12</span>The proof behind the link</a><a href="#the-dog-goes-on-ahead"><span aria-hidden="true">13</span>The dog goes on ahead</a><a href="#how-much-longer"><span aria-hidden="true">14</span>How much longer?</a><a href="#a-reader-at-the-bench"><span aria-hidden="true">15</span>A reader at the bench</a><a href="#the-last-word"><span aria-hidden="true">✦</span>The last word</a><a href="#sources-and-acknowledgements"><span aria-hidden="true">✦</span>Sources and acknowledgements</a></nav>
+<nav aria-label="Contents"><a href="#the-last-two"><span aria-hidden="true">✦</span>The last two</a><a href="#the-country-and-the-son"><span aria-hidden="true">01</span>The country and the son</a><a href="#how-many-sheep-did-the-rich-man-own"><span aria-hidden="true">02</span>How many sheep did the rich man own?</a><a href="#what-does-a-whole-book-weigh"><span aria-hidden="true">03</span>What does a whole book weigh?</a><a href="#five-words-of-lightning"><span aria-hidden="true">04</span>Five words of lightning</a><a href="#the-theorem-that-missed-its-train"><span aria-hidden="true">05</span>The theorem that missed its train</a><a href="#reading-the-same-proof-twice"><span aria-hidden="true">06</span>Reading the same proof twice</a><a href="#the-machine-in-the-next-room"><span aria-hidden="true">07</span>The machine in the next room</a><a href="#the-bible-changed-while-we-were-reading-it"><span aria-hidden="true">08</span>The Bible changed while we were reading it</a><a href="#two-talmuds-on-the-same-desk"><span aria-hidden="true">09</span>Two Talmuds on the same desk</a><a href="#a-proof-in-three-small-pieces"><span aria-hidden="true">10</span>A proof in three small pieces</a><a href="#what-kind-of-wrong"><span aria-hidden="true">11</span>What kind of wrong?</a><a href="#the-proof-behind-the-link"><span aria-hidden="true">12</span>The proof behind the link</a><a href="#the-dog-goes-on-ahead"><span aria-hidden="true">13</span>The dog goes on ahead</a><a href="#how-much-longer"><span aria-hidden="true">14</span>How much longer?</a><a href="#a-reader-at-the-bench"><span aria-hidden="true">15</span>A reader at the bench</a><a href="#the-last-word"><span aria-hidden="true">✦</span>The last word</a><a href="#sources-and-acknowledgements"><span aria-hidden="true">✦</span>Sources and acknowledgements</a><a href="#passage-index"><span aria-hidden="true">✦</span>Passage index</a></nav>
 <footer><a href="https://github.com/firstpair/behind-the-scriptures">Source</a><a href="https://github.com/firstpair/behind-the-scriptures/tree/main/evidence">Evidence</a><a href="https://github.com/firstpair/behind-the-scriptures/tree/main/editions">Editions</a></footer>
 </aside>
 <div id="backdrop"></div>
@@ -277,7 +277,8 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 <h2>Two names a few thousand lines apart</h2>
 <p>While the Bible catalogue was being revised we saw seven reports of an unknown identifier, <code>Catalog.hurl</code>. In another run of snapshots we saw six reports about <code>Catalog.appaim</code>. Both errors arose while compiling the same file of keys. They required quite different repairs.</p>
 <p>The key for Hurl tried to use a declaration that the particular catalogue in the snapshot no longer supplied. A glance at the end of the word suggests a familiar confusion between a lower-case <em>l</em> and an <em>i</em>. The files give us a way of checking that guess. The old table already contained <strong>both</strong> Huri and Hurl. Substituting Huri everywhere would have put a person in a slot reserved for a spelling. The <a href="https://github.com/firstpair/verifiedbible/commit/0b05912d5ab16c0f8767faa379b03da1fe6b7d15">recorded change</a> keeps the person <code>huri</code> and changes the spelling key to <code>huri-douay</code>.</p>
-<p>Appaim, on the other hand, was right there. Lean could even tell us the type of the thing it had found. The key constructor expected a catalogue entry and had received a person. The <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Keys.lean">current key</a> uses the person constructor and supplies the key text.</p>
+<p>The reason to keep a spelling of its own is visible in two verses. In <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BNum.lean#L520">Numbers 13:6</a> the printed Huri is the father of Saphat. The record for the person has a key beginning with <em>hori</em>. In <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/B1Ch.lean#L211">1 Chronicles 5:14</a> a printed Huri occurs between Abihail and Jara in a genealogy. This time the person has the key <em>huri</em>. The two verses share one spelling key. A reader might quite reasonably want to find both before deciding which Huri to follow.</p>
+<p>Appaim, on the other hand, was right there. Lean could even tell us the type of the thing it had found. The key constructor expected a catalogue entry and had received a person. The <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Keys.lean">current key</a> uses the person constructor and supplies the key text. The adjacent record gives the printed spelling <em>Apphaim</em>, with the extra h a reader will find in <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/B1Ch.lean#L96">1 Chronicles 2:30–31</a>.</p>
 <p>Thirteen messages. Two recurring mismatches. We caught working files in the middle of revisions, so neither the count of messages nor the fact that two files disagreed for a while tells us how many mistakes their authors made. The log is wonderfully good at telling us what the machine saw. It knows very little about the circumstances in which somebody was typing.</p>
 <p>A false proposition, a missing name, and a value of the wrong type once occupied adjacent lines in our notes. Only one of the three had survived long enough for Lean to judge it false.</p>
 </section>
@@ -290,6 +291,10 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
 <p>Nathan tells David about a rich man who spares his own flocks and takes a poor man’s one lamb to feed a traveller. David pronounces judgement. Nathan tells him whom he has judged.</p>
 <p>In our working copy of the formalisation of 2 Samuel 12, an identifier for the rich flock appeared three times on a troublesome line. We went looking for the number attached to it.</p>
 <p>There was none.</p>
+<p>We were looking at dispatch 134. Go back one dispatch and the first lines of the very same file supply a number.</p>
+<pre class="lean"><code>def richFlock : Nat := 1000
+def poorFlock : Nat := 1</code></pre>
+<p>The thousand we began this chapter with was the actual choice in the earlier book. Between the two snapshots the first definition had disappeared. The old sentence comparing the sizes of the two flocks was still there, word for word.</p>
 <section id="the-variable-that-got-in" class="level2">
 <h2>The variable that got in</h2>
 <p>The file did give a number for the poor flock. The first few words of Lean below are enough to define it. The rest is the proposition and proof as they stood in a working snapshot, spread over several lines.</p>
@@ -343,7 +348,7 @@ theorem oneLamb :
 </tbody>
 </table></div>
 <p>A universally quantified version of the early statement would fail in the first two rows. Assigning the rich man a particular number larger than one would make the example work. Which verse would we cite for the choice of that number?</p>
-<p>The <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelHouse.lean#L88">later version</a> has an explicit parameter, <code>rich : Nat</code>, and an explicit assumption, <code>many : poorFlock &lt; rich</code>. The theorem also names Nathan and David and takes the fact of the telling as a premise. It returns that fact together with three consequences of taking a lamb.</p>
+<p>At dispatch 135 the <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/TwoSamuelHouse.lean#L88">later version</a> has an explicit parameter, <code>rich : Nat</code>, and an explicit assumption, <code>many : poorFlock &lt; rich</code>. The theorem also names Nathan and David and takes the fact of the telling as a premise. It returns that fact together with three consequences of taking a lamb.</p>
 <ul>
 <li>The poor man is left with zero.</li>
 <li>Something would remain of the rich man’s flock.</li>
@@ -853,7 +858,7 @@ MIR: 2679 batches</code></pre>
 <p>We took a photograph of the work, in the unromantic sense of reading its bytes. Include the tracked Lean files and the new Lean files that had yet to be committed. Include the two registers of arguments and quotations. Include the toolchain and the Lake configuration, where a precise revision of Verified Talmud is named. Follow the Talmud imports to that revision.</p>
 <p>For the Bible files we made a table with a path down the left and a SHA-256 digest down the right. Serialise the table with its keys in order, take a digest of that, and print the first forty hexadecimal characters. A compact name for a very large object.</p>
 <p>At a glance it looks like a Git revision. Both can be forty characters long. The one beginning <code>56f80f11</code> in this account names a <em>working snapshot</em>. The one beginning <code>47c31b01</code> identifies the <a href="https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5">Bible commit</a> whose sources we checked against it. Typing the first into Git would send you on a fruitless errand.</p>
-<p>A photograph taken by walking from book to book is vulnerable to movement. For a new snapshot, we took another reading after a short interval and looked for agreement. This reduces the risk of catching half a save. A writer can pause between editing two related files for much longer than that interval. We have seven messages about Hurl to prove the point.</p>
+<p>A photograph taken by walking from book to book is vulnerable to movement. For a new snapshot, we took another reading after a short interval and looked for agreement. This reduces the risk of catching half a save. A writer can pause between editing two related files for much longer than that interval. The seven messages about Hurl illustrated the risk.</p>
 </section>
 <section id="the-question-on-a-pipe" class="level2">
 <h2>The question on a pipe</h2>
@@ -867,16 +872,96 @@ MIR: 2679 batches</code></pre>
 <section id="the-race-between-a-theorem-and-its-entry" class="level2">
 <h2>The race between a theorem and its entry</h2>
 <p>The first live snapshot reported 12,597 arguments and 3,410 quotations in its registers. At the end the registers held 13,539 and 3,472. Nor did the two kinds of file always move together. A theorem might be in the source before the next pass of the programme that wrote the index.</p>
-<p>On one pass, a module called <em>NamesAtWater</em> had seven declarations where the register had given the scheduler zero. <em>TobiasRoutes</em> offered four under the same circumstances. <em>JudithMarch</em> offered nine. If a proof arrives in the woods and the register has not yet heard it, does it exist?</p>
-<p>We took the simple top-level declarations in the relevant source modules into account. A message recorded the two counts whenever the source superseded the register. We saw 471 such messages involving 68 different module names. These are sightings during editing. A single lag can be visible again and again. Nor is every change an addition. What mattered was comparing the actual names.</p>
+<p>On one pass, a module called <em>NamesAtWater</em> had seven declarations where the register had given the scheduler zero. <em>TobiasRoutes</em> offered four under the same circumstances. <em>JudithMarch</em> offered nine. Those results could have gone unrequested until the register caught up.</p>
+<p>We took the simple top-level declarations in the relevant source modules into account. A message recorded the two counts whenever the source superseded the register. We saw 471 such messages involving 68 different module names. These are sightings during editing. A single lag can be visible again and again. We found 507 distinct extra names among them. Finding a name was about to become a more difficult business.</p>
 <p>A later, wider inventory checked the names in the primary selection against the source scan and looked for the other families of results. We had made two very different sorts of omission possible. A current register can lag behind its own source. A perfectly current register can also be the wrong place to look for a theorem about an entirely different part of the library.</p>
+</section>
+<section id="what-came-late-to-the-gate" class="level2">
+<h2>What came late to the gate</h2>
+<p>When we laid the 471 messages out in order, they made a rather extraordinary pattern. In 464 of them the register offered no names for the module. Every one of the other seven concerned the same woman.</p>
+<p>Ruth.</p>
+<p>Here are the positions of her book in the sequence of dispatches. A dispatch is an occasion on which we started the worker with a particular set of files. Its number tells us the order. A long act of composition and a momentary save can each separate two dispatches.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Dispatch</th>
+<th style="text-align: right;">In the register</th>
+<th style="text-align: right;">In the Lean file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>55</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>56 through 62</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>63</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table></div>
+<p>We opened all nine snapshots. Four new names had appeared in the source. One concerned the owner of the field and the woman working there, a second the nearer relative, a third the combined offer at the gate, a fourth the public transfer. The same four names stayed ahead of the register for seven consecutive starts.</p>
+<p>Our first account of this episode was going to say that we had caught the arrival of four fine new arguments about particular people. We had even picked out our favourite line of the new proof about Boaz.</p>
+<p>Then we found the line in the old file.</p>
+<p>Take each of the declarations under its new name. Cover up just the name. Look for the rest of the declaration, including the proof, in the earlier file. We found four exact matches.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Name in dispatch 55</th>
+<th>Where the same argument went in 56</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>knowledge</td>
+<td>fieldReport</td>
+</tr>
+<tr>
+<td>priority</td>
+<td>nearerClaim</td>
+</tr>
+<tr>
+<td>redeemer</td>
+<td>combinedOffer</td>
+</tr>
+<tr>
+<td>witnesses</td>
+<td>publicTransfer</td>
+</tr>
+</tbody>
+</table></div>
+<p>What had happened to the old names? All four were still there. Each now introduced a calculation on a pair of switches.</p>
+<p>Look at the <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/Ruth.lean#L146">two arguments at the gate</a>. In the new <code>redeemer</code> the switches ask whether there is agreement about the field and whether there is agreement about the marriage. A combined agreement fails exactly when one or both answers are no. There are four possible rows. Lean tries all four.</p>
+<p>The travelling argument, now called <code>combinedOffer</code>, gives the first answer to the nearer relative. He has agreed to the first matter. We also have his refusal of the obligation towards Ruth, and a promise by Boaz that takes effect on that refusal.</p>
+<p>Try to infer the marriage from the first yes. The relative himself supplies a counterexample. We have the yes we would need to start the inference and the refusal that rules out its conclusion. At the very same time, the refusal supplies what Boaz needs to act on his promise.</p>
+<p>Two uses of one no. It stops an inference for one man and starts an inference for another. You can see them next to one another in the last line of the proof.</p>
+<pre class="lean"><code>exact ⟨promise yields,fun inference =&gt; yields (inference first)⟩</code></pre>
+<p>Here <code>first</code> is the initial agreement and <code>yields</code> is the refusal. Try putting the refusal in just one half of the pair. The other half is left asking for it.</p>
+<p>At dispatch 60 someone reading the register under <code>redeemer</code> would have seen the argument about the two men. Someone asking the translator for <code>redeemer</code> in the current source would have got the switches. Both would have found exactly the name they had requested.</p>
+<p>By dispatch 63 the register and source were in agreement. The most disconcerting part of those seven intervening starts was the ease with which we could have printed a completely successful report on the old list of seventeen names.</p>
+</section>
+<section id="twenty-three-quiet-starts" class="level2">
+<h2>Twenty-three quiet starts</h2>
+<p>We went back through all 174 starts with a new test. This time we took the text of each registered Bible argument and found the declaration of that name in the corresponding source file. We compared the statement as printed, following the register maker’s rule for separating it from the proof. We did this more than two million times.</p>
+<p>In 23 starts the two lists of argument names agreed perfectly, yet the printed statement of at least one argument differed. This is the test the example at the gate had taught us to try. At each of those starts a monitor watching only the two counts would have had nothing to report.</p>
+<p>At the busiest point, dispatch 138, there were 350 differences under matching names. Across all the starts we saw 16,532 such differences, involving 1,935 distinct names in 108 modules. The same discrepancy can be carried through many dispatches. A change in spacing can make two texts different. The comparison by itself says nothing about logical equivalence.</p>
+<p>There is an opposite danger. At dispatch 134, the sentence about the rich man’s flock was identical to the one we had seen in the old file. It was the definition of the flock, further up the page, that had disappeared. A test confined to the printed theorem could give us a reassuring answer at the very moment when Lean could no longer prove it.</p>
+<p>On the last dispatch all 13,539 registered arguments matched their source declarations, including the proofs. We kept <a href="https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/proof-comparison.csv">the observations for each start</a> so a later reader could see the differences come and go.</p>
 </section>
 <section id="an-archive-earns-a-second-use" class="level2">
 <h2>An archive earns a second use</h2>
 <p>Think of a proof in a room with a door to a second room, and a door from there to a third. A single definition changed in the third room. Nobody touched the first room. Can we carry yesterday’s proof straight across?</p>
 <p>We chose a deliberately conservative test. Start with the requested modules. Follow every imported module down to the leaves. Compare the digests of the sources in that entire set, often called the dependency closure. Include the toolchain and the build configuration. Compare the module and theorem selections and the fingerprints of the tools. Then compare the archive with the digest on its receipt.</p>
 <p>One scheme protects compiled Lean objects and another protects completed translations. A Lean object has a stamp that includes the compiler version, the source digest and the digests of its imported objects. A completed translation also has to identify the checking programme, the translator, the AnTT binaries and the checking script. We kept the earlier snapshot identifier on a carried receipt.</p>
-<p>As the Bible changed, the live log recorded 4,438 occasions on which the scheduler found a batch already verified. One proof could travel through several successive snapshots. We would have been inflating our achievement grotesquely had we added the lengths of those target lists to the size of the Bible.</p>
+<p>As the Bible changed, the live log recorded 4,438 occasions on which the scheduler found a batch already verified. There was a small trap in counting even these. Searching for lines that began with the words <code>Already verified</code> gave us 4,423. The output of several workers could arrive on the same line. We found <code>Already verified</code> in the middle of other lines, and on four occasions the next word ran straight into it, giving us <code>Already verifiedElapsed</code>. We counted the phrase wherever it occurred.</p>
+<p>One proof could travel through several successive snapshots. We would have been inflating our achievement grotesquely had we added the lengths of those target lists to the size of the Bible.</p>
 <p>There is another risk in reporting savings. A change in a central catalogue can invalidate almost every certificate of sameness, while leaving the wording of nearly every argument intact. Some days the chief benefit of a cache is the care with which it tells you to start over.</p>
 </section>
 <section id="the-last-reading" class="level2">
@@ -1156,6 +1241,9 @@ MIR: 2679 batches</code></pre>
 </section>
 <section id="warnings-worth-listening-to" class="level2">
 <h2>Warnings worth listening to</h2>
+<p>The same follower recorded 1,335 warning lines from Lean with file and line addresses. Fold together occurrences with the same file, line, column and first line of the message and there are 96 left, in 86 files. That folding rule has its own hazards. A single addition at the top of a file can move an old warning to a new line. We kept the original counts beside the folded ones.</p>
+<p>Of the 1,335 messages, 1,321 concerned names that were never explicitly referenced. Thirteen reported that the simplifier already closed the goal. One reported an unused argument to the simplifier. These were warnings. The command left over after the rewrite in the reed proof had been an error. A suggestion to shorten a proof can sound very much like an explanation of why it failed.</p>
+<p>It would have been easy to blame the Bible’s authors for all the noise. Of the 96 distinct locations in this particular run, 93 were in Talmud files we were compiling as dependencies. The other three were in <em>Beyond Jordan</em>, <em>Hosea Houses</em> and <em>Nile Decree</em>.</p>
 <p>One warning said a variable called <code>daytime</code> was never explicitly referenced. At first reading it sounded like an excellent candidate for removal.</p>
 <p>The <a href="https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/PlagueInTheCityGatherYourFeet.lean">passage model</a> concerns an argument in Bava Kamma 60b over whether a distinction between day and night survives a second citation. The model has two switches. It defines the output in terms of the first switch alone. Then it proves a statement about that output for either value of the second switch.</p>
 <p>Suppose a programme asks us to set a switch and always ignores it. That can be a defect. Suppose the question we came to ask is whether flipping that switch makes a difference. We shall be rather glad the author kept it on the panel.</p>
@@ -1657,6 +1745,178 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
 <h2>What a reader can inspect</h2>
 <p>The <a href="https://github.com/firstpair/behind-the-scriptures">book repository</a> contains the manuscript and the <a href="https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/README.md">evidence guide</a>. It includes the diagnostic register, batch measurements, versions and a programme for repeating the comparisons. The records preserve the distinction between a failed attempt and its eventual success. They omit unrelated conversation and the contents of private working directories.</p>
 <p>Our use of “whole” is tied to the named editions, registers and measures of coverage described in the text. Our priority claim in the subtitle has yet to be established by an independent historical survey. Corrections to a reference, a count or a reading can be made against a specific passage in the <a href="https://github.com/firstpair/behind-the-scriptures/tree/main/book">public manuscript</a>.</p>
+</section>
+<div class="next"><a href="#passage-index">Passage index →</a></div>
+</section><section id="passage-index" class="level1">
+<div class="overline">Reference</div>
+<h1>Passage index</h1>
+<p>Follow a link to the discussion of a passage. Numbers follow the individual source registers. For differences between editions, the rows name the edition or the language of the particular address.</p>
+<section id="biblical-passages" class="level2">
+<h2>Biblical passages</h2>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Passage</th>
+<th>Question in the book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genesis 10:2 and Ezekiel 38:2</td>
+<td><a href="#what-was-on-the-cards">A son and a country called Magog</a></td>
+</tr>
+<tr>
+<td>Genesis 49:32, Hebrew</td>
+<td><a href="#the-difference-between-nothing-and-nothing">Eight words with no direct parallel</a></td>
+</tr>
+<tr>
+<td>Exodus 13:11–16 and 34:18</td>
+<td><a href="#warnings-worth-listening-to">A premise about departure and arrival</a></td>
+</tr>
+<tr>
+<td>Numbers 13:6 and 1 Chronicles 5:14</td>
+<td><a href="#two-names-a-few-thousand-lines-apart">Two entries for the printed name Huri</a></td>
+</tr>
+<tr>
+<td>Ruth 2–4</td>
+<td><a href="#what-came-late-to-the-gate">A proof moved to another name</a></td>
+</tr>
+<tr>
+<td>2 Samuel 12:1–4</td>
+<td><a href="#the-variable-that-got-in">An unspecified flock</a></td>
+</tr>
+<tr>
+<td>2 Samuel 12:5–9</td>
+<td><a href="#who-owes-four">The obligation of the king</a></td>
+</tr>
+<tr>
+<td>1 Kings 10:22 and 2 Chronicles 9:21</td>
+<td><a href="#a-fleet-without-a-calendar">Four voyages, three intervals</a></td>
+</tr>
+<tr>
+<td>1 Kings 14:15</td>
+<td><a href="#a-reed-and-a-superfluous-instruction">The dry reed</a></td>
+</tr>
+<tr>
+<td>1 Chronicles 2:30–31</td>
+<td><a href="#two-names-a-few-thousand-lines-apart">Appaim and Apphaim</a></td>
+</tr>
+<tr>
+<td>Tobit 5:17 and 6:1–3, Russian</td>
+<td><a href="#where-the-dog-went">The dog, the tears and the Tigris</a></td>
+</tr>
+<tr>
+<td>Psalm 151:1–7, Russian</td>
+<td><a href="#after-the-last-psalm">One brother is enough</a></td>
+</tr>
+<tr>
+<td>Song of Songs 1:1, Hebrew</td>
+<td><a href="#the-difference-between-nothing-and-nothing">The separate heading</a></td>
+</tr>
+<tr>
+<td>Ezekiel 1:14</td>
+<td><a href="#two-lights">A quotation and a biconditional</a></td>
+</tr>
+<tr>
+<td>Revelation 20:7–9</td>
+<td><a href="#can-the-computer-tell-us-whom-john-meant">Whom does the index mean?</a></td>
+</tr>
+<tr>
+<td>Revelation 22:21</td>
+<td><a href="#the-trip-to-the-end-of-revelation">Looking one verse beyond the end</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="mishnah-and-babylonian-talmud" class="level2">
+<h2>Mishnah and Babylonian Talmud</h2>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Passage</th>
+<th>Question in the book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mishnah Berakhot 1:1</td>
+<td><a href="#the-missing-address">A missing theorem</a> and <a href="#the-pencil">a test at midnight</a></td>
+</tr>
+<tr>
+<td>Bava Batra 2a:1 to 17a:7</td>
+<td><a href="#the-partners">The partners and the promise to return</a></td>
+</tr>
+<tr>
+<td>Bava Batra 123b:3–4</td>
+<td><a href="#seven-men-six-spellings">Seven men and six spellings</a></td>
+</tr>
+<tr>
+<td>Bava Kamma 60b:2–3</td>
+<td><a href="#warnings-worth-listening-to">Does the hour matter?</a></td>
+</tr>
+<tr>
+<td>Chagigah 13b:2</td>
+<td><a href="#two-lights">Two lights</a> and <a href="#the-expensive-flash">their translation cost</a></td>
+</tr>
+<tr>
+<td>Moed Katan 16a:11</td>
+<td><a href="#a-man-called-adda-mari">A proof hidden in another file</a></td>
+</tr>
+<tr>
+<td>Pesachim 94a:4–8</td>
+<td><a href="#who-is-being-answered">Two possible denominators</a></td>
+</tr>
+<tr>
+<td>Pesachim 94a:9</td>
+<td><a href="#a-kitchen-measure">The pot lid</a>, <a href="#a-record-of-three-refusals">three refusals</a> and <a href="#who-is-being-answered">the refutation</a></td>
+</tr>
+<tr>
+<td>Sukkah 5b:5–6</td>
+<td><a href="#the-expensive-flash">A second slow translation</a></td>
+</tr>
+<tr>
+<td>Taanit 10a:9–10</td>
+<td><a href="#the-last-word">A parallel account with different endings</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="jerusalem-talmud" class="level2">
+<h2>Jerusalem Talmud</h2>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Passage</th>
+<th>Question in the book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nedarim 6:8:3</td>
+<td><a href="#two-quiet-exceptions">Endives in two years</a></td>
+</tr>
+<tr>
+<td>Sotah 7:5:2</td>
+<td><a href="#two-quiet-exceptions">Who could have copied the inscription?</a></td>
+</tr>
+<tr>
+<td>Terumot 8:3:29</td>
+<td><a href="#the-fourth-word">Which Yoḥanan was the father?</a></td>
+</tr>
+</tbody>
+</table></div>
 </section>
 <div class="next"><a href="#front">Back to the cover →</a></div>
 </section>

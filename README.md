@@ -38,6 +38,7 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [A reader at the bench](book/15-a-readers-bench.md)
 - [The last word](book/16-return.md)
 - [Sources and acknowledgements](book/17-sources.md)
+- [Passage index](book/18-passage-index.md)
 
 ## The proof collections
 

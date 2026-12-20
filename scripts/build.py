@@ -2,7 +2,7 @@
 """Typeset the Markdown text for paper, e-readers and browsers."""
 from base64 import b64encode
 import datetime
-from html import escape, unescape
+from html import escape
 from pathlib import Path
 import os
 import re
@@ -26,9 +26,21 @@ os.environ.setdefault("SOURCE_DATE_EPOCH", str(int(date.timestamp())))
 def run(*cmd):
     sp.run(cmd,check=True)
 
+def combine():
+    refs=re.compile(r"\]\(([0-9A-Za-z\-]+\.md)#([a-z0-9\-]+)\)")
+    def resolve(m):
+        file=Path("book")/m[1]
+        assert file in chapters, file
+        keys=[re.sub(r"[^a-z0-9 -]","",s.lower()).replace(" ","-")
+              for s in re.findall(r"^#+ (.*)$",file.read_text(),re.M)]
+        assert m[2] in keys,(file,m[2])
+        return "](#"+m[2]+")"
+    body="\n\n".join(refs.sub(resolve,p.read_text()) for p in chapters)
+    Path("build/complete.md").write_text(body)
+
 def pandoc(target,*args):
     run("pandoc","--from=markdown+smart","--to="+target,"--syntax-highlighting=none",
-        "--wrap=none",*args,*chapters)
+        "--wrap=none",*args,"build/complete.md")
 
 def jacket():
     run(sys.executable,"scripts/engraving.py")
@@ -37,6 +49,11 @@ def jacket():
 
 def pdf():
     pandoc("typst","-o","build/body.typ")
+    text=Path("build/body.typ")
+    doc=text.read_text().replace("#link(<","#pagelink(<")
+    # Keep the short Shema itinerary and its explanation together.
+    doc=re.sub(r"^== Follow the ticket$.*?(?=^= )",lambda m:"#block(breakable:false)[\n"+m[0]+"]\n\n",doc,flags=re.M|re.S)
+    text.write_text('#import "../style/pages.typ": pagelink\n'+doc)
     run("typst","compile","--root",".","style/layout.typ",base.with_suffix(".pdf"))
 
 def epub():
@@ -61,6 +78,8 @@ def browser():
             label,role="✦","Epilogue"
         elif name=="Sources and acknowledgements":
             label,role="✦","Back matter"
+        elif name=="Passage index":
+            label,role="✦","Reference"
         nav.append(f'<a href="#{slug}"><span aria-hidden="true">{label}</span>{name}</a>')
         if i+1<len(entries):
             dest,txt=entries[i+1].groups()
@@ -122,6 +141,7 @@ def browser():
 if __name__=="__main__":
     run(sys.executable,"scripts/contents.py")
     jacket()
+    combine()
     pdf()
     epub()
     browser()
