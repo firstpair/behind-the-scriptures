@@ -882,7 +882,7 @@ fun _ =&gt; (YehudaAndYoseOnTwoVisions.textualCase).2</code></pre>
 <pre class="text"><code>&#39;Workshop.frogs&#39; depends on axioms: [propext]
 &#39;Workshop.frogsByCases&#39; does not depend on any axioms</code></pre>
 <p>We had made an axiom disappear without leaving Lean.</p>
-<p>Now open the AnTT translation of the <strong>first</strong> proof. You can follow a temporary result called <code>s1</code> for the first two lamps together. There is another, <code>s2</code>, for the evidence that their combined reading is false. The second half of the proof carries this result into a calculation involving the river. The whole translated theorem rests on eight other items. Its axiom list is empty.</p>
+<p>Now open the AnTT translation of the <strong>first</strong> proof in its Bible batch. You can follow a temporary result called <code>s1</code> for the first two lamps together. There is another, <code>s2</code>, for the evidence that their combined reading is false. The second half of the proof carries this result into a calculation involving the river. The whole translated theorem rests on eight other items. Its axiom list is empty.</p>
 <p>Which answer should we give to the question “Does this passage depend on propositional extensionality?” We should start by asking which of the three proofs is meant. We should also make sure the person asking knows how much of Exodus is in the three lamps. There is no clock on our panel. We have proved nothing about how quickly relief came.</p>
 </section>
 <section id="the-choice-that-needed-no-choice" class="level2">
@@ -941,6 +941,74 @@ fun _ =&gt; (YehudaAndYoseOnTwoVisions.textualCase).2</code></pre>
 <p>Nothing in the last line of the evening proof asks us to decide an arbitrary proposition. We found a route to excluded middle by following the meaning of a comparison in its <em>statement</em>. The same name can enter by other routes too. We have found enough to explain its presence.</p>
 <p>How often did we see this sort of change in the Talmud? We asked Lean about all 108,090 names, taking care to use the two revised proofs for the pot lid. We counted 55,379 empty lists in Lean. Two were empty in AnTT too. The remaining 55,377 named excluded middle in AnTT. We would have to read a great many more definitions to give the particular route for each one.</p>
 <p>There is a small pleasure in the two ends of this excursion. The story of the frogs led us into a simplifier, and the story of the evening prayer led us into the meaning of <em>every</em>. In neither story could we have guessed the contents of the report from the size of the problem.</p>
+</section>
+<section id="what-joseph-did-for-the-frogs" class="level2">
+<h2>What Joseph did for the frogs</h2>
+<p>We thought this chapter was finished. Then we tried the instructions we meant to give the reader.</p>
+<p>Our plan was to save everybody the trouble of installing two enormous collections in order to see a single translation. We copied the little theorem about frogs into a file of its own. We asked Lean to compile it and the bridge to translate it. We ran both kernels. Everything passed. We looked for our eight supporting items.</p>
+<p>There were 298.</p>
+<p>There was an axiom too. Excluded middle. We had produced a successful demonstration that the reader following our instructions would fail to reproduce our result.</p>
+<p>First we suspected the copy. We went back to the file <code>Bible/Nile.lean</code> from the exact Bible revision. It has thirteen theorems. We compiled it once. We sent just the frogs to AnTT. The report said 298. We sent all thirteen theorems. The frogs were back to eight.</p>
+<p>We tried asking for the frogs and just one neighbour, the <a href="https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/Nile.lean#L4">first theorem in the file</a>.</p>
+<p>In Genesis 41 Pharaoh has two dreams. One concerns cattle, the other ears of grain. Joseph says the two dreams are one. In the model we must count seven years of plenty and seven lean years once. Counting a separate period for each dream would give twice as many years.</p>
+<pre class="lean"><code>theorem twoDreams (good lean : Nat)
+    (hg : good = 7) (hl : lean = 7) :
+    good + lean = 14 ∧
+    good + lean &lt; 2 * (good + lean) := by
+  omega</code></pre>
+<p>Joseph and the frogs together gave us eight. Putting Joseph first or last made no difference. Some neighbours worked as well as Joseph. Others made no difference at all.</p>
+<p>There are two lists in this operation. The first is the list of names given to the <strong>exporter</strong>. It goes into Lean’s compiled material and writes a file of declarations that the translator can use. The second is the list of <strong>targets</strong> for which we actually want results. We had always had good administrative reasons for keeping those lists the same.</p>
+<p>We let them come apart. We exported Joseph and the frogs. From that file we asked for the frogs alone.</p>
+<p>Eight.</p>
+<p>We went looking in the translator. Near the top of <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/lines.rs#L17">a file called <code>lines.rs</code></a> is a list of seven declarations. The file provides rules for shortening proofs. To use those rules the translator wants all seven declarations available. If even one is missing it starts with an empty table of rules.</p>
+<p>In the export for the frogs alone, six were present. The missing name was <code>Eq.mp</code>.</p>
+<p>Suppose that two propositions are equal. A proof of the first can serve as a proof of the second. The operation called <code>Eq.mp</code> makes the trip in that direction. Its partner, <code>Eq.mpr</code>, goes the other way. Our small export already contained <code>Eq.mpr</code>. The export that included Joseph’s arithmetic contained both.</p>
+<p>We could do a very precise experiment now. We put both theorems in our little file with the exercises about the lamps. We compiled the file once. In the four trials below we kept asking for the frogs alone. We changed only which declarations we asked the exporter to bring along.</p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Extra name for export</th>
+<th style="text-align: right;">Constants exported</th>
+<th style="text-align: right;">Other items for the frogs</th>
+<th>Axioms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">298</td>
+<td>Excluded middle</td>
+</tr>
+<tr>
+<td><code>Eq.mpr</code></td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">298</td>
+<td>Excluded middle</td>
+</tr>
+<tr>
+<td><code>Eq.mp</code></td>
+<td style="text-align: right;">572</td>
+<td style="text-align: right;">8</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>twoDreams</code></td>
+<td style="text-align: right;">1,499</td>
+<td style="text-align: right;">8</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two runs gave identical proof text after we folded the white space. The last two also agreed. The printed AnTT type of the theorem was the same in every run. We finished by asking for the original small export again. Back came the 298.</p>
+<p>You can see the change on the second working line of the generated proof. In the long version <code>s2</code> names a proposition, that the first two lamps together read false. In the shorter one <code>s2</code> already contains the evidence. The extra declaration has made a different way of writing the proof available to the translator. The frogs have no mathematical dependence on Joseph’s interpretation of Pharaoh’s dreams.</p>
+<p>This is why we have kept the batch names beside individual results. Even the exact Lean file, the version of the translator and the name of the theorem can leave out a fact needed to reproduce the proof. One may have to know who else was travelling that day.</p>
 </section>
 <div class="next"><a href="#the-machine-in-the-next-room">The machine in the next room →</a></div>
 </section><section id="the-machine-in-the-next-room" class="level1">
@@ -1856,6 +1924,16 @@ MIR: 2679 batches</code></pre>
 <p>We can get the movement theorem right in two different models that disagree about exactly what happens at midnight. A condition at the boundary can matter enormously to someone reading the passage and be quite invisible to a property of the whole table. Look a little further down <a href="https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/Shema.lean#L74">the same file</a>. There is a separate result about a person who has yet to read, at the very tick of midnight. Test <em>that</em> result under the altered rule.</p>
 <p>This is a good place to stop if you have only the pencil. You have found a test for the meaning of the model that the first theorem could never supply.</p>
 </section>
+<section id="a-translation-from-scratch" class="level2">
+<h2>A translation from scratch</h2>
+<p>To try Joseph and the frogs you need the <a href="https://github.com/firstpair/behind-the-scriptures">book repository</a> and the AnTT checkout described below. You can leave both scripture collections on the shelf. Use a Linux machine with Lean 4.35.0, Rust, a C compiler, Python 3.11 or later, and the matching <code>antt</code> and <code>antt-core</code> executables. The <a href="https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/README.md#the-frogs-and-the-dreams">experiment notes</a> describe the setup.</p>
+<p>In the book directory, set <code>ANTT</code> to the absolute path of the <code>antt</code> directory in the Rattle checkout. Choose a new output directory. We shall call ours <code>river</code>.</p>
+<pre class="sh"><code>bash scripts/translate-frogs.sh river</code></pre>
+<p>The script compiles the exporter and translator, compiles the little file of Lean theorems once, and makes seven trips through the bridge. It leaves the materials for each trip in a directory of its own. Try comparing these two files.</p>
+<pre class="sh"><code>diff -u river/alone/tree/src/Frogs.antt \
+        river/forwards/tree/src/Frogs.antt</code></pre>
+<p>Look for <code>pub frogs</code> in each file. Can you find the first change inside the proof? Now compare <code>forwards</code> with <code>dreams-export-only</code>. You can give the translator the benefit of Joseph’s vocabulary without asking it to prove anything about the dreams.</p>
+</section>
 <section id="the-release" class="level2">
 <h2>The release</h2>
 <p>Here and below we use a Unix shell. Work in a new directory. The <a href="https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18">Talmud collection</a> is large. Allow several gigabytes for the checkout and the extracted material. The replay utility uses Python 3.11 or later and the <code>zstd</code> command.</p>
@@ -1913,7 +1991,42 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
     --show ml.VerifiedTalmud.Shema.OnTime_mono &quot;$PWD/cache&quot;
 )</code></pre>
 <p>Look near the end. The evening rule rests on 285 other items. For the named proof and its dependencies you should read 47 where the whole batch said 4,704. Only excluded middle appears on this line.</p>
-<p>To try the pot lid, set the name to <code>Talmud.WorldAsALidForGehenna.consequence</code> and use a fresh directory in place of <code>shema</code> in the extraction and first check. Look for 4,682 items. The name for <code>--show</code> is <code>ml.VerifiedTalmud.WorldAsALidForGehenna.consequence</code>. To explore the two unusually economical proofs, begin by looking up <code>Talmud.FieldVegetables.same_years</code> and <code>Talmud.InscribedStones.successful_copy</code>. Check the last word on the line where the earlier result reported excluded middle.</p>
+</section>
+<section id="three-more-names" class="level2">
+<h2>Three more names</h2>
+<p>Choose any of these for the extraction command. Give each its own directory in place of <code>shema</code> in all three steps.</p>
+<pre class="text"><code>Talmud.WorldAsALidForGehenna.consequence
+Talmud.FieldVegetables.same_years
+Talmud.InscribedStones.successful_copy</code></pre>
+<p>For these three, replace the prefix <code>Talmud.</code> with <code>ml.VerifiedTalmud.</code> to get the argument to <code>--show</code>. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the <a href="https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json">record of nine fresh checks</a>.</p>
+<p>Try predicting the order of these three by the number of items checked in each batch. Then try ordering them by the number of items on which the individual theorem rests.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th style="text-align: right;">Checked per kernel</th>
+<th style="text-align: right;">Other items for the theorem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The pot lid</td>
+<td style="text-align: right;">4,682</td>
+<td style="text-align: right;">2,008</td>
+</tr>
+<tr>
+<td>The endives</td>
+<td style="text-align: right;">10,535</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>The stones</td>
+<td style="text-align: right;">10,430</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table></div>
+<p>We have put the smallest batch first. It contains the proof with the longest list of dependencies of these three. Now look at the last word on each theorem’s own line. Twice you should read <code>none</code>.</p>
 <p>Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.</p>
 </section>
 <div class="next"><a href="#the-last-word">The last word →</a></div>
@@ -2006,6 +2119,10 @@ export PATH=&quot;$anttdir/target/release:$PATH&quot;</code></pre>
 <tr>
 <td>Genesis 10:2 and Ezekiel 38:2</td>
 <td><a href="#what-was-on-the-cards">A son and a country called Magog</a></td>
+</tr>
+<tr>
+<td>Genesis 41:1–32</td>
+<td><a href="#what-joseph-did-for-the-frogs">Why Joseph’s two dreams can shorten a proof about frogs</a></td>
 </tr>
 <tr>
 <td>Genesis 49:32, Hebrew</td>

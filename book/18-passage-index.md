@@ -7,6 +7,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Passage | Question in the book |
 | --- | --- |
 | Genesis 10:2 and Ezekiel 38:2 | [A son and a country called Magog](01-magog.md#what-was-on-the-cards) |
+| Genesis 41:1–32 | [Why Joseph’s two dreams can shorten a proof about frogs](06b-frogs.md#what-joseph-did-for-the-frogs) |
 | Genesis 49:32, Hebrew | [Eight words with no direct parallel](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |

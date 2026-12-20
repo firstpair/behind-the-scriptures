@@ -30,6 +30,25 @@ Look a little further down [the same file](https://github.com/firstpair/verified
 
 This is a good place to stop if you have only the pencil. You have found a test for the meaning of the model that the first theorem could never supply.
 
+## A translation from scratch
+
+To try Joseph and the frogs you need the [book repository](https://github.com/firstpair/behind-the-scriptures) and the AnTT checkout described below. You can leave both scripture collections on the shelf. Use a Linux machine with Lean 4.35.0, Rust, a C compiler, Python 3.11 or later, and the matching `antt` and `antt-core` executables. The [experiment notes](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/README.md#the-frogs-and-the-dreams) describe the setup.
+
+In the book directory, set `ANTT` to the absolute path of the `antt` directory in the Rattle checkout. Choose a new output directory. We shall call ours `river`.
+
+```sh
+bash scripts/translate-frogs.sh river
+```
+
+The script compiles the exporter and translator, compiles the little file of Lean theorems once, and makes seven trips through the bridge. It leaves the materials for each trip in a directory of its own. Try comparing these two files.
+
+```sh
+diff -u river/alone/tree/src/Frogs.antt \
+        river/forwards/tree/src/Frogs.antt
+```
+
+Look for `pub frogs` in each file. Can you find the first change inside the proof? Now compare `forwards` with `dreams-export-only`. You can give the translator the benefit of Joseph’s vocabulary without asking it to prove anything about the dreams.
+
 ## The release
 
 Here and below we use a Unix shell. Work in a new directory. The [Talmud collection](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18) is large. Allow several gigabytes for the checkout and the extracted material. The replay utility uses Python 3.11 or later and the `zstd` command.
@@ -119,6 +138,26 @@ Ask for that report from your own cache. The translated name has a capital O whe
 
 Look near the end. The evening rule rests on 285 other items. For the named proof and its dependencies you should read 47 where the whole batch said 4,704. Only excluded middle appears on this line.
 
-To try the pot lid, set the name to `Talmud.WorldAsALidForGehenna.consequence` and use a fresh directory in place of `shema` in the extraction and first check. Look for 4,682 items. The name for `--show` is `ml.VerifiedTalmud.WorldAsALidForGehenna.consequence`. To explore the two unusually economical proofs, begin by looking up `Talmud.FieldVegetables.same_years` and `Talmud.InscribedStones.successful_copy`. Check the last word on the line where the earlier result reported excluded middle.
+## Three more names
+
+Choose any of these for the extraction command. Give each its own directory in place of `shema` in all three steps.
+
+```text
+Talmud.WorldAsALidForGehenna.consequence
+Talmud.FieldVegetables.same_years
+Talmud.InscribedStones.successful_copy
+```
+
+For these three, replace the prefix `Talmud.` with `ml.VerifiedTalmud.` to get the argument to `--show`. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the [record of nine fresh checks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json).
+
+Try predicting the order of these three by the number of items checked in each batch. Then try ordering them by the number of items on which the individual theorem rests.
+
+| Subject | Checked per kernel | Other items for the theorem |
+| --- | ---: | ---: |
+| The pot lid | 4,682 | 2,008 |
+| The endives | 10,535 | 18 |
+| The stones | 10,430 | 18 |
+
+We have put the smallest batch first. It contains the proof with the longest list of dependencies of these three. Now look at the last word on each theorem’s own line. Twice you should read `none`.
 
 Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.

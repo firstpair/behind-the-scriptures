@@ -51,7 +51,7 @@ Each of the first three lines uses an equality to put the specified value in pla
 
 We had made an axiom disappear without leaving Lean.
 
-Now open the AnTT translation of the **first** proof. You can follow a temporary result called `s1` for the first two lamps together. There is another, `s2`, for the evidence that their combined reading is false. The second half of the proof carries this result into a calculation involving the river. The whole translated theorem rests on eight other items. Its axiom list is empty.
+Now open the AnTT translation of the **first** proof in its Bible batch. You can follow a temporary result called `s1` for the first two lamps together. There is another, `s2`, for the evidence that their combined reading is false. The second half of the proof carries this result into a calculation involving the river. The whole translated theorem rests on eight other items. Its axiom list is empty.
 
 Which answer should we give to the question “Does this passage depend on propositional extensionality?” We should start by asking which of the three proofs is meant. We should also make sure the person asking knows how much of Exodus is in the three lamps. There is no clock on our panel. We have proved nothing about how quickly relief came.
 
@@ -115,3 +115,56 @@ Nothing in the last line of the evening proof asks us to decide an arbitrary pro
 How often did we see this sort of change in the Talmud? We asked Lean about all 108,090 names, taking care to use the two revised proofs for the pot lid. We counted 55,379 empty lists in Lean. Two were empty in AnTT too. The remaining 55,377 named excluded middle in AnTT. We would have to read a great many more definitions to give the particular route for each one.
 
 There is a small pleasure in the two ends of this excursion. The story of the frogs led us into a simplifier, and the story of the evening prayer led us into the meaning of *every*. In neither story could we have guessed the contents of the report from the size of the problem.
+
+## What Joseph did for the frogs
+
+We thought this chapter was finished. Then we tried the instructions we meant to give the reader.
+
+Our plan was to save everybody the trouble of installing two enormous collections in order to see a single translation. We copied the little theorem about frogs into a file of its own. We asked Lean to compile it and the bridge to translate it. We ran both kernels. Everything passed. We looked for our eight supporting items.
+
+There were 298.
+
+There was an axiom too. Excluded middle. We had produced a successful demonstration that the reader following our instructions would fail to reproduce our result.
+
+First we suspected the copy. We went back to the file `Bible/Nile.lean` from the exact Bible revision. It has thirteen theorems. We compiled it once. We sent just the frogs to AnTT. The report said 298. We sent all thirteen theorems. The frogs were back to eight.
+
+We tried asking for the frogs and just one neighbour, the [first theorem in the file](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/Nile.lean#L4).
+
+In Genesis 41 Pharaoh has two dreams. One concerns cattle, the other ears of grain. Joseph says the two dreams are one. In the model we must count seven years of plenty and seven lean years once. Counting a separate period for each dream would give twice as many years.
+
+```lean
+theorem twoDreams (good lean : Nat)
+    (hg : good = 7) (hl : lean = 7) :
+    good + lean = 14 ∧
+    good + lean < 2 * (good + lean) := by
+  omega
+```
+
+Joseph and the frogs together gave us eight. Putting Joseph first or last made no difference. Some neighbours worked as well as Joseph. Others made no difference at all.
+
+There are two lists in this operation. The first is the list of names given to the **exporter**. It goes into Lean’s compiled material and writes a file of declarations that the translator can use. The second is the list of **targets** for which we actually want results. We had always had good administrative reasons for keeping those lists the same.
+
+We let them come apart. We exported Joseph and the frogs. From that file we asked for the frogs alone.
+
+Eight.
+
+We went looking in the translator. Near the top of [a file called `lines.rs`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/lines.rs#L17) is a list of seven declarations. The file provides rules for shortening proofs. To use those rules the translator wants all seven declarations available. If even one is missing it starts with an empty table of rules.
+
+In the export for the frogs alone, six were present. The missing name was `Eq.mp`.
+
+Suppose that two propositions are equal. A proof of the first can serve as a proof of the second. The operation called `Eq.mp` makes the trip in that direction. Its partner, `Eq.mpr`, goes the other way. Our small export already contained `Eq.mpr`. The export that included Joseph’s arithmetic contained both.
+
+We could do a very precise experiment now. We put both theorems in our little file with the exercises about the lamps. We compiled the file once. In the four trials below we kept asking for the frogs alone. We changed only which declarations we asked the exporter to bring along.
+
+| Extra name for export | Constants exported | Other items for the frogs | Axioms |
+| --- | ---: | ---: | --- |
+| None | 571 | 298 | Excluded middle |
+| `Eq.mpr` | 571 | 298 | Excluded middle |
+| `Eq.mp` | 572 | 8 | None |
+| `twoDreams` | 1,499 | 8 | None |
+
+The first two runs gave identical proof text after we folded the white space. The last two also agreed. The printed AnTT type of the theorem was the same in every run. We finished by asking for the original small export again. Back came the 298.
+
+You can see the change on the second working line of the generated proof. In the long version `s2` names a proposition, that the first two lamps together read false. In the shorter one `s2` already contains the evidence. The extra declaration has made a different way of writing the proof available to the translator. The frogs have no mathematical dependence on Joseph’s interpretation of Pharaoh’s dreams.
+
+This is why we have kept the batch names beside individual results. Even the exact Lean file, the version of the translator and the name of the theorem can leave out a fact needed to reproduce the proof. One may have to know who else was travelling that day.

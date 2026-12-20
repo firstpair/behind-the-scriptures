@@ -189,6 +189,19 @@ def compare_reports(repo, book, idx):
 def local():
     check_history()
     check_repairs()
+    trials=read(root/"evidence/frog-runs.json")
+    check([r["constants"] for r in trials] == [571,571,572,1499,1499,592,571],"frog exports")
+    check(len({r["type_sha256"] for r in trials}) == 1 and
+          len({r["proof_sha256"] for r in trials}) == 2, "one type and two proofs")
+    for r in trials:
+        short=r["run"] in {"forwards","dreams","dreams-export-only"}
+        check(r["missing_names"] == ([] if short else ["Eq.mp"]), r["run"])
+        check(r["proof_sha256"] == trials[2 if short else 0]["proof_sha256"],r["run"])
+        check((r["other_items"],r["native_items"],r["axioms"]) ==
+              ((8,0,"none") if short else (298,15,'"Prim.Axiom.lem"')), r["run"])
+    check(trials[3]["export"] == trials[4]["export"] and trials[3]["targets"] != trials[4]["targets"]
+          and trials[4]["targets"] == trials[0]["targets"] == ["Workshop.frogs"],"frog controls")
+    print("Checked the seven export comparisons with a single printed theorem type.")
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
@@ -289,6 +302,11 @@ def bible(repo):
     first_proof = (root/"evidence/Frogs.lean").read_text().split("namespace Workshop\n")[1]
     check(first_proof.split("theorem frogsByCases")[0].strip() in (repo/"Bible/Nile.lean").read_text(),
           "first proof about frogs")
+    dreams = first_proof.split("theorem twoDreams ")[1].split("\n\n")[0]
+    check("theorem twoDreams "+dreams in (repo/"Bible/Nile.lean").read_text(),"two dreams")
+    nile = [r for r in dependencies.rows("bible") if r["theorem"] == "Bible.Nile.frogs"]
+    check(len(nile) == 1 and nile[0]["other_items"] == 8 and nile[0]["native_items"] == 0
+          and nile[0]["batch"]=="arguments-Bible.NeighborsAndElders","released frogs")
     indexed={e["theorem"]:e["proof"]for e in entries}
     proofs={}
     for p in (repo/"Bible").glob("*.lean"):

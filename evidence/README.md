@@ -96,6 +96,28 @@ For the complete table, leave out `--only` and compare the results by theorem na
 
 To follow the route through the evening rule, extract its batch as in [A reader at the bench](../book/15-a-readers-bench.md). In that batch `src/Init/Prelude.antt` has digest `2904004b1ef192e69c46bf90f3e7415ed620f1bd57b459725e76449ebdeb0f3d`. Follow the definition of `inst_le_nat` at line 501 back to `Nat-Leᵖ` at line 21. Then read `src/Base/Logic.antt` at line 22 and `src/Base/Prop.antt` at lines 32–34. Another batch’s prelude can put these definitions on different lines.
 
+## The frogs and the dreams
+
+The [small Lean file](Frogs.lean) includes the original proofs `frogs` and `twoDreams` from [Bible/Nile.lean](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/Nile.lean). The surrounding namespace is `Workshop`. The alternative proof and the two results about the display are original to the book.
+
+On Linux use Lean 4.35.0, a C compiler, Rust with Cargo, Python 3.11 or later and a complete checkout of [the pinned Rattle revision](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). The translation uses just its AnTT project. With a new checkout next to this book, run the following from the book directory.
+
+```sh
+export ANTT="$(cd ../rattle/antt && pwd)"
+(cd "$ANTT" && cargo build --release -p antt -p antt-core)
+lean --version
+bash scripts/translate-frogs.sh river
+diff -u evidence/frog-runs.json river/observations.json
+```
+
+The [shell script](../scripts/translate-frogs.sh) builds the two bridge programs and the table of overrides, then compiles `Frogs.lean` once. If the three are installed together as `bin/lean-dump`, `bin/lean-to-antt` and `overrides.dump`, set `BRIDGE_DIR` to their absolute parent directory to use them. The output directory must be new. No Bible or Talmud checkout is needed.
+
+The [experiment](../scripts/compare-frogs.py) passes different lists to the exporter and the translator. Every run calls the upstream `check.py`, requires a complete passing verdict with an empty omission file and checks for a report for each requested theorem. Compare the [seven observations](frog-runs.json). The columns `other_items`, `native_items` and `axioms` always concern `Workshop.frogs`. The fields `declarations` and `items_per_kernel` concern the batch.
+
+The declaration counts in the exporter’s log describe Lean. The seven names are the prerequisites for the bridge’s [shortening rules](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/lines.rs#L17). We checked the name table of each export using the [layout at this revision](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/env.rs#L361). A spelling by itself does not establish that a declaration was loaded. Adding `Eq.mp` increases the exporter’s count by one, adding the already present `Eq.mpr` leaves it unchanged, and we observe the resulting proof in each case.
+
+We split the generated declaration before the line beginning `frogs `, fold runs of whitespace to a single space, and hash the printed type and proof separately. In `dreams` and `dreams-export-only` the two export files agree byte for byte. The two runs ask for different results. In the latter the only requested theorem is about frogs. The counts in the original collection still refer to its own 76-target batch, `arguments-Bible.NeighborsAndElders`. None of these workshop checks adds a target to that register.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

@@ -1,5 +1,6 @@
--- The first proof comes from First Pair's Verified Bible, Bible/Nile.lean,
--- revision 47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5, lines 37 to 40.
+-- The first proof and twoDreams come from First Pair's Verified Bible,
+-- Bible/Nile.lean at 47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5,
+-- lines 37 to 40 and 6 to 8, respectively.
 -- The second proof is a separate experiment for this book.
 namespace Workshop
 
@@ -33,5 +34,9 @@ theorem relief (houses people channel : Bool) :
     windows houses people channel = (false, true) ↔
     houses = false ∧ people = false ∧ channel = true := by
   cases houses <;> cases people <;> cases channel <;> decide
+
+theorem twoDreams (good lean : Nat) (hg : good = 7) (hl : lean = 7) :
+    good + lean = 14 ∧ good + lean < 2 * (good + lean) := by
+  omega
 
 end Workshop

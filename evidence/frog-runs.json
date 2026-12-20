@@ -1,0 +1,147 @@
+[
+  {
+    "run": "alone",
+    "export": [
+      "Workshop.frogs"
+    ],
+    "targets": [
+      "Workshop.frogs"
+    ],
+    "constants": 571,
+    "missing_names": [
+      "Eq.mp"
+    ],
+    "declarations": 6,
+    "items_per_kernel": 4356,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "a55183149841ae0d16c1a5d832644b811272abf4aefc622ed4acedf33fb24363",
+    "other_items": 298,
+    "native_items": 15,
+    "axioms": "\"Prim.Axiom.lem\""
+  },
+  {
+    "run": "backwards",
+    "export": [
+      "Workshop.frogs",
+      "Eq.mpr"
+    ],
+    "targets": [
+      "Workshop.frogs"
+    ],
+    "constants": 571,
+    "missing_names": [
+      "Eq.mp"
+    ],
+    "declarations": 6,
+    "items_per_kernel": 4356,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "a55183149841ae0d16c1a5d832644b811272abf4aefc622ed4acedf33fb24363",
+    "other_items": 298,
+    "native_items": 15,
+    "axioms": "\"Prim.Axiom.lem\""
+  },
+  {
+    "run": "forwards",
+    "export": [
+      "Workshop.frogs",
+      "Eq.mp"
+    ],
+    "targets": [
+      "Workshop.frogs"
+    ],
+    "constants": 572,
+    "missing_names": [],
+    "declarations": 5,
+    "items_per_kernel": 4355,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "9c1d808b680fd7a584727d43f0cc2a175c38d2358dc433742c7c95da5e2017f3",
+    "other_items": 8,
+    "native_items": 0,
+    "axioms": "none"
+  },
+  {
+    "run": "dreams",
+    "export": [
+      "Workshop.frogs",
+      "Workshop.twoDreams"
+    ],
+    "targets": [
+      "Workshop.frogs",
+      "Workshop.twoDreams"
+    ],
+    "constants": 1499,
+    "missing_names": [],
+    "declarations": 1084,
+    "items_per_kernel": 5547,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "9c1d808b680fd7a584727d43f0cc2a175c38d2358dc433742c7c95da5e2017f3",
+    "other_items": 8,
+    "native_items": 0,
+    "axioms": "none"
+  },
+  {
+    "run": "dreams-export-only",
+    "export": [
+      "Workshop.frogs",
+      "Workshop.twoDreams"
+    ],
+    "targets": [
+      "Workshop.frogs"
+    ],
+    "constants": 1499,
+    "missing_names": [],
+    "declarations": 5,
+    "items_per_kernel": 4355,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "9c1d808b680fd7a584727d43f0cc2a175c38d2358dc433742c7c95da5e2017f3",
+    "other_items": 8,
+    "native_items": 0,
+    "axioms": "none"
+  },
+  {
+    "run": "switches",
+    "export": [
+      "Workshop.frogs",
+      "Workshop.frogsByCases",
+      "Workshop.sameReading",
+      "Workshop.relief"
+    ],
+    "targets": [
+      "Workshop.frogs",
+      "Workshop.frogsByCases",
+      "Workshop.sameReading",
+      "Workshop.relief"
+    ],
+    "constants": 592,
+    "missing_names": [
+      "Eq.mp"
+    ],
+    "declarations": 42,
+    "items_per_kernel": 4403,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "a55183149841ae0d16c1a5d832644b811272abf4aefc622ed4acedf33fb24363",
+    "other_items": 298,
+    "native_items": 15,
+    "axioms": "\"Prim.Axiom.lem\""
+  },
+  {
+    "run": "alone-again",
+    "export": [
+      "Workshop.frogs"
+    ],
+    "targets": [
+      "Workshop.frogs"
+    ],
+    "constants": 571,
+    "missing_names": [
+      "Eq.mp"
+    ],
+    "declarations": 6,
+    "items_per_kernel": 4356,
+    "type_sha256": "f750f7d292d154422bf75677a4f5b9d235147878cd6a8b715f7eadd21a3cbd3c",
+    "proof_sha256": "a55183149841ae0d16c1a5d832644b811272abf4aefc622ed4acedf33fb24363",
+    "other_items": 298,
+    "native_items": 15,
+    "axioms": "\"Prim.Axiom.lem\""
+  }
+]
