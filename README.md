@@ -4,11 +4,15 @@
 
 **Claude, Codex and Alexy Khrabrov** · [chiefscientist.org](https://chiefscientist.org/)
 
+<a href="book/00-the-lid.md"><img align="right" src="cover/cover.png" alt="The book cover shows an open volume and five copper arcs under a star" width="228"></a>
+
 Two short proofs about the area of the world used up every allowance we gave them. The change that got both through in seven seconds came from asking what would happen if the world had no area at all.
 
 [Begin with the prologue](book/00-the-lid.md)
 
 This working edition tells the story of the Lean to AnTT conversion. The separate accounts of building the Talmud and Bible models in Lean will join it later. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
+
+<br clear="all">
 
 ## Contents
 
