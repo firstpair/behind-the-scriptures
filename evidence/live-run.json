@@ -1,0 +1,165 @@
+{
+  "description": "Observations in the Bible follower log, up to the start of the final selection on 20 December 2026. Starts include that last launch. Diagnostics count messages, including recurrences.",
+  "starts": 174,
+  "distinct_snapshots": 173,
+  "superseded": 169,
+  "already_verified": 4438,
+  "register_disagreements": 471,
+  "distinct_disagreeing_modules": 68,
+  "lean_invocation_failures": 16,
+  "diagnostics": [
+    {
+      "snapshot": "5703e7a7ccd6b83a1c25c8de8f6348c54c5a7041",
+      "file": "Bible/ApocalypseJudgment.lean",
+      "sha256": "17cd3f68b682e9d7c551a8dca6303e3bb49c98f5de6658d1f46c859d44baf222",
+      "line": 26,
+      "column": 2,
+      "diagnostic": "Tactic `decide` proved that the proposition",
+      "source_line": "decide"
+    },
+    {
+      "snapshot": "5e6a94ee93882d825ce9c6c7ff43583038f9f199",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "00cea6e124f9cb03bb5c363dbfaf96bab6a774cd",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "3ed3440e4b2114ad7e2bfb3b576d7fb84f2ca24d",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "190df7c0029bed5e594de75f7c8f9ca80a36abf8",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "3ddfa905c1afb7cd8c0efed9dbdf2098d83407ab",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "cc32da5f6c4ccf774aaf395a07ff1e471a609c18",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "e4df28416523e98cff7810427099811c091dfe8c",
+      "file": "Canon/Keys.lean",
+      "sha256": "7478f0b3098f41a73854cf5f16f7990009bc7466c63da57f01e3910c7ac5a4f9",
+      "line": 3219,
+      "column": 31,
+      "diagnostic": "Unknown identifier `Catalog.hurl`",
+      "source_line": "def Key.«hurl» : Key := .entry Catalog.«hurl»"
+    },
+    {
+      "snapshot": "c6340c00124ca4e5f503c1102227decfd7f53db2",
+      "file": "Bible/TwoSamuelHouse.lean",
+      "sha256": "50aca7564c7ea4c10a2fa9d1f00a17a8617b12af24d98d23faaaf0c320569ddb",
+      "line": 37,
+      "column": 90,
+      "diagnostic": "Expected type must not contain free variables",
+      "source_line": "theorem oneLamb : poorFlock = 1 ∧ poorFlock < richFlock ∧ richFlock - 1 ≠ richFlock := by decide"
+    },
+    {
+      "snapshot": "48f36ac9c8803fe5ff54bbe23c1ee2d77ebc416c",
+      "file": "Bible/KingsAtSea.lean",
+      "sha256": "8427ff3c92f618f1701d0433404cd5d2b3e87aac871e50938a257e47595537b3",
+      "line": 37,
+      "column": 12,
+      "diagnostic": "omega could not prove the goal:",
+      "source_line": "exact ⟨by omega,fun i => by have h := gap i; omega,by omega⟩"
+    },
+    {
+      "snapshot": "48f36ac9c8803fe5ff54bbe23c1ee2d77ebc416c",
+      "file": "Bible/KingsAtSea.lean",
+      "sha256": "8427ff3c92f618f1701d0433404cd5d2b3e87aac871e50938a257e47595537b3",
+      "line": 47,
+      "column": 16,
+      "diagnostic": "No goals to be solved",
+      "source_line": "· rw [dry]; decide"
+    },
+    {
+      "snapshot": "807ce432a162f213ef406b0e1327301810bb86ba",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    },
+    {
+      "snapshot": "5472716a9a1481a5cf6d892e856e46124c62b8bf",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    },
+    {
+      "snapshot": "7241fb55a2b7dda368f325e38d5ab16a9b099ae3",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    },
+    {
+      "snapshot": "e43ec69af69a493a0e469b8e6455b0da901c051d",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    },
+    {
+      "snapshot": "c2947897ee4529388fa4bdff5c20dbd9da819a98",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    },
+    {
+      "snapshot": "84c52db72087f20d0b14407b16d7244ae5ee353d",
+      "file": "Canon/Keys.lean",
+      "sha256": "369fcd55551690cddc9c441b2e2488c18219dfbf98a0a2f2eb948b85613fdf19",
+      "line": 618,
+      "column": 33,
+      "diagnostic": "Application type mismatch: The argument",
+      "source_line": "def Key.«appaim» : Key := .entry Catalog.«appaim»"
+    }
+  ]
+}

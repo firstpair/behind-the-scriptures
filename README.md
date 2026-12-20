@@ -31,3 +31,9 @@ This working edition tells the story of the Lean to AnTT conversion. The separat
 - [Verified Talmud](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18)
 - [Verified Bible](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5)
 - [Anthropic’s Lean translator for AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate)
+
+## For readers and contributors
+
+[Incident records and reproducible counts](evidence/README.md) · [Notes for the two Lean accounts](EDITORIAL.md)
+
+Run `python3 scripts/audit.py` for the self-contained examples. The evidence guide explains how to repeat the full comparison with local checkouts of the two proof collections.

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Check the numerical examples and, optionally, their source collections."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import statistics
+import subprocess
+
+root = Path(__file__).resolve().parents[1]
+def read(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def check(test, label):
+    if not test:
+        raise SystemExit(f"Mismatch in {label}")
+
+def digest(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+data = read(root / "evidence/measurements.json")
+run = read(root / "evidence/live-run.json")
+
+def local():
+    check(len(run["diagnostics"]) == 17, "diagnostic count")
+    records = run["diagnostics"]
+    check(len({(r["file"],r["snapshot"]) for r in records}) == run["lean_invocation_failures"] == 16,
+          "failed invocations")
+    check(sorted(Counter(r["diagnostic"] for r in records).values()) == [1,1,1,1,6,7], "recurrences")
+    check(sum(data["bible_groups"].values()) == 19225, "target inventory")
+    check(sum(data["bible_groups"][g] for g in ("Bible","Quotations","Canon","Register")) == 17374,
+          "first selection")
+    check(sum([35811,23213,7957,35809,35761,35589]) == 174140, "verses")
+    check(20042+61751 == 81793 and 8749+3503 == 12252 and 81793+12252 == 94045, "paragraphs")
+    areas = [400**2 * 60**i for i in range(6)]
+    check(areas == [160000,9600000,576000000,34560000000,2073600000000,124416000000000],
+          "areas")
+    check(areas[-1] == areas[2]*60**3 and not 0 < 60*0, "pot lid")
+    check([sum(0 <= n <= 9 for n in range(t,t+12,3)) for t in [0,1]] == [4,3], "fleet")
+    check([sum(t < d for d in [4,6,12]) for t in [0,4,6,12]] == [3,2,1,0], "night")
+    print("Checked the incident tally, counts and arithmetic examples.")
+
+def git(repo,*args):
+    return subprocess.check_output(["git","-C",str(repo),*args])
+
+def talmud(repo):
+    folder = repo / "AnTT"
+    idx = read(folder/"theorems.json")
+    registered = [r["theorem"] for f in (repo/"statements").glob("*.json") for r in read(f)]
+    check(set(registered) == idx.keys() and len(registered)==108090, "Talmud register")
+    check(len({row[1] for row in idx.values()})==50354, "Talmud source locations")
+    check(Counter(v[3] for v in idx.values()) ==
+          {'"Prim.Axiom.lem"':79818,'"Prim.Axiom.lem", "ml.Base.Choice.eps"':28270,'none':2}, "axioms")
+    check({n for n,v in idx.items() if v[3]=="none"} ==
+          {"Talmud.FieldVegetables.same_years","Talmud.InscribedStones.successful_copy"},"two exceptions")
+    batches = [len(read(p)["targets"]) for p in (folder/"batches").glob("*.json")]
+    check((len(batches),min(batches),statistics.median(batches),max(batches)) == (2104,2,50,99), "batches")
+    check(len(list((folder/"sources").rglob("*.antt")))==50554 and len(read(folder/"packs.json"))==22287,
+          "source storage")
+    path="VerifiedTalmud/WorldAsALidForGehenna.lean"
+    old=git(repo,"show",data["talmud_base"]+":"+path).decode()
+    new=(repo/path).read_text()
+    for n in ("textualCase","consequence"):
+        claim=lambda s:s.split("theorem "+n,1)[1].split(":= by",1)[0]
+        check(claim(old)==claim(new), n)
+    check(old.split("theorem textualCase")[0]==new.split("theorem scale2")[0], "word list and definitions")
+    before=read_from_git(repo,"d22f7d206a307632a41fdbc45bc66fc33e2f2582","AnTT/theorems.json")
+    moved=[row[1] for n,row in before.items() if row[1]!=idx[n][1]]
+    check((len(moved),len(set(moved)))==(844,265),"promoted sources")
+    print("Checked the Talmud register, batch distribution, axiom reports and unchanged claims.")
+
+def read_from_git(repo,rev,name):
+    return json.loads(git(repo,"show",rev+":"+name))
+
+def bible(repo):
+    paths = git(repo,"ls-files","-z","--","*.lean","statements.json","quotations.json",
+                "lean-toolchain","lakefile.toml").decode().split("\0")
+    hashes = {p:digest(repo/p) for p in paths if p}
+    check(hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()==data["bible_snapshot"],
+          "Bible snapshot")
+    groups=Counter()
+    for p in hashes:
+        if p.endswith(".lean"):
+            count=len(re.findall(r"^theorem\s+",(repo/p).read_text(),re.M))
+            if count:
+                groups[p.removesuffix(".lean").split("/")[0]]+=count
+    check(groups==data["bible_groups"],"Bible group counts")
+    q=read(repo/"quotations.json")
+    check(len(q)==3472 and len({r["hebrew"] for r in q})==2422, "quotation records and addresses")
+    check(sum("abbreviation" in r for r in q)==62,"abbreviations")
+    links=[s for r in q for s in r["links"]]
+    check((len(links),len(set(links)))==(6965,5014),"quotation dependencies")
+    lengths=[len(r["words"]) for r in q]
+    check((min(lengths),lengths.count(3),max(lengths))==(3,993,27),"quotation lengths")
+    if (repo/"AnTT"/"theorems.json").exists():
+        check(len(read(repo/"AnTT"/"theorems.json"))==sum(groups.values()), "Bible AnTT coverage")
+    print("Checked the Bible source snapshot, inventory and quotation analysis.")
+
+def shared(bible_repo, talmud_repo, imported):
+    check(git(imported,"rev-parse","HEAD").decode().strip()==data["talmud_imported_by_bible"],"dependency revision")
+    def imports(path):
+        return set(re.findall(r"^import\s+(VerifiedTalmud\.[\w.]+)",path.read_text(),re.M))
+    def path(m):
+        return Path(m.replace(".","/")+".lean")
+    todo=set()
+    for f in git(bible_repo,"ls-files","-z","--","*.lean").decode().split("\0"):
+        if f:todo.update(imports(bible_repo/f))
+    graph={}
+    while todo:
+        name=todo.pop()
+        graph[name]=imports(imported/path(name))
+        todo.update(graph[name]-graph.keys())
+    # The two special registers also name Damages, Payment, Muad, Attribution,
+    # KalVachomer and Shema. Derive the actual target modules from the index.
+    names=read(talmud_repo/"AnTT"/"theorems.json")
+    counts=Counter(loc.removeprefix("sources/src/").removesuffix(".antt").replace("/",".")
+                   for _,loc,_,_ in names.values())
+    targets=set(graph)&counts.keys()
+    same={m for m in graph if digest(imported/path(m))==digest(talmud_repo/path(m))}
+    def compatible(m):
+        return m in same and all(compatible(n) for n in graph[m])
+    reusable={m for m in targets if compatible(m)}
+    observed=dict(imports=len(graph),identical_text=len(same),target_modules=len(targets),
+                  identical_target_text=len(same&targets),identical_closures=len(reusable),
+                  targets_in_matching_closures=sum(counts[m] for m in reusable))
+    check(observed==data["shared"], f"overlap {observed}")
+    print("Matched the import graph and the two unchanged closures.")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    for opt in ("bible","talmud","imported"):
+        parser.add_argument("--"+opt,type=Path)
+    a=parser.parse_args()
+    local()
+    if a.talmud:talmud(a.talmud)
+    if a.bible:bible(a.bible)
+    if a.imported:
+        if not a.bible or not a.talmud:parser.error("--imported needs both source checkouts")
+        shared(a.bible,a.talmud,a.imported)
