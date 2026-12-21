@@ -16,6 +16,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |
 | Leviticus 1:2 to 27:33 | [The longest line in a report we opened for the Psalms](14-the-clock.md#how-leviticus-got-into-the-psalms) |
+| Leviticus, 544 quotations | [A longer proof fits in less room](14-the-clock.md#the-longer-proof) |
 | Numbers 11:5 | [A catalogue entry for a fish](08a-the-fish.md#the-fish-we-filed-under-a) |
 | Numbers 11:5 and Proverbs 30:20 | [Does eating settle it?](08d-naomi.md#what-the-woman-ate) |
 | Numbers 13:6 and 1 Chronicles 5:14 | [Two entries for the printed name Huri](01-magog.md#two-names-a-few-thousand-lines-apart) |
@@ -51,7 +52,9 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Ezekiel 47:3–5 | [A single measurement changes verse](08c-soundings.md#waist-deep-between-verses) |
 | Jonah 1:3–6 and 1 Kings 10:22 | [The fare and the destination](08b-two-simons.md#who-paid-the-fare) |
 | 1 Maccabees 16:5, Italian | [The infantry and the stream](08c-soundings.md#five-thousand-springs) |
+| Luke 17:12–14 and John 18:18 | [A change of language in two readings](14-the-clock.md#where-luke-went) |
 | Acts 10:5–6, 17–18, 32 | [Which Simon?](08b-two-simons.md#at-the-gate) |
+| Acts 21:3 | [A ship passing Cyprus enters the Russian repairs](14-the-clock.md#where-luke-went) |
 | Acts 27:2–6, 41 and 28:11 | [Two ships of Alexandria](13b-esther.md#two-ships-of-alexandria) |
 | Acts 27:26–35 | [The two soundings and the bread](08c-soundings.md#where-to-stop-a-story) |
 | Acts 27:30–32 and 28:1 | [The boat, the ropes and Paul in Russian](08c-soundings.md#the-boat-they-let-go) |

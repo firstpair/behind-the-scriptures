@@ -195,6 +195,60 @@ Here one must read the small print on the slip. We had been moving the allowance
 
 We made a second copy of all 4,016 files the checker would be given from the translation. We compared the copies by digest, left the sixteen repairs alone and began again with an empty cache. This time an individual task could use up to 30 GiB.
 
+While we were waiting we gave the second kernel the work it had already seen, with this larger allowance. It stopped at a different limit. The process as a whole had passed 28,569 MiB. We called off the expensive run with the empty cache while there was still room for the other work on the machine. We never learnt how much memory the old proof would have liked.
+
+## The longer proof
+
+Try a smaller directory. Let it contain three cards, in this order.
+
+*A, B, C.*
+
+We have another copy in which the cards have been made with the fast arithmetic. Call them *a, b, c*. Suppose somebody has already been kind enough to show us how to get from A to a, from B to b and from C to c.
+
+Here is how our translation went about it. To compare the two drawers, compare the first cards and prove that the remaining drawers agree. Put those two proofs together. To prove that the remaining drawers agree, compare their first cards and prove that *their* remaining drawers agree. There is every reason to teach a student to do it this way. It works for a drawer of any length and at every step the problem gets smaller.
+
+What if we already know the length of the drawer? And what if we already have every one of the little proofs?
+
+Give each card a place on the table. Put a finger at the beginning of each of the three paths. Read across the table and you have A, B, C. Move the three fingers together. At the other end of the paths you can read off a, b, c. At every point in between you have a list of three cards. That last observation supplies the proof.
+
+We had just done this for the forty-two chapters of Job.
+
+We [read the old proof backwards](https://github.com/firstpair/behind-the-scriptures/blob/main/scripts/citation_paths.py), picking up the first card of each successively shorter list on the way out. In Leviticus we recovered 495 little journeys. In the other 49 places the same card would do at either end. All 544 went back on the table in their old order. We could dispense with 543 separate proofs about the tails of the list.
+
+In a long proof, even finding the pencil you put down a moment ago can be a nuisance. We moved most of the working definitions next to the card that needed them. A definition needed in eight places or more stayed at the front. Eight was our guess. Moving things nearer their place of use sometimes meant making several copies.
+
+Then we [asked for Leviticus alone](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/leviticus.json). Each run began with an empty cache, one worker and the old allowance of 6 GiB per task.
+
+| Leviticus | Old proof | New proof |
+| --- | ---: | ---: |
+| Bytes of proof | 5,166,520 | 5,700,088 |
+| Declarations kept | 15,549 | 15,549 |
+| Declarations left out | 0 | 0 |
+| First kernel | Passed | Passed |
+| Second kernel | Out of room | Passed |
+
+The successful proof was longer by 533,568 bytes. We could take the very same sentence in AnTT and put either proof underneath it. With the longer one in place, each kernel checked 22,214 items.
+
+Which of our two economies had helped? We had tried a third arrangement as well. Put all the cards on the table together, but leave the pencils in the old cupboard. With those seven proofs in place the second kernel got through the eighty-name parcel at 6 GiB too. We could stop recommending our excellent rule of eight.
+
+There was a peculiarity about our experiment. We had only to turn to the maritime index to get a second set of drawers.
+
+## Where Luke went
+
+The parcel with the maritime index and the Psalter had twenty-seven names. Here we found eighteen missing comparisons of volumes. We laid our two lists of repairs alongside one another. Fourteen times the old proof, the sentence and the replacement proof all matched to the byte.
+
+The differences made a little language lesson.
+
+| Chapter to be put right | First parcel | Maritime parcel |
+| --- | --- | --- |
+| Luke 17 | Italian | Latin and Russian |
+| John 18 | Russian | Italian |
+| Acts 21 | — | Russian |
+
+In [Luke 17](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BLuk.lean#L827-L829) ten lepers are cleansed. In [John 18](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BJhn.lean#L820) Peter stands warming himself at the fire. [Acts 21](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BAct.lean#L810) takes Paul past Cyprus on a ship. We should have been delighted to attribute the arrival of that last chapter to our interest in navigation. Nothing in the evidence entitled us to do so.
+
+We compared the addresses of the missing pages because we had expected to borrow the sixteen repairs wholesale. We could borrow fourteen. We had to read the second export to discover which four to write.
+
 ## Which clock finished?
 
 We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.

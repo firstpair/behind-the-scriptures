@@ -1,0 +1,54 @@
+{
+  "name": "Bible.Citations.citationsLev.nat_eq",
+  "term_encoding": "UTF-8",
+  "entries": 544,
+  "task_gib": 6,
+  "steps": 500000000,
+  "jobs": 1,
+  "list_proofs_revised_in_drafts": 7,
+  "before": {
+    "signature": "e56dce69c5f6f17166e6ca15fd9e02aa1e85c9cd90e2ecec7a2838aa0b65612d",
+    "proof": "f2da787368e276caea2507165a21050e4acbe4bc9969a8815c7c181f0629ba5e",
+    "bytes": 5166520,
+    "source_module_bytes": 46439517,
+    "declarations_kept": 15549,
+    "left_out": 0,
+    "modules": 4116,
+    "status": 3,
+    "check_seconds": 326,
+    "kernel": "proved",
+    "diagnostic": "not checked: in the check of `ml.Citations.Directory.citations_lev-nat_eq.@unfolding`: the task's values outgrew the memory limit (6GiB per task; the default is 8GiB): if the computation is genuinely this large, raise the limit; usually it unfolds much further than was meant"
+  },
+  "after": {
+    "signature": "e56dce69c5f6f17166e6ca15fd9e02aa1e85c9cd90e2ecec7a2838aa0b65612d",
+    "proof": "c2930a0f72bfada767180519a5141be7d3bcfa4327b79b3c0d70c37e8fc66efa",
+    "bytes": 5700088,
+    "source_module_bytes": 46973085,
+    "declarations_kept": 15549,
+    "left_out": 0,
+    "modules": 4116,
+    "status": 0,
+    "check_seconds": 293,
+    "items_per_kernel": 22214,
+    "changed_entries": 495,
+    "report_bytes": 192778466,
+    "report_sha256": "8f9dfaa32f3ea729c3ef256b3cbbb034c23d9ed3eb09c0a044dc4f0be8d18b55",
+    "report_ending": [
+      "\"ml.Citations.Directory.citations_lev-nat_eq\" : \"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.List\" {0} \"ml.Citations.Index.Citation\") \"ml.Citations.Directory.citations_lev\" \"ml.Citations.Directory.citations_lev-nat\"",
+      "-- it rests on 19566 other items; items that took an answer from native code: 15900; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\""
+    ]
+  },
+  "declaration": "pub citations_lev-nat_eq : ◌≡◌ {0} {A = List {0} Citation} citations_lev citations_lev-nat",
+  "helper_script_sha256": "b436f695f7d19408a165287141fd00bbbd596ff7b659a9a61f39795d91f4f3dd",
+  "alternative": {
+    "context": "80 targets, reused cache, shared definitions left in front, only the proved kernel",
+    "task_gib": 6,
+    "kernel": "proved",
+    "checked": 168228,
+    "modules": 4116,
+    "leviticus_bytes": 5079540,
+    "proof": "5615459c6f147ea31c08eccee679af14c703fdcdfbf09d2f8f4344901db8b7f0",
+    "source_module_sha256": "c497ea9fc19695e6c4b8c2c3b0c2f3919cff6556749a71b9435028dcd5092c9c",
+    "source_module_bytes": 297490373
+  }
+}

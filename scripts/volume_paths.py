@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconstruct 16 volume equality proofs from the frozen Versions batch.
+"""Reconstruct missing volume equality proofs from one of two frozen exports.
 
 Run on the *original* translator drafts. The output is a new directory containing
 only the changed JSONL files and the record of their hashes. It is an input to
@@ -18,6 +18,13 @@ TARGETS = {
     "la": {"B1Ch": 24, "B1Sa": 30, "BDeu": 8, "BPsa": 105, "BSir": 4},
     "ru": {"B1Ch": 24, "B1Sa": 30, "BDeu": 8, "BGen": 30, "BJhn": 18, "BPsa": 107},
 }
+
+MARITIME = {
+    "it": {"BJhn": 18, "BJob": 14, "BPro": 27, "BPsa": 47, "BSir": 31},
+    "la": {"B1Ch": 24, "B1Sa": 30, "BDeu": 8, "BLuk": 17, "BPsa": 105, "BSir": 4},
+    "ru": {"B1Ch": 24, "B1Sa": 30, "BAct": 21, "BDeu": 8, "BGen": 30, "BLuk": 17, "BPsa": 107},
+}
+
 
 def require(ok, label):
     if not ok:
@@ -79,11 +86,11 @@ def repair(rows, prefix, chapter):
                 translation_calls=page_path.count("translation-nat_eq"))
 
 
-def build(drafts, dest):
+def build(drafts, dest, targets=TARGETS):
     dest.mkdir(parents=True, exist_ok=False)
     records = []
-    for language, targets in TARGETS.items():
-        for title, chapter in targets.items():
+    for language, volumes in targets.items():
+        for title, chapter in volumes.items():
             module = "Versions." + language + "." + title
             source = drafts / (module + ".jsonl")
             data = source.read_bytes()
@@ -113,5 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("drafts", type=Path, help="Original out/draft")
     parser.add_argument("dest", type=Path, help="New output directory")
+    parser.add_argument("--maritime", action="store_true", help="Use the export with Maritime and Psalter")
     args = parser.parse_args()
-    print("Rebuilt", len(build(args.drafts, args.dest)), "proof terms")
+    targets = MARITIME if args.maritime else TARGETS
+    print("Rebuilt", len(build(args.drafts, args.dest, targets)), "proof terms")

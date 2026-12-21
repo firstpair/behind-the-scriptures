@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import Counter
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -15,6 +16,7 @@ import dependencies
 import volume_paths
 import martini
 import citation_copies
+import citation_paths
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -134,7 +136,8 @@ def check_repairs():
 
 def check_volumes():
     record = read(root / "evidence/volume-paths.json")
-    check(digest(root / "scripts/volume_paths.py") == record["helper_script_sha256"],
+    check(digest(root / "scripts/volume_paths.py") == record["regenerated_with"] and
+          record["helper_script_sha256"] == "def56c1e077b0e8408c1e159573b814bb1c429f8f71edb92aa9bf6018537eaf3",
           "reconstruction script")
     cases = record["cases"]
     expected = {f"Bible.Versions.{lang}.{name}.volume.nat_eq":chapter
@@ -173,6 +176,30 @@ def check_citation_limits():
           sum(sizes)==3472 and sum(sizes[:7])==2312 and sizes[:8]==[544,441,309,292,287,247,192,168],
           "sizes of the citation lists")
     print("Matched the seven memory limits with the seven largest lists of quotations.")
+
+
+def check_leviticus():
+    lab = read(root/"evidence/leviticus.json")
+    check(digest(root/"scripts/citation_paths.py") == lab["helper_script_sha256"], "list reconstruction")
+    check((lab["name"], lab["entries"], lab["task_gib"], lab["steps"], lab["jobs"]) ==
+          ("Bible.Citations.citationsLev.nat_eq", 544, 6, 500000000, 1), "Leviticus pilot")
+    original = gzip.decompress((root/"evidence/leviticus-term.txt.gz").read_bytes())
+    rebuilt = citation_paths.flatten(original.decode(), lab["entries"]).encode()
+    before, after = lab["before"], lab["after"]
+    for row, proof in ((before, original), (after, rebuilt)):
+        check(hashlib.sha256(lab["declaration"].encode()).hexdigest() == row["signature"] and
+              hashlib.sha256(proof).hexdigest() == row["proof"] and len(proof) == row["bytes"],
+              "unchanged declaration and recorded proof bytes")
+        check((row["declarations_kept"], row["left_out"], row["modules"]) == (15549, 0, 4116),
+              "isolated Leviticus experiment")
+    check((before["kernel"], before["status"], after["status"], after["items_per_kernel"]) ==
+          ("proved", 3, 0, 22214) and "6GiB per task" in before["diagnostic"], "proof outcomes")
+    check(len(rebuilt)-len(original) == after["source_module_bytes"]-before["source_module_bytes"]
+          == 533568 and rebuilt.count(b" one_list)") == after["changed_entries"] == 495 and
+          rebuilt.count(b"  cons_row (\n") == 544, "same length list, different proof")
+    check(after["report_bytes"] == 192778466 and "19566 other items" in after["report_ending"][-1],
+          "Leviticus report")
+    print("Rebuilt all 544 entries of the Leviticus comparison and matched the checked proof.")
 
 
 def check_reports(book, files, expected):
@@ -370,6 +397,7 @@ def local():
     print("Checked the seven export comparisons with a single printed theorem type.")
     check_volumes()
     check_citation_limits()
+    check_leviticus()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})

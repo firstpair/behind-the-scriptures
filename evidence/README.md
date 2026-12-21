@@ -216,6 +216,35 @@ We retired the first batch check after its log reported four, eight and four ref
 
 For the next run we compared all 4,016 files under `out`, including the two TSV files. The recorded digest is SHA-256 over the concatenation, in sorted relative path order, of each lowercase SHA-256 digest, two spaces, the path starting with `out/`, and a newline. Both passes used one task at a time, a step limit of 500,000,000 and the same arguments to `check.py`. The per-task memory allowance went from 6 GiB to 30 GiB. The latter is an allowance, not a measurement of peak use.
 
+We stopped that fresh run before it reached the kernels. A separate attempt using `antt-core --kernel proved` on the earlier cache with the raised per-task limit stopped at the process limit of 28,569 MiB. Neither attempt tells us whether the older proof would fit in 30 GiB per task on a larger machine.
+
+## Trying the proof for Leviticus
+
+The [Leviticus experiment](leviticus.json) compares two runs of `check.py` with the sole requested name `Bible.Citations.citationsLev.nat_eq`. Each had its own empty cache. We supplied the original and revised sets of seven list proofs to the two runs. Only Leviticus was selected. Among 4,090 files under `tree/src`, only `Citations/Directory.antt` changed. Its size increased by the exact difference between the two proof lengths. The first run in the table is the control. We ran it after the successful trial.
+
+Try the reconstruction with the [original term](leviticus-term.txt.gz) from the eighty-name translation. Its declaration appears separately in the JSON. The compressed file contains the UTF-8 definition exactly as the translator wrote it, with no final newline. In the repository root run
+
+```sh
+python3 - <<'PY'
+import gzip, hashlib, json
+from pathlib import Path
+from scripts.citation_paths import flatten
+
+trial = json.loads(Path("evidence/leviticus.json").read_text())
+old = gzip.decompress(Path("evidence/leviticus-term.txt.gz").read_bytes())
+new = flatten(old.decode(), trial["entries"]).encode()
+for name, proof in [("before", old), ("after", new)]:
+    assert hashlib.sha256(proof).hexdigest() == trial[name]["proof"]
+    print(name, len(proof))
+PY
+```
+
+The two lengths are 5,166,520 and 5,700,088 bytes. This exercise tests the reconstruction. It uses the digests from the kernel runs. The [list script](../scripts/citation_paths.py) can also read an entire old draft directory and produce a new `Citations.Directory.jsonl` alongside the seven pairs of digests.
+
+The third arrangement in the chapter was an independent test in the eighty-name tree, keeping all the original shared bindings before the list. We changed the same seven comparisons, ran `antt report`, and checked the resulting cache with the `proved` kernel at 6 GiB. This used the rest of the earlier cache and checked 168,228 items. Only the two runs in the table isolate Leviticus. The alternative arrangement was never used in the release.
+
+The maritime batch uses the `--maritime` option of [the volume script](../scripts/volume_paths.py). The original diagnostic records the hash of its first version. The field `regenerated_with` names the version that handles both batches. On the earlier export this version reproduced the original sixteen repairs byte for byte.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.
