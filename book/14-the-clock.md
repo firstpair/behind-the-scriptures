@@ -128,6 +128,42 @@ We let the scheduled copies run, kept the other jobs out of their way and tempor
 
 A little square beside each job would have served us well. Whoever takes the job puts a tick in the square. For two people in a room this is easy enough to arrange. For two programmes on the same machine, taking the job and making the tick have to be one operation.
 
+## Job grows a second flower
+
+We had receipts for 19,054 names. Three parcels were still out, with 171 names between them. The one containing the reader of the Italian Psalter had eighty. A line came up on the screen.
+
+`Bible.Versions.it.BJob.volume.nat_eq`
+
+It had been refused. We looked up [Job 14](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/it/BJob.lean#L363). A man comes up like a flower and is cut down. *Egli spunta, ed è reciso qual fiore.* There are twenty-two verses in the chapter. The Italian was just as we had left it.
+
+What were we trying to prove about Job?
+
+If you ask the translator to take a calculation across to AnTT, it has a useful liberty. It can give a definition a [twin](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/twin.rs#L4) which uses the fast arithmetic for natural numbers. The liberty comes at a price. Somewhere there has to be a reason for believing that the two give the same answer. That is the little receipt called `nat_eq`.
+
+Here the answer was a book. Imagine the two copies of Job lying open side by side. We shall go through them in order and vouch for the agreement of each pair of chapters. Look closely at three of the places in the proof the machine gave us.
+
+| Chapter | On the left | On the right |
+| ---: | --- | --- |
+| 13 | First copy | Second copy |
+| 14 | First copy | First copy |
+| 15 | First copy | Second copy |
+
+We had an excellent reason for believing the middle pair agreed. We were holding the same page in both hands.
+
+The second copy of chapter fourteen existed. The *statement* at the head of the proof promised to compare the two complete books, including that page. In the proof itself we could find the comparisons for forty-one of the forty-two chapters. We were one short. The checker took 173 declarations out of 174. The last declaration was our receipt for the volume.
+
+So we tried the smallest comparison we could make. Take the flower. On each side a function called `translation`, or its twin, packs the Italian words and the little address `(14,2)` into a line of the book. We already had a proof that these two functions agreed. Give that proof the flower and its address. Now we have the comparison for one verse. Give it all twenty-two, in their old places, and we have the missing comparison for the chapter.
+
+AnTT lets us write an equality as a journey from one end to the other. At one end of our new proof the twenty-two packers are all the first function. At the other they are all its twin. Move the forty-one other chapters along their own proofs at the same pace. At one end we have precisely the first volume. At the other, precisely the second.
+
+This time we got 174.
+
+The old proof of the Italian Psalter had made the very same mistake. The chapter was 47, well away from the lion and dog of Psalm 21. The Latin copy caught us at 105 and the Russian at 107. First Samuel caught us in Latin and Russian at the same chapter, 30. We can show where the comparisons went astray. We have no good explanation for the translator’s choice of these particular chapters.
+
+We took the [sixteen volumes](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/volume-paths.json) aside, five Italian, five Latin and six Russian, and asked for the original readings again. We got 3,716 declarations through and sixteen refusals. We [put in the new proofs](https://github.com/firstpair/behind-the-scriptures/blob/main/scripts/volume_paths.py), using the equality of the two packers in 487 places. We got 3,732 through. We had left every signature alone. We had also left alone the proofs of all eighty things we had originally asked for. Nobody had asked for any of these sixteen.
+
+An isolated comparison had told us how to proceed. We still owed the reader a check of the whole parcel, from an empty desk, by both kernels.
+
 ## Which clock finished?
 
 We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.

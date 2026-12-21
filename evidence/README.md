@@ -180,6 +180,20 @@ Compare `observations.json` in the new directory with the six records. The first
 
 In [measurements.json](measurements.json) the entries for the two extremes of the Judith batch give a theorem name, the size of its report in bytes and the number of other items named by the checker.
 
+## The two copies of Job
+
+The [sixteen comparisons](volume-paths.json) come from two isolated `antt report` runs with an identical list of imports. The project imported the sixteen language modules from a private copy of the translator’s tree. We regenerated each module from all its draft declarations with the standard `check.write` function. One run read the original drafts, the other read the reconstructed ones. No holes were enabled. The counts refer to the sixteen modules alone. The commands shared a private cache. These are front-end diagnostics. The release check starts separately with a fresh cache and both kernels.
+
+The [reconstruction](../scripts/volume_paths.py) is specific to the export containing `Versions` in batch `supplement-Variants.Books.BZep`. To repeat the edit on archived **original** drafts, run
+
+```sh
+python3 scripts/volume_paths.py /path/to/original/out/draft /new/directory
+```
+
+It writes sixteen JSONL files and a list of hashes. The recorded `before`, `after` and `signature` are SHA-256 digests of the UTF-8 JSON string values after decoding. The input and output digests cover whole JSONL files. Only the equality’s `term` and its dependency list `term_uses` may differ. The script checks the shapes of the two versions of the chapter and the volume, applies `translation-nat_eq` at each occurrence of the line constructor, then uses all the chapter equalities together. It adds no declaration. The original drafts remain in the working archive.
+
+We retired the first batch check after its log reported four, eight and four refusals in three groups. The short diagnostic log names only some of them. The isolated reports identify all sixteen. The [translator code](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/twin.rs) explains why twins arise. Which part of the translator lost those particular comparisons remains an open question.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

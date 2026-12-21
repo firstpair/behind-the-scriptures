@@ -12,6 +12,7 @@ import subprocess
 import bible_history
 import crossings
 import dependencies
+import volume_paths
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -128,6 +129,29 @@ def check_repairs():
           messages(edits[145,"replace dry branch only"]) == messages(observed(145))[:1] and
           edits[145,"make both changes"]["sha256"] == observed(146)["sha256"], "two separate repairs")
     print("Matched 19 repair experiments to the file history and all 17 live diagnostics.")
+
+def check_volumes():
+    record = read(root / "evidence/volume-paths.json")
+    check(digest(root / "scripts/volume_paths.py") == record["helper_script_sha256"],
+          "reconstruction script")
+    cases = record["cases"]
+    expected = {f"Bible.Versions.{lang}.{name}.volume.nat_eq":chapter
+                for lang, group in volume_paths.TARGETS.items() for name, chapter in group.items()}
+    check(len(cases) == len(expected) == 16, "volume proofs")
+    check({r["name"]:r["chapter"] for r in cases} == expected, "missing comparisons")
+    for row in cases:
+        for key in ("before", "after", "signature", "input_sha256", "output_sha256"):
+            check(re.fullmatch("[a-f0-9]{64}", row[key]), row["name"])
+        check(row["before"] != row["after"] and row["input_sha256"] != row["output_sha256"], row["name"])
+        check(row["before_accepted"] + 1 == row["after_accepted"] and
+              row["before_rejected"] == "TypeMismatch", row["name"])
+    check(sum(r["after_accepted"] for r in cases) == 3732, "isolated report")
+    check(sum(r["translation_calls"] for r in cases) == 487, "line comparisons")
+    job, = [r for r in cases if ".it.BJob." in r["name"]]
+    check([job[k] for k in ("chapters", "chapter", "translation_calls", "before_accepted")] ==
+          [42, 14, 22, 173], "Job 14")
+    print("Checked the paired diagnostic reports for sixteen volume equalities.")
+
 
 def check_reports(book, files, expected):
     batches = {r["batch"]:r for f in files for r in ledger(f)}
@@ -299,6 +323,7 @@ def local():
     check(trials[3]["export"] == trials[4]["export"] and trials[3]["targets"] != trials[4]["targets"]
           and trials[4]["targets"] == trials[0]["targets"] == ["Workshop.frogs"],"frog controls")
     print("Checked the seven export comparisons with a single printed theorem type.")
+    check_volumes()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
