@@ -34,6 +34,7 @@ For a deeper check, point the script at clean Git checkouts of the specified ver
 | --- | --- |
 | Verified Talmud | [104d87572](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18) |
 | Verified Bible, Lean input | [47c31b01](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5) |
+| Verified Bible, same Lean input with AnTT proofs | [871e5ff1](https://github.com/firstpair/verifiedbible/tree/871e5ff16cc5a01081caace9b12b58c1e5f4f412) |
 | Bible’s Talmud dependency | [448b26fa](https://github.com/firstpair/verifiedtalmud/tree/448b26fac52a38d5c1605f9d49daa2af772ae5df) |
 | AnTT and bridge tools | [3237c149](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) |
 
@@ -42,6 +43,8 @@ python3 scripts/audit.py --talmud ../verifiedtalmud \
   --bible ../verifiedbible \
   --imported ../verifiedbible/.lake/packages/VerifiedTalmud
 ```
+
+Use the Bible checkout with AnTT proofs for the full audit. It contains the unchanged Lean snapshot. The earlier checkout still supports the source comparisons alone.
 
 This compares the two Pesachim claims, the two releases’ source locations, the named Talmud register, axiom counts, batch sizes, Bible snapshot, theorem groups, quotation lengths, named dependencies and shared import closures. It reads the local collections and never changes them. It does not rerun the kernels or certify that a model captures every aspect of a passage. Use the verified repositories’ replay instructions to check proof terms.
 
@@ -69,7 +72,7 @@ python3 scripts/dependencies.py --book bible --order bytes
 
 The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217) subtracts one from the size of the set for `other_items`. It measures `native_items` over the whole set, **including** the target. Each item taking an answer from native code counts once. The axiom column preserves the original spellings and quotation marks. An empty axiom list prints as `none`. A proof can have an empty axiom list and a positive count of items using native code.
 
-[Fresh checks](replays.json) record the results of extracting eleven Talmud batches, checking from empty caches and asking both kernels about the named targets. The item counts agree. The native figures in these rows come from `proved`, which prints the listings at the end of the upstream combined command.
+[Fresh checks](replays.json) record the results of extracting eleven Talmud and four Bible batches, checking from empty caches and asking both kernels about the named targets. The item counts agree. The native figures in these rows come from `proved`, which prints the listings at the end of the upstream combined command.
 
 ### Two reports from one cache
 
@@ -84,7 +87,7 @@ python3 scripts/replay_details.py shema.log "$symbol"
 
 The listing digest covers the UTF-8 bytes between the newline ending the batch’s native count and the start of `-- it rests on`. It includes the definitions and the theorem’s printed type. It excludes both native counts, timings and paths. The cache fingerprint covers one local elaboration. It is used for the before-and-after comparison on that machine. Rebuilding elsewhere can change cache metadata.
 
-The [driver](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420) prints the detailed counts only from the last kernel in a combined run. The [mark attached to an item](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L673-L685) records a native answer in that examination. Our comparison cannot identify which individual calls led to a difference.
+The [driver](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L387-L405) prints the detailed counts only from the last kernel in a combined run. The [mark attached to an item](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L674-L681) records a native answer in that examination. Our comparison cannot identify which individual calls led to a difference.
 
 [Overlapping jobs](overlap.json) compares the two pairs of identical exports and selections, their UTC file times, translator exit codes, the change in the worker’s memory limits and the successful receipts for the scheduled copies. The last terms visible in the early logs locate the jobs when the messages were printed. The memory counters cover the entire worker.
 

@@ -1,6 +1,72 @@
 {
+  "Bible.FirstJohn.light": {
+    "cache_sha256": "2f83ae1bbad6d69fc0b9a584969c44d14fead291c026f429931e357e8a202def",
+    "modules": 99,
+    "items_per_kernel": 6062,
+    "translated": "ml.Bible.FirstJohn.light",
+    "reports": {
+      "new": {
+        "batch_native_items": 1192,
+        "native_items": 0,
+        "other_items": 13,
+        "axioms": "none",
+        "listing_sha256": "0acd8858d3d7c8fdf76e813002c2c37665e611f49bca519b18820e5c9010733d"
+      },
+      "proved": {
+        "batch_native_items": 1686,
+        "native_items": 0,
+        "other_items": 13,
+        "axioms": "none",
+        "listing_sha256": "0acd8858d3d7c8fdf76e813002c2c37665e611f49bca519b18820e5c9010733d"
+      }
+    }
+  },
+  "Bible.Nile.frogs": {
+    "cache_sha256": "27d9d1a4516be19ba8ad4332e72dc100c754aaff490081e8d159f54bfa3d28d0",
+    "modules": 104,
+    "items_per_kernel": 5983,
+    "translated": "ml.Bible.Nile.frogs",
+    "reports": {
+      "new": {
+        "batch_native_items": 1217,
+        "native_items": 0,
+        "other_items": 8,
+        "axioms": "none",
+        "listing_sha256": "0c80267419bee75ba9953b8dc62daaee6217a609693aed89a0385de043a6c69c"
+      },
+      "proved": {
+        "batch_native_items": 1713,
+        "native_items": 0,
+        "other_items": 8,
+        "axioms": "none",
+        "listing_sha256": "0c80267419bee75ba9953b8dc62daaee6217a609693aed89a0385de043a6c69c"
+      }
+    }
+  },
+  "Bible.SirachChoices.choice": {
+    "cache_sha256": "d1acf986d8a164f1d781d77ef9f56f310d035a1baa71321b105ba3c339b28ed1",
+    "modules": 144,
+    "items_per_kernel": 7987,
+    "translated": "ml.Bible.SirachChoices.Bible-SirachChoices-choice",
+    "reports": {
+      "new": {
+        "batch_native_items": 1838,
+        "native_items": 0,
+        "other_items": 6,
+        "axioms": "none",
+        "listing_sha256": "0ad7d8e40d47988077dab26b28f940c53a900373699636980658fc5f1be3f876"
+      },
+      "proved": {
+        "batch_native_items": 2817,
+        "native_items": 0,
+        "other_items": 6,
+        "axioms": "none",
+        "listing_sha256": "0ad7d8e40d47988077dab26b28f940c53a900373699636980658fc5f1be3f876"
+      }
+    }
+  },
   "Bible.TwoSamuelMighty.according": {
-    "cache_sha256": "234bdb058541aa425adb247ff50745242a0f1b267ff0ee6fcbbcb3f74166ae44",
+    "cache_sha256": "414d6f701b0e8d5ad354384f67f3625c1856d15607486c2d595051fb06c4b61a",
     "modules": 103,
     "items_per_kernel": 6828,
     "translated": "ml.Bible.TwoSamuelMighty.according",

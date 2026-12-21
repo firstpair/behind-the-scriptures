@@ -78,11 +78,13 @@ What is a translator to do with a psalm that has no place at all in the other bo
 
 Near the end of a [table of Russian readings](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Supplement.lean#L50) are seven lines for Psalm 151. There is a shepherd, a musician, a singer who is heard, a call, a group of brothers, a challenge and a sword. Each line pairs an address with a proof. The table gives a way into this psalm which starts and ends in the edition in which we found it.
 
-Read the [fifth argument](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Readings.lean#L332). The singer finds his brothers impressive. They have been passed over. How much of the family do we need to put into the proof?
+Read the [fifth argument](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Readings.lean#L333-L337). The singer finds his brothers impressive. They have been passed over. How much of the family do we need to put into the proof?
 
 One brother will do.
 
 Suppose the rule were that every impressive person is chosen. Give the rule our one impressive brother. It returns evidence that he is chosen. The other thing we know about this brother is that he was passed over. There goes the rule.
+
+There is an agreeable place to see the translation at work. Look at the last line in each language. In Lean we have `rule _ stature`. In [the AnTT proof](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Versions/Readings.antt#L978-L981) we have `rule brother stature'`. Whose stature? Lean worked it out. The translator has written the answer in the space we left.
 
 The formal statement has a parameter called `brother`. Its type is person. You can search the premises in vain for a family tree. The refutation works for any person with those two properties. The verse supplies the occasion to think of a brother. The argument has already travelled further.
 

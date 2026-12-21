@@ -211,7 +211,7 @@ We had a proof we could afford to run several times, a clock, and a request from
 
 We might have replied that we had been doing so for days. Had we not written `--kernel both` in the command?
 
-Here is the little word we missed in the [programme](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420). It says `for`. When we ask for both, the programme makes a list, `new` followed by `proved`, and works through it in order. We could have put a great many people to work on the first proof check and still had everybody wait for it to finish before starting the second.
+Here is the little word we missed in the [programme](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L387-L405). It says `for`. When we ask for both, the programme makes a list, `new` followed by `proved`, and works through it in order. We could have put a great many people to work on the first proof check and still had everybody wait for it to finish before starting the second.
 
 We borrowed [a trick from the Talmud reader](https://github.com/firstpair/verifiedtalmud/blob/e1d601e05098562690584c2c913fbd828dc2dcc5/AnTT/check.py#L58-L104). Lay the papers out once. Take a fingerprint of every page. Forbid writing on them. Give each examiner a chair and start them together. At the end check the fingerprints again.
 

@@ -77,7 +77,7 @@ The subtitle states the authors’ claim of priority. The book identifies the ed
 ## The proof collections
 
 - [Verified Talmud](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18)
-- [Verified Bible](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5)
+- [Verified Bible in Lean](https://github.com/firstpair/verifiedbible/tree/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5) · [All 19,225 AnTT results](https://github.com/firstpair/verifiedbible/tree/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT)
 - [Anthropic’s Lean translator for AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate)
 
 ## For readers and contributors

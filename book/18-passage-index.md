@@ -31,6 +31,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | 1 Kings 14:15 | [The dry reed](02-the-lamb.md#a-reed-and-a-superfluous-instruction) |
 | 1 Chronicles 2:11–12 and 2 Chronicles 3:17 | [Booz and a pillar](08a-the-fish.md#one-correction-and-two-answers) |
 | 1 Chronicles 2:30–31 | [Appaim and Apphaim](01-magog.md#two-names-a-few-thousand-lines-apart) and [a surviving label](08b-two-simons.md#a-son-in-the-wrong-drawer) |
+| 1 Chronicles 18:8 | [A sea without a shore](12-the-last-mile.md#a-last-surprise-in-the-bible) |
 
 ## From Tobit to Revelation
 

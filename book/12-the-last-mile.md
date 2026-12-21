@@ -52,6 +52,12 @@ A module that has children gets its own text in a child called `Root` under the 
 
 It is curious how reliably names return. We began with a land and a son sharing a label. We came close to finishing with the book called Canon apparently missing because we had looked for the label in the wrong place.
 
+Try [line 1,569](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Canon/Root.antt#L1569) in `Canon/Root.antt`. The name you should find is `basin_is_not_shore`. Turn to [1 Chronicles 18:8](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/B1Ch.lean#L705). Solomon has made a sea out of brass. Put the verse into the maritime index under “Solomon’s Sea”. Should we put it under “Seas & shores” as well?
+
+The [proof in Lean](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon.lean#L109-L119) has two parts. It gets us into the first list and keeps us out of the second. Five lines of AnTT give the statement. Look at the very end of the fifth. Give me evidence for a shore at this address and I can reach a contradiction. The little sign `⊥` is there to stop us making a coast out of a basin.
+
+We made [addresses of this kind](https://github.com/firstpair/verifiedbible/tree/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT) for all 19,225 Bible results in 1,485 files. There were 4,233 files on the open shelves, with 20,343 alternative contents in 132 compressed blocks. The arithmetic gives 24,576. The number we needed to get right for a reader of Chronicles was 1,569.
+
 ## A difference of one
 
 Try looking up the directory of quotations. Type `Citations/Directory.antt`. We should probably have given you a little more information.

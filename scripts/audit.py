@@ -601,7 +601,7 @@ def check_kernel_times():
 def check_parallel_replays():
     data = read(root/"evidence/parallel-replays.json")
     single = {s["theorem"]:s for s in read(root/"evidence/replays.json")}
-    check(all(n in data for n in single), "parallel replays cover the sample")
+    check(single.keys() == data.keys(), "parallel replays cover exactly the selected results")
     changed = set()
     for n,d in data.items():
         check(set(d["reports"]) == {"new","proved"}, n)
@@ -626,6 +626,11 @@ def check_parallel_replays():
         pair = data[n]["reports"]
         check([[pair[k][a] for a in ("batch_native_items","native_items","other_items")]
                for k in ("new","proved")] == table, n)
+    for n,items,rest in [("Bible.Nile.frogs",5983,8), ("Bible.FirstJohn.light",6062,13),
+                         ("Bible.SirachChoices.choice",7987,6)]:
+        check(data[n]["items_per_kernel"] == items and all(
+            r["native_items"] == 0 and r["axioms"] == "none" and r["other_items"] == rest
+            for r in data[n]["reports"].values()), n)
 
 
 def local():
@@ -671,7 +676,7 @@ def local():
     check_reports("talmud", ["talmud-batches"], {
         (lem,True):76, (lem,False):79742, (both,False):28270, ("none",True):2})
     samples = read(root/"evidence/replays.json")
-    check(len({r["theorem"] for r in samples}) == len(samples) == 11, "fresh replays")
+    check(len({r["theorem"] for r in samples}) == len(samples) == 15, "fresh replays")
     overlap = read(root/"evidence/overlap.json")
     check([overlap["worker_GiB"],overlap["raised_to_GiB"],overlap["oom_kills"]] == [28,36,2], "worker limits")
     check(len(overlap["jobs"]) == 2, "overlapping translations")
@@ -757,6 +762,12 @@ def read_from_git(repo,rev,name):
     return json.loads(git(repo,"show",rev+":"+name))
 
 def bible(repo):
+    brothers = (repo/"Versions/Readings.lean").read_text().splitlines()
+    check("theorem brothers" in brothers[333] and "passed (rule _ stature)" in brothers[336],
+          "Psalm 151 and the inferred brother")
+    sea = (repo/"Canon/Books/B1Ch.lean").read_text().splitlines()[704]
+    check("Solomon made the brazen sea" in sea and "1Ch.18.8" in sea
+          and "Solomon’s Sea" in sea and "Seas & shores" not in sea, "the basin in Chronicles")
     trial_data = read(root/"evidence/martini.json")
     for module,h in trial_data["inputs"].items():
         check(digest(repo/(module+".lean")) == h, module)
@@ -869,8 +880,28 @@ def bible(repo):
         signature = read(root/"evidence/first-john/observation.json")["list_signature"]
         check(signature.encode() in batch_source(folder,first,"src/Init/Prelude.antt"),
               "List.cons in the checked source")
-        compare_reports(repo, "bible", read(repo/"AnTT"/"theorems.json"))
-        check(len(read(repo/"AnTT"/"theorems.json"))==sum(groups.values()), "Bible AnTT coverage")
+        index = read(folder/"theorems.json")
+        compare_reports(repo, "bible", index)
+        def declaration(name, line, width):
+            _, p, sym, _ = index[name]
+            lines = (folder/p).read_text(encoding="utf-8").splitlines()
+            check(lines[line-1].startswith("pub "+sym+" :"), (name, line))
+            return lines[line-1:line-1+width]
+        shore = declaration("Bible.Canon.basin_is_not_shore",1569,5)
+        check("solomon’s_sea" in shore[1] and "seas_&_shores" in shore[3]
+              and shore[-1].endswith("→ ⊥)"), "kept out of the second list")
+        siblings = declaration("Bible.Versions.Readings.brothers",978,4)
+        check("passed (rule brother stature')" in siblings[3], "name supplied in AnTT")
+        for name, line in [("Nile.frogs",165),("FirstJohn.light",99),
+                           ("SirachChoices.choice",296),("TwoSamuelMighty.according",1459)]:
+            declaration("Bible."+name,line,1)
+        check(len(index)==sum(groups.values()), "Bible AnTT coverage")
+        paths = {v[1] for v in index.values()}
+        packs = read(folder/"packs.json")
+        check(len(paths) == 1485 and all(p.startswith("sources/src/") for p in paths)
+              and len(list((folder/"sources").rglob("*.antt"))) == 4233
+              and len(packs) == 20343 and len({v[0] for v in packs.values()}) == 132,
+              "direct locations and packed alternatives")
     print("Checked the Bible source snapshot, inventory and quotation analysis.")
 
 def shared(bible_repo, talmud_repo, imported):

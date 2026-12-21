@@ -44,10 +44,11 @@ def catalogue(repo):
 
 
 def check_edition(repo):
-    # The final proof package adds AnTT/ and updates the README.
+    # The release adds AnTT/, a README link and kernel instructions at the root.
     # Compare the actual checkout to the text we read, including local edits.
     subprocess.run(["git", "-C", str(repo), "diff", "--quiet", BIBLE, "--", ".",
-                    ":(exclude)AnTT/**", ":(exclude)README.md"], check=True)
+                    ":(exclude)AnTT/**", ":(top,literal,exclude)README.md",
+                    ":(top,literal,exclude)AGENTS.md"], check=True)
 
 
 def search(repo):

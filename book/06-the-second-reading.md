@@ -65,7 +65,7 @@ Finally we wanted the *assumptions*. A list of permitted axioms belongs to the p
 
 The first name on one of our lists was `Bible.FirstJohn.light`. It asks [what we can infer from someone’s profession of fellowship](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/FirstJohn.lean#L3). Suppose the person walks in darkness. Suppose the person walks in the light. The argument takes a different turn in each case.
 
-There were 23 requests about the letter. Our worker had put six files together, taking us as far as [the boats the disciples left on shore](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/GospelBoats.lean#L3). We had asked for 116 results in all. Here is a phrase from the translator’s report.
+There were 23 requests about the letter. Our worker had put six files together, taking us as far as [the boats the disciples left on shore](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/GospelBoats.lean#L4-L7). We had asked for 116 results in all. Here is a phrase from the translator’s report.
 
 > drafts for 1105 of 1206 declarations with a source range
 

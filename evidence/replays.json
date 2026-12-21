@@ -1,5 +1,45 @@
 [
   {
+    "theorem": "Bible.FirstJohn.light",
+    "batch": "arguments-Bible.FirstJohn",
+    "translated": "ml.Bible.FirstJohn.light",
+    "items_per_kernel": 6062,
+    "axioms": "none",
+    "batch_native_items": 1686,
+    "other_items": 13,
+    "native_items": 0
+  },
+  {
+    "theorem": "Bible.Nile.frogs",
+    "batch": "arguments-Bible.NeighborsAndElders",
+    "translated": "ml.Bible.Nile.frogs",
+    "items_per_kernel": 5983,
+    "axioms": "none",
+    "batch_native_items": 1713,
+    "other_items": 8,
+    "native_items": 0
+  },
+  {
+    "theorem": "Bible.SirachChoices.choice",
+    "batch": "arguments-Bible.SirachAncestors",
+    "translated": "ml.Bible.SirachChoices.Bible-SirachChoices-choice",
+    "items_per_kernel": 7987,
+    "axioms": "none",
+    "batch_native_items": 2817,
+    "other_items": 6,
+    "native_items": 0
+  },
+  {
+    "theorem": "Bible.TwoSamuelMighty.according",
+    "batch": "arguments-Bible.TwoSamuelHebron",
+    "translated": "ml.Bible.TwoSamuelMighty.according",
+    "items_per_kernel": 6828,
+    "axioms": "none",
+    "batch_native_items": 2374,
+    "other_items": 4,
+    "native_items": 2
+  },
+  {
     "theorem": "Talmud.AddaMariOnEnforcement.fourSpeakers",
     "batch": "VerifiedTalmud.AbsentOwnersSaleScope-24",
     "translated": "ml.VerifiedTalmud.AddaMariOnEnforcement.four_speakers",

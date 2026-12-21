@@ -147,7 +147,7 @@ Each examiner now prints a line for the batch and a line for this theorem. [Here
 
 The difference has shrunk to eighteen. We compared every byte of the two listings between the batch count and the final tally. They were identical. The evening rule rests on 285 other items whichever report we read. Both name just one axiom, excluded middle.
 
-Our old command had sent the papers to both examiners and printed [the last examiner’s figures](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420). With two reports in front of us, we had read the first. Now look at [the counter](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L673-L685). It makes a mark against an item when the kernel takes an answer from native code. That mark records something that happened during the examination. You cannot find it by reading the statement of the theorem.
+Our old command had sent the papers to both examiners and printed [the last examiner’s figures](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L387-L405). With two reports in front of us, we had read the first. Now look at [the counter](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L674-L681). It makes a mark against an item when the kernel takes an answer from native code. That mark records something that happened during the examination. You cannot find it by reading the statement of the theorem.
 
 We tried eleven Talmud theorems, one from each of eleven batches. Every time, the two examiners printed the same listing, down to the last byte. Eight times they disagreed about the number of items that had taken a native answer in the theorem and its dependencies. In the three remaining cases both answers were zero. Those were the bundled leaf, the endives and the stones.
 
@@ -190,5 +190,72 @@ ml.VerifiedTalmud.EstherInTheHouseOfIdols.Talmud-EstherInTheHouseOfIdols-consequ
 The name has doubled back on itself. A simple change of prefix would have left us asking for the wrong thing. Each kernel checked 8,525 items. Esther’s theorem rested on 1,948 others. For the shepherd in the discussion of the flock the two figures were 8,403 and 4,570. That little detour in the commentary has taken us into a larger family of dependencies than the prayer that sent us there.
 
 These are replays of the published Talmud. The experiments with the dog and the lion used a separate copy of the earlier text imported by the Bible. A reader repeating the two exercises should expect different totals.
+
+## Back to the river
+
+You can repeat the last exercise in the [Bible collection](https://github.com/firstpair/verifiedbible/tree/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT). Keep the directory called `work`, the programme called `runner` and the installation of AnTT from the evening prayer. The Bible will have a new cache.
+
+```sh
+git clone https://github.com/firstpair/verifiedbible.git \
+  "$work/bible"
+cd "$work/bible"
+git switch --detach 871e5ff16cc5a01081caace9b12b58c1e5f4f412
+name=Bible.Nile.frogs
+python3 AnTT/replay.py --audit
+python3 AnTT/replay.py "$name" \
+  --extract "$work/frogs" --antt-root "$anttdir"
+```
+
+Did you get the neighbours and the elders? They gave this batch its name. Between them and the Nile come three more files, the last one about night visions. In this batch there are 76 requested results. The [proof about frogs](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Bible/Nile.antt#L165) is among them.
+
+Look for `pub frogs`, just as you did in the little export at the start of this chapter. This time the file is `src/Bible/Nile.antt`. Use the two commands below in the same shell. We ask the kernels to show the proof’s dependencies on this first visit.
+
+```sh
+(
+  set -e
+  cd "$work/frogs"
+  export ANTT_CACHE_DIR="$PWD/cache"
+  mkdir "$ANTT_CACHE_DIR"
+  antt check -j 2 --memory-limit 4GiB \
+    --step-limit 500000000 src
+  ITEMS=5983 python3 "$runner" --show-both "$ANTT_CACHE_DIR" \
+    ml.Bible.Nile.frogs
+)
+```
+
+We went back to the river, the light and the choice in Sirach with clean caches. These are the three names to give to the reader.
+
+```text
+Bible.Nile.frogs
+Bible.FirstJohn.light
+Bible.SirachChoices.choice
+```
+
+Before you read the last column, guess which theorem relies on the fewest other items.
+
+| Result | Checked per kernel | Other items |
+| --- | ---: | ---: |
+| Frogs | 5,983 | 8 |
+| Light | 6,062 | 13 |
+| Choice | 7,987 | 6 |
+
+Of these three, the result in the largest batch had the fewest dependencies. Its [name](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Bible/SirachChoices.antt#L296) has had the same adventure as Esther’s. Look what the kernel expects.
+
+```text
+ml.Bible.SirachChoices.Bible-SirachChoices-choice
+```
+
+Look also at the end of the line for each theorem. All three have a native count of zero. All three say `none`. Even [the light in First John](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Bible/FirstJohn.antt#L99), in the very batch where we thought we had lost 101 declarations, has come back with every one of the thirteen items it needs.
+
+Now try [David’s song](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/sources/src/Bible/TwoSamuelMighty.antt#L1459). To hear the two answers we got, repeat the extraction with `name=Bible.TwoSamuelMighty.according`. Use `"$work/song"` in place of `"$work/frogs"` throughout. In the last command give `ITEMS` the value `6828` and ask for `ml.Bible.TwoSamuelMighty.according`.
+
+If it is the verdict you want, the Bible collection has a shorter way of getting it. From `"$work/bible"` run
+
+```sh
+python3 AnTT/check.py Bible.TwoSamuelMighty.according \
+  --antt-root "$anttdir" --parallel-kernels --timing
+```
+
+You will find two start times and two finishing times. Was the second examiner at work before the first had finished? You have the evidence to answer that question for your own reading.
 
 Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.

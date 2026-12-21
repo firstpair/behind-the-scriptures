@@ -28,7 +28,7 @@
     },
     {
       "batch": "supplement-Variants.Books.BZep",
-      "archive_sha256": null,
+      "archive_sha256": "ca705b73c864c2cb9db1e2cb04f036bbb607986764b0a38ac77284797e146776",
       "sha256": "4c24d5388c6eb4a014eee653ed13a32fa018cfd21a81a88ad8c4a26da397eb0d",
       "bytes": 300627126,
       "names": 39394,
@@ -275,7 +275,7 @@
     },
     {
       "batch": "supplement-Editions.he.BZep",
-      "archive_sha256": null,
+      "archive_sha256": "64fa7170c882be77f395ceb6b2d5a1dda2c9629946993cad4fcbd659c8b94f39",
       "sha256": "52287238e83d42d4e1f109360b55d0e2a3f06a306c09936607ab8de6a3f1500d",
       "bytes": 300621252,
       "names": 39395,
