@@ -26,6 +26,7 @@ Now count the tick at the deadline as on time. You have changed three squares. R
 It still works.
 
 We can get the movement theorem right in two different models that disagree about exactly what happens at midnight. A condition at the boundary can matter enormously to someone reading the passage and be quite invisible to a property of the whole table.
+
 Look a little further down [the same file](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/Shema.lean#L74). There is a separate result about a person who has yet to read, at the very tick of midnight. Test *that* result under the altered rule.
 
 This is a good place to stop if you have only the pencil. You have found a test for the meaning of the model that the first theorem could never supply.

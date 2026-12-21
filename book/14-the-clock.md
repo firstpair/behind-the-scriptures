@@ -43,6 +43,27 @@ The 48 individual reports occupied 15,141,966,419 bytes. The archive, which incl
 
 That is one measurement of the cost of making an answer inspectable. File size cannot tell us how long the kernel spent checking a proof. In this run we had already seen a single *translation* take over twelve minutes, before anyone could start checking the finished collection of declarations. There were several places to spend the time.
 
+## How Leviticus got into the Psalms
+
+We did have a reason to open one of the big reports. We wanted to find out how much room the [promise we had used in the Italian Psalter](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Alignment.lean#L112) took up on its own.
+
+AnTT [prints the statement](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L107) on one line. The first trick was to start at the bottom. The very last line gives the reckoning. Our statement stood immediately above it.
+
+| In printing order | Bytes |
+| --- | ---: |
+| Everything before the statement | 1,498,800,958 |
+| The statement, including its line ending | 4,632 |
+| The reckoning, including its line ending | 132 |
+| Whole report | 1,498,805,722 |
+
+We kept [the last two lines](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/statement.json). There are 82,452 other items in the reckoning. Which of them gets the longest line?
+
+Leviticus.
+
+The [list of citations for Leviticus](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean#L578) starts at 1:2 with a passage from Eruvin and ends at 27:33 with one from Bekhorot. We counted 544 entries. The printed line for the list runs to 33,478,915 bytes before the line ending.
+
+We had come by way of a single Italian verse. The promise holds for *any* citation you find by way of a translation, in any book, provided the library meets its conditions. To say what counts as a citation, the statement refers us to a directory. Ask for the contents of that directory and you get Leviticus as well as the Psalms. You could spend a long time looking in the story of Esther for the reason we had to make room for Eruvin.
+
 ## The fastest of the slow proofs
 
 We took the surviving receipts for the Talmud and sorted them by duration. It was a little like looking for the last finisher in a race after the field had left the stadium.

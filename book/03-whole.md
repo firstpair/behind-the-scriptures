@@ -18,9 +18,9 @@ Here is the [coverage table for Verified Talmud](https://github.com/firstpair/ve
 
 A paragraph counted in the first column may also occur in a range. In the second column the range is the only way in. A reference giving just a folio side, or a chapter and halakhah without the paragraph number, cannot earn a place in this table. The 129 results citing the standalone Mishnah contribute nothing to its paragraph total.
 
-To understand how a reader can use the table, imagine a theorem comparing the beginning of one paragraph with the end of the next. Give it a citation spanning the two. Each paragraph now has a route to a formal result. Neither paragraph is obliged to be the subject of a separate theorem. There may even be a third paragraph in the middle whose words the proof never examines.
+Imagine a theorem comparing the beginning of paragraph three with the end of paragraph five. Give it a citation spanning the two. The reader who lands on paragraph four now has a route to a formal result, even if the proof never examines a word of it.
 
-The majority of the Babylonian collection is reached only through ranges. In the Jerusalem collection the greater part is cited individually. One percentage for coverage would have hidden a substantial difference in the reading experience.
+In the Babylonian collection most paragraphs are reached only through ranges. In the Jerusalem collection most are cited individually. One percentage for coverage would have hidden the difference.
 
 Now try the dart a second time. Could we give the reader **all the words** of the paragraph from the Hebrew and Aramaic excerpts checked against the text? The release records 66,391 lists in work spread across 33,049 Lean files. Those lists touch 61,421 paragraphs. For this book we counted how far into each paragraph they went.
 
@@ -36,11 +36,11 @@ All 94,045 have citations. We could extend a citation across an entire tractate 
 
 The Bible has another arrangement. Try asking the [register](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Register.lean#L20) for the readings at Revelation 22:22. Now try the preceding verse.
 
-The order matters. The first address takes you beyond the end of the chapter in this edition. A collection meant to cover every verse should be just as good at refusing the extra address as it is at providing something for the last real verse.
+The order matters. The first address takes you beyond the end of the chapter in this edition. Can our register turn you away as reliably as it can find the last verse?
 
-The Lean result called `argument_iff` relates two searches at any proposed reference. One looks for a reading in the bundle at that address together with evidence for its claim. The other looks for a verse at that address in the library. The theorem says that either search can succeed exactly when the other can.
+The Lean theorem `argument_iff` relates two searches at *any* proposed address. One looks for a reading there with evidence for its claim. The other looks for a verse there in the library. Either succeeds exactly when the other does.
 
-The small word *any* is doing useful work. You can try a valid chapter number with a bad verse number, or an impossible chapter. The theorem covers the unsuccessful lookups too. An array of one green tick per verse would have nothing to say about the spurious verse tucked on the end.
+Try a good chapter number with a bad verse number. Try an impossible chapter. That *any* covers both. An array of one green tick per verse would have nothing to say about the spurious verse tucked on the end.
 
 The English text in this project is a Douay–Rheims collection of 73 books, 1,334 chapters and 35,811 verses. Its register contains 13,539 named arguments. Now the inequality goes the other way. We have considerably fewer arguments than addresses. A single argument can take several verses to state, and can travel with all of them.
 
@@ -85,9 +85,9 @@ The Bible project provides an instructive answer to the temptation to multiply 3
 
 These figures describe the [six collections at the Lean revision we received](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/README.md). Hebrew and Greek cover different parts of the canon. A numbered position may stand empty in an edition. The index preserves the position. Slide everything after a gap up by one and you can build a beautifully regular table of wrong answers.
 
-The cross-edition index records 342,778 pairs of corresponding verses, counting a pair of languages in one direction. One address can lead to several others. The problem is especially visible in the Psalms. The Hebrew Psalter here has 2,527 verses. Its table of parallels has 2,780 rows. A heading and the clauses of a verse can need separate treatment. A lookup has to know which numbering system your finger is resting on.
+The index records 342,778 pairs of corresponding verses, counting each pair of languages in one direction. The Hebrew Psalter alone has 2,527 verses and 2,780 rows of parallels. A heading and the clauses of a verse can need separate treatment. A lookup has to know which numbering system your finger is resting on.
 
-A comparison can therefore require us to split a line before we can ask whether the lines agree. Anyone who has had to find a familiar psalm under an unfamiliar number knows the feeling. What the formalisation adds is a place to record the decision, including the decision to leave an entry empty.
+Anyone who has hunted for a familiar psalm under an unfamiliar number knows the feeling. Now we have a place to record where to divide a line and when to leave an entry empty.
 
 ## The count that slipped away
 
@@ -95,4 +95,4 @@ The word *whole* demanded one last kind of bookkeeping from the conversion team.
 
 “Did you carry over the theorem that checks the index of the other editions?”
 
-Our first Bible selector, applied to the final sources, could return success on 17,374 names. There were 19,225 named targets in the expanded inventory. In the space between those counts lay a great deal of work, including the very proofs that made the six-edition table useful. We will come back to the 1,851 missing names. First we need to see what it takes for a single quotation to cross from one book to the other.
+Apply our original rule for selecting proofs to the finished Bible and we could stop after 17,374 successes. We had 19,225 names to account for. Among the 1,851 it missed were the very proofs that made our six-edition table useful. We shall come back to them. First we need to get a single quotation across from one book to the other.

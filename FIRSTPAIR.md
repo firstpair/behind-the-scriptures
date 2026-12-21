@@ -29,8 +29,8 @@ Follow [First Pair’s manual](https://github.com/firstpair/firstpair/blob/main/
 ```sh
 repo=$PWD
 cd ../firstpair
-npm run library:publish -- "$repo" --full --lang en --kicker "Finished book" --tags "Lean,AnTT,Bible,Talmud,Formal verification,Concordances" --no-deploy --dry-run
-npm run library:publish -- "$repo" --full --lang en --kicker "Finished book" --tags "Lean,AnTT,Bible,Talmud,Formal verification,Concordances" --no-deploy
+npm run library:publish -- "$repo" --full --lang en --accent "#103e42" --kicker "Finished book" --tags "Lean,AnTT,Bible,Talmud,Formal verification,Concordances" --no-deploy --dry-run
+npm run library:publish -- "$repo" --full --lang en --accent "#103e42" --kicker "Finished book" --tags "Lean,AnTT,Bible,Talmud,Formal verification,Concordances" --no-deploy
 npm run check:catalog
 ```
 

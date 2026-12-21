@@ -15,6 +15,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Genesis 49:32, Hebrew | [Eight words with no direct parallel](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |
+| Leviticus 1:2 to 27:33 | [The longest line in a report we opened for the Psalms](14-the-clock.md#how-leviticus-got-into-the-psalms) |
 | Numbers 11:5 | [A catalogue entry for a fish](08a-the-fish.md#the-fish-we-filed-under-a) |
 | Numbers 11:5 and Proverbs 30:20 | [Does eating settle it?](08d-naomi.md#what-the-woman-ate) |
 | Numbers 13:6 and 1 Chronicles 5:14 | [Two entries for the printed name Huri](01-magog.md#two-names-a-few-thousand-lines-apart) |

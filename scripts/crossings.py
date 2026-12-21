@@ -43,11 +43,17 @@ def catalogue(repo):
     return verses, {"water": tags, "episode": episodes}
 
 
+def check_edition(repo):
+    # The final proof package adds AnTT/ and updates the README.
+    # Compare the actual checkout to the text we read, including local edits.
+    subprocess.run(["git", "-C", str(repo), "diff", "--quiet", BIBLE, "--", ".",
+                    ":(exclude)AnTT/**", ":(exclude)README.md"], check=True)
+
+
 def search(repo):
     # Rebuild the Douay references from the Hebrew address AND word interval.
     assert tomllib.loads((repo / "lakefile.toml").read_text())["require"][0]["rev"] == TALMUD
-    revision = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip()
-    assert revision == BIBLE, f'Check out {BIBLE} before recording or comparing the edition'
+    check_edition(repo)
     verses, indices = catalogue(repo)
     address = read(repo / "Citations/Douay.json")
     quotes = read(repo / "quotations.json")

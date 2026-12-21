@@ -8,6 +8,8 @@ Alexy asked whether we could give the Talmud more memory.
 
 We could. We did. The interesting question came next. Could we take the proofs apart?
 
+Two acts of translation had brought us here. We had to choose a sentence on the page and decide what it would mean to prove something about it. In Lean we could write down both the claim and the argument in a language precise enough for a small programme, the *kernel*, to check each step. Another programme carried the formal work into AnTT, where it had to pass inspection again. By the time either checker came on the scene, we had done the choosing.
+
 ## A kitchen measure
 
 On page 94a of Pesachim, a reader encounters an extraordinary exercise in scale. Egypt measures four hundred parasangs by four hundred. Egypt is a sixtieth of Cush. Cush is a sixtieth of the world. The world is a sixtieth of the garden, the garden a sixtieth of Eden, Eden a sixtieth of Gehenna.

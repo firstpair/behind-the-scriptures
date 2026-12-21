@@ -73,6 +73,17 @@ The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637
 
 The self-contained audit compares every batch’s target count and total report length with the individual rows. With the source checkouts, it compares target names, batch assignments and axiom lists against the released maps. To repeat the original extraction in the workshop, point [read-reports.py](../scripts/read-reports.py) at the directories of verified batches. It checks the ZIP digests and omissions, reads each statement to its end and compares the printed axioms with the structured report. We sort the resulting rows by name and compress the CSV with gzip.
 
+## A statement and its directory
+
+[The last two lines](statement.json) of the report on `Bible.Versions.Library.shared_translation` are reproduced in full, with the archive and report digests, the number of line endings, the byte counts and the name on the longest line. The title of the batch is `supplement-Variants.Search`. The entry in the original ZIP is `statements/Bible.Versions.Library.shared_translation.txt`. To measure it without holding the whole report in memory, use the following command with that archive.
+
+```sh
+unzip -p "$archive" statements/Bible.Versions.Library.shared_translation.txt |
+  python3 scripts/weigh.py
+```
+
+The same script accepts a file containing the plain `--show` report. Keep the final LF and use the original, unwrapped output. It counts bytes in UTF-8. The lengths of the two lines in the JSON exclude the line endings, which the chapter counts separately when adding up the total. The audit also checks the number and endpoints of the entries in the Lean directory for Leviticus.
+
 ## Lean and AnTT by name
 
 The [Lean Talmud table](talmud-lean.csv.gz) and [Lean Bible table](bible-lean.csv.gz) come from a separate reading with Lean 4.35.0 and `#print axioms`. Each row identifies a theorem, the module imported to make it available, and its printed list, with line wrapping removed. We used the revised pot-lid module for both of its targets. The Bible argument comparison in [What happened to the frogs?](../book/06b-frogs.md) uses just the 13,539 arguments from the modules under `Bible.`, excluding the separate `Quotations`, `Canon` and `Register` jobs.

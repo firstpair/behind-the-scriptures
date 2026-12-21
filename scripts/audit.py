@@ -215,10 +215,27 @@ def check_esther():
           and "is false" in changed["lean_message"], "damaged verse and damaged narrative")
     print("Checked six trials with the two lions in Megillah.")
 
+def check_statement():
+    report = read(root/"evidence/statement.json")
+    check(report["theorem"] == "Bible.Versions.Library.shared_translation"
+          and report["batch"] == "supplement-Variants.Search", "translation report")
+    check(report["statement"].startswith('"ml.Versions.Alignment.Library-shared-translation" : ')
+          and len(report["statement"].encode()) == report["statement_bytes"] == 4631
+          and len(report["footer"].encode()) == 131, "last two lines in the Italian example")
+    check(report["before"] == 1498800958
+          and report["before"] + report["statement_bytes"] + len(report["footer"].encode()) + 2
+          == report["bytes"] == 1498805722, "bytes including line endings")
+    check(report["longest_line_name"] == "ml.Citations.Directory.citations_lev"
+          and report["longest_line_bytes"] == 33478915 and report["lines"] == 239401,
+          "the long line from Leviticus")
+    check(report["footer"] == '-- it rests on 82452 other items; items that took an answer from native code: 68922; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"',
+          "the tally in the translation report")
+
 def local():
     check_history()
     check_repairs()
     check_esther()
+    check_statement()
     bible_history.stages()
     crossings.check(read(crossings.RESULTS))
     trials=read(root/"evidence/frog-runs.json")
@@ -338,6 +355,10 @@ def bible(repo):
             if count:
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
+    lev=(repo/"Citations/Directory.lean").read_text().split("def citationsLev :",1)[1].split("theorem pairedLev",1)[0]
+    entries=[s for s in lev.splitlines() if "excerpt%" in s]
+    check(len(entries)==544 and "Eruvin 96b:7" in entries[0] and ".«Lev»,1,2" in entries[0]
+          and "Bekhorot 31b:18" in entries[-1] and ".«Lev»,27,33" in entries[-1], "Leviticus register")
     bible_history.indices(repo)
     crossings.compare(repo)
     entries=read(repo/"statements.json")

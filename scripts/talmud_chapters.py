@@ -12,6 +12,7 @@ import unicodedata
 import attribution
 import attribution_reader
 import catalogue
+import crossings
 from catalogue import require
 import excerpts
 import folios
@@ -41,7 +42,8 @@ def digest(file):
 def trace(bible, talmud, imported):
     """Recreate the comparison in Two Talmuds on the same desk from the three source trees."""
     revision(imported, catalogue.BASE)
-    revision(bible, catalogue.BIBLE)
+    require(catalogue.BIBLE == crossings.BIBLE, "Bible edition")
+    crossings.check_edition(bible)
 
     def imports(path):
         return set(re.findall(r"^import\s+(VerifiedTalmud\.[\w.]+)", path.read_text(), re.M))
