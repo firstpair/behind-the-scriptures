@@ -104,6 +104,8 @@ Here is the guide we wish we had at the beginning. Work down to the first questi
 
 **Is the difficulty with the route to the conclusion?** Recover the exact goal at the failing line. Write out the intermediate dates of the voyages. A tactic’s account of a possible counterexample is a proposal to inspect. A successful rewrite may have left no work for the next tactic.
 
+**Who asked the question?** Look up the failing name in the original request. A translator can incur obligations of its own. When we got a refusal concerning [the Italian Job](14-the-clock.md#job-grows-a-second-flower), nobody on the Lean side had written the theorem. We had to read two generated definitions and the proof that was supposed to connect them.
+
 **What ran out?** A check that reaches a step limit leaves an open question. If a group failed, isolate the difficult cases and recover their neighbours. If the argument is sound but expensive, try a lemma on a variable. Verify the old and new statements against each other before claiming a faster proof.
 
 **Whose failure was it?** A file-table exception belongs to the host. An unavailable lock belongs to the scheduler. A stale snapshot belongs to the inventory. The same terminal can display any of them next to a theorem name. Preserve the distinction in the records you publish.

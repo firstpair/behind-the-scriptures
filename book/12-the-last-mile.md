@@ -51,3 +51,25 @@ By now we knew what to do with a missing name. Open the archive and ask it what 
 A module that has children gets its own text in a child called `Root` under the translator’s [naming rules](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/names.rs#L232). There was `Canon.Root.jsonl`, with the declarations we wanted. We changed the packaging programme to look up the actual draft and check the public symbols.
 
 It is curious how reliably names return. We began with a land and a son sharing a label. We came close to finishing with the book called Canon apparently missing because we had looked for the label in the wrong place.
+
+## A difference of one
+
+Try looking up the directory of quotations. Type `Citations/Directory.antt`. We should probably have given you a little more information.
+
+Here are [three readings of that address](https://github.com/firstpair/behind-the-scriptures/blob/main/scripts/citation_copies.py) in the very same Bible. We counted the distinct names on public declarations in each file. We measured each file before compression.
+
+| What we asked for | Names | Bytes |
+| --- | ---: | ---: |
+| Check the pairings, book by book | 80 | 23,253,229 |
+| Follow a quotation into a translation | 81 | 23,254,497 |
+| Check the whole reader of the translations | 39,394 | 297,859,207 |
+
+Take the difference of one first. Which name do you think we had to add to the first file to get the list of names in the second?
+
+`directory`.
+
+The first file already knew how to check the lists for the individual books. You can find `paired_lev` there for Leviticus. To ask a question about a quotation somewhere in the collection we needed the lists [brought together](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean#L3721).
+
+Every name in the second file recurs in the third. There we also find forty new pairs of names. One of each pair belongs to a second version of a calculation, the other to a proof that the two versions agree. The remaining 39,233 additions help with these proofs. The list for Leviticus alone acquires helpers numbered from 1 to 6,286.
+
+We shall need the middle file when we come to measure a line of Leviticus. We shall need the device of making a second version when we get to Job. Keep all three copies.
