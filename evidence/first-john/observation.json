@@ -1,0 +1,1159 @@
+{
+  "counted": 1105,
+  "with_range": 1206,
+  "targets": 116,
+  "outside": [
+    {
+      "name": "Array.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "BEq.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ByteArray.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Char.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Classical.choose",
+      "module": "Init.Classical",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Classical.choose_spec",
+      "module": "Init.Classical",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Classical.indefiniteDescription",
+      "module": "Init.Classical",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Decidable.byCases",
+      "module": "Init.Core",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eq.mp",
+      "module": "Init.Core",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eq.mpr",
+      "module": "Init.Core",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Fin.instOfNat",
+      "module": "Init.Data.Fin.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GetElem.mk",
+      "module": "Init.GetElem",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GetElem?.mk",
+      "module": "Init.GetElem",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HAdd",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HAdd.hAdd",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HAdd.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HDiv.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HMod",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HMod.hMod",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HMod.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HMul.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HPow",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HPow.hPow",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HPow.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HSub",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HSub.hSub",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HSub.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Inhabited.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Int.instAdd",
+      "module": "Init.Data.Int.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Int.instMod",
+      "module": "Init.Data.Int.DivMod.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Int.instMul",
+      "module": "Init.Data.Int.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Int.instNegInt",
+      "module": "Init.Data.Int.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Int.instSub",
+      "module": "Init.Data.Int.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.Coeffs",
+      "module": "Init.Omega.Coeffs",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.Int.add_congr",
+      "module": "Init.Omega.Int",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.Int.ofNat_congr",
+      "module": "Init.Omega.Int",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.IntList",
+      "module": "Init.Omega.IntList",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.IntList.instAdd",
+      "module": "Init.Omega.IntList",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.IntList.instMul",
+      "module": "Init.Omega.IntList",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.IntList.instNeg",
+      "module": "Init.Omega.IntList",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.IntList.instSub",
+      "module": "Init.Omega.IntList",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.LinearCombo.instAdd",
+      "module": "Init.Omega.LinearCombo",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.LinearCombo.instNeg",
+      "module": "Init.Omega.LinearCombo",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.LinearCombo.instSub",
+      "module": "Init.Omega.LinearCombo",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.LowerBound",
+      "module": "Init.Omega.Constraint",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lean.Omega.UpperBound",
+      "module": "Init.Omega.Constraint",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "List.cons",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.div.go",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.div_rec_fuel_lemma",
+      "module": "Init.Prelude",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.instDiv",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.instMod",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.log2",
+      "module": "Init.Data.Nat.Log2",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.lor",
+      "module": "Init.Data.Nat.Bitwise.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.modCore.go",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.modCoreGo_lt",
+      "module": "Init.Prelude",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Nat.xor",
+      "module": "Init.Data.Nat.Bitwise.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "NatPow",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "NatPow.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "NatPow.pow",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Option.none",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Option.some",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Or.elim",
+      "module": "Init.Prelude",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PProd.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PSigma.mk",
+      "module": "Init.Core",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Quot.liftOn",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "String.ofByteArray",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Subtype",
+      "module": "Init.Prelude",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Subtype.mk",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Subtype.property",
+      "module": "Init.Prelude",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Subtype.val",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ToString",
+      "module": "Init.Data.ToString.Basic",
+      "kind": "inductive",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ToString.mk",
+      "module": "Init.Data.ToString.Basic",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ToString.toString",
+      "module": "Init.Data.ToString.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "UInt32.ofBitVec",
+      "module": "Init.Prelude",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Unit",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WellFoundedRelation.mk",
+      "module": "Init.WF",
+      "kind": "constructor",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Zero.toOfNat0",
+      "module": "Init.Data.Zero",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "_private.Init.Data.Nat.Div.Basic.0.Nat.div.go.fuel_congr",
+      "module": "Init.Data.Nat.Div.Basic",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "_private.Init.Data.Nat.Div.Basic.0.Nat.modCore.go.fuel_congr",
+      "module": "Init.Data.Nat.Div.Basic",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "_private.Init.Prelude.0.noConfusion_of_Nat.aux",
+      "module": "Init.Prelude",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "and_false",
+      "module": "Init.SimpLemmas",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bne",
+      "module": "Init.Core",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cast",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "eagerReduce",
+      "module": "Init.Core",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "false_and",
+      "module": "Init.SimpLemmas",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "implies_congr",
+      "module": "Init.SimpLemmas",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "inferInstance",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instAddNat",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instHAdd",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instHMod",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instHMul",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instHPow",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instHSub",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instMulNat",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instNatPowNat",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instOfNat",
+      "module": "Init.Data.Int.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instPowNat",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instSubNat",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "instToStringNat",
+      "module": "Init.Data.ToString.Basic",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "namedPattern",
+      "module": "Init.Prelude",
+      "kind": "definition",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "not_false_eq_true",
+      "module": "Init.SimpLemmas",
+      "kind": "theorem",
+      "state": "empty",
+      "slots": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "drafts": {
+    "Bible.FirstJohn.jsonl": "04fc859c3bacfed61c1b7ee079e92d95ec8232654ace43757696aae5cf2547c4",
+    "Bible.FirstPeter.jsonl": "36a4729fef65c5304a4579d910210fdf25dde7afd876b46c4dbdc68c639c501c",
+    "Bible.FirstTimothy.jsonl": "2b9a6910ac374339137ecf06ac95563497ebcc704d11a203801a23981768aaee",
+    "Bible.Galatians.jsonl": "a6fc89be865577d282bbd00bb09c7278458d5a7d58a337b555db396b22e4e347",
+    "Bible.GalatiansReadings.jsonl": "587d0929aca2f75ba3db2388da862ca0d51dac36cb3b5f8bff193d2b46abf675",
+    "Bible.GospelBoats.jsonl": "0821e0f440fafa2a84a57554583aaf8e74fbd6e06c3b9200990cfaba588265d2",
+    "Init.Classical.jsonl": "c230c0210141c23993112d2a9f5aea743fc361439f25be5ab3f8c12719db4305",
+    "Init.Core.jsonl": "5c6c8620fb138ca2859fdf6e63a0120cc0ebc255de37b9c27229add22ab86273",
+    "Init.Data.Cast.jsonl": "d4d6a60a308603761ee4851a3bc55236665fb05acf99cab8f6932b94fcdde870",
+    "Init.Data.Fin.Basic.jsonl": "cb591b22ccbb1231f18db6c220f04c5f02816c884d10068d5c835d00bde3ee51",
+    "Init.Data.Int.Basic.jsonl": "9a5c17e792c45548cf753d142a75eb64749ea7c043bad22982b248f4946bd810",
+    "Init.Data.Int.DivMod.Basic.jsonl": "1cbfd626f33084c477df4e97aa31c88de0b2e42661013a74178ad49b8b64770a",
+    "Init.Data.Int.DivMod.Bootstrap.jsonl": "5e8c07f6be5b706019ba595f21e644e9ade26536e0876a3956ad2ef95bb26d6e",
+    "Init.Data.Int.Lemmas.jsonl": "8c6806b38048b5e064f8f9dc1d35e7d68f9147afe281a3c4d6821ff8bd7946d2",
+    "Init.Data.Int.Order.jsonl": "e839c4e614979696f9283d664b172c829bdd6b749b04fd405687f33dc52acfd3",
+    "Init.Data.List.Basic.jsonl": "e9e4fd0871b2735fb21af1b905bf82a877a3e314390bd5d7ade3c4091b6ff14a",
+    "Init.Data.Nat.Basic.jsonl": "68a6caa2187131a777bbcf40949a15067170a2aa1a6105aec91e434e49e43121",
+    "Init.Data.Nat.Bitwise.Basic.jsonl": "d8bf970c70aab11bd92a5da9c0f13cd150ad9dd198507210a31064388194aa6b",
+    "Init.Data.Nat.Div.Basic.jsonl": "e8df2d145b51485692e82f5cc9741a18d82f93e9b4726a5453782bf3722f92dc",
+    "Init.Data.Nat.Dvd.jsonl": "33b9d2364547cd679c9d91b64644a1f85094b54bd073c6f20537d9b69b701c05",
+    "Init.Data.Nat.Gcd.jsonl": "f9673102f6832936f18c7be19b9dc617ea7bdf4742506c3587d455c7d2fc4cb2",
+    "Init.Data.NeZero.jsonl": "46257f0f992be6d2c35d2525308a85ea1a949e8b6e370c52d52d4e256fdf192a",
+    "Init.Data.Option.Basic.jsonl": "076d48baea07955ad7c505897a68d687f64c677885f11d02a0f9e1494b824010",
+    "Init.Data.Repr.jsonl": "0791a4df16708c692ed10d04d3881861b01e53486a8b4704038b88f06d0b3161",
+    "Init.Data.String.Bootstrap.jsonl": "1a28d90a95a0508d0ed16e4219cd88f476f2b71b973afcaa36394b1cac034f43",
+    "Init.Data.Zero.jsonl": "30ddc653c09f9f6acc57d22c9bcff58581b179c933df9d2e44a4abd5c3449dd7",
+    "Init.GetElem.jsonl": "7da9a9d4e5b4848cc6cc81a10faf565dbbef03f0b2a56c0981c1b2ce13693fc8",
+    "Init.Omega.Coeffs.jsonl": "37ea01005903c7bfb822a5a7d9a233a858bedd68773bbeecae534c6b024a44b3",
+    "Init.Omega.Constraint.jsonl": "b9ad8c0a5ada72adad5f2093feddec33346f6329be3680daf6cc795a236bc744",
+    "Init.Omega.Int.jsonl": "e69a609518688c9071a19485931dfd534415a9e186cfcd54a0d0163f77a32438",
+    "Init.Omega.IntList.jsonl": "6ac7cd24ac1f2ca4c4bf0874d6c94bcc60a4b8159a8d95b38cfca4eb9b07dd0d",
+    "Init.Omega.LinearCombo.jsonl": "f96baef8bd1f6084736797c8cc76bb8bcdd5ccb8692ff4a0abe70de5d4db9480",
+    "Init.Omega.Logic.jsonl": "d81aef3298cf701f44d972302edb122fd47182fca650350ac4b0b91c794af994",
+    "Init.Prelude.jsonl": "34e3f2ecb5602f0cbf332d1a71957a3355ecd549422de8874f26da2af9cd644d",
+    "Init.PropLemmas.jsonl": "9442ca3304e5d376eba54a896227c1226580d540241d587dc73e1ececf2bf547",
+    "Init.SimpLemmas.jsonl": "5f5a0db49e2c7cf185ff7a260ea8ee036db84cfe7ded16630ee317986e030db8",
+    "Init.Util.jsonl": "888b0de5fbc7d80e8a7fbca44fefa8ab4217d87986af9b1eaa5370d1fd3c712d",
+    "Init.WF.jsonl": "6830f33a528eeeae273187eaa307c1aad4b1f9185105e77f9b32023b0f99346d"
+  },
+  "list_signature": "pub data List {ℓu} (α : Type ℓu) : Type ℓu where\n  List-nil-con : List α\n  List-cons-con : α → List α → List α"
+}

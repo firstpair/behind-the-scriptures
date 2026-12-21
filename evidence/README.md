@@ -73,16 +73,48 @@ The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637
 
 The self-contained audit compares every batch’s target count and total report length with the individual rows. With the source checkouts, it compares target names, batch assignments and axiom lists against the released maps. To repeat the original extraction in the workshop, point [read-reports.py](../scripts/read-reports.py) at the directories of verified batches. It checks the ZIP digests and omissions, reads each statement to its end and compares the printed axioms with the structured report. We sort the resulting rows by name and compress the CSV with gzip.
 
+## The 101 names in the First John batch
+
+The worker’s [list of 116 requests](first-john/targets.txt) begins with `Bible.FirstJohn.light`. The [observation](first-john/observation.json) records all the names outside the draft count, the signature of `List` and the SHA-256 digests of the 38 original draft files. We compared the output of [a copy of the translator with two counters added](../scripts/draft-count.py) with those files. Every digest agreed. The copy reads the selection immediately before the translator removes unneeded entries. It also prints names rejected by the original final counting predicate, returning that predicate’s value unchanged.
+
+For each name, `slots` gives three counts for the item under that name. How many entries had it been assigned? How many were reachable from the selected results? How many survived after the pass that can put auxiliary proofs back into their users? An empty list of printed lines for an item gives `state` equal to `empty`. A field or a constructor can have a home inside a larger definition. The experiment counts entries under particular names. It does not assign a reason to each absence.
+
+To repeat this run, first prepare the bridge tools as in [the experiment about frogs](#the-frogs-and-the-dreams). Use the pinned Bible revision, its compiled Lean objects and a fresh directory. Run these commands in Bash from the book root with `ANTT` pointing to Rattle’s `antt` directory. For the standard tools set `bridge` to the directory of the frogs experiment. For a pre-built installation, set `dump` and `overrides` to the paths of `lean-dump` and `overrides.dump`.
+
+```sh
+work=$(mktemp -d)
+bridge=$PWD/river
+dump=$bridge/lean-dump
+overrides=$bridge/overrides.dump
+names=$PWD/evidence/first-john/targets.txt
+(
+  cd ../verifiedbible &&
+  export LEAN_SYSROOT="$(lean --print-prefix)" LEAN_STACK_SIZE_KB=200000 &&
+  lake build Bible.FirstJohn Bible.FirstPeter Bible.FirstTimothy \
+    Bible.Galatians Bible.GalatiansReadings Bible.GospelBoats &&
+  lake env "$dump" "$work/first.dump" \
+    -i Bible.FirstJohn -i Bible.FirstPeter -i Bible.FirstTimothy \
+    -i Bible.Galatians -i Bible.GalatiansReadings -i Bible.GospelBoats -f "$names"
+)
+python3 scripts/draft-count.py "$ANTT/mathlib/tools/translate" \
+  "$work/first.dump" "$overrides" "$names" "$work/count"
+diff -u evidence/first-john/observation.json "$work/count/observation.json"
+```
+
+The checked source of the same declaration is in `src/Init/Prelude.antt` in the extracted batch for `Bible.FirstJohn.light`. The extra counts belong to this experiment. No instrumented translator was used to make the release.
+
 ## A statement and its directory
 
 [The last two lines](statement.json) of the report on `Bible.Versions.Library.shared_translation` are reproduced in full, with the archive and report digests, the number of line endings, the byte counts and the name on the longest line. The title of the batch is `supplement-Variants.Search`. The entry in the original ZIP is `statements/Bible.Versions.Library.shared_translation.txt`. To measure it without holding the whole report in memory, use the following command with that archive.
 
 ```sh
 unzip -p "$archive" statements/Bible.Versions.Library.shared_translation.txt |
-  python3 scripts/weigh.py
+  python3 scripts/weigh.py --count ml.Init.Prelude.List-cons-con
 ```
 
 The same script accepts a file containing the plain `--show` report. Keep the final LF and use the original, unwrapped output. It counts bytes in UTF-8. The lengths of the two lines in the JSON exclude the line endings, which the chapter counts separately when adding up the total. The audit also checks the number and endpoints of the entries in the Lean directory for Leviticus.
+
+The comparison is with `tree/src/Citations/Directory.antt` in **that same archive**, measured before compression. The book’s audit checks the SHA-256 and length against the batch manifest and source location when the proof package is present. To read those bytes in the distribution, extract the batch for `Bible.Versions.Library.shared_translation` and look in `src/Citations/Directory.antt`. Another batch may have a different copy under the same name.
 
 ## Lean and AnTT by name
 

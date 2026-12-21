@@ -62,6 +62,10 @@ Leviticus.
 
 The [list of citations for Leviticus](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean#L578) starts at 1:2 with a passage from Eruvin and ends at 27:33 with one from Bekhorot. We counted 544 entries. The printed line for the list runs to 33,478,915 bytes before the line ending.
 
+We went back to the very same batch and measured the file of AnTT source that defines the directory. Uncompressed, it took 23,254,497 bytes. **The whole file was smaller than that one line.**
+
+Remember the [constructor we seemed to have lost in First John](06-the-second-reading.md#what-went-missing-from-first-john)? On this single line we found it under its full name `ml.Init.Prelude.List-cons-con` 278,403 times. With its quotation marks, that one name accounts for 8,630,493 bytes. We began to feel some affection for the short names at the top of a file.
+
 We had come by way of a single Italian verse. The promise holds for *any* citation you find by way of a translation, in any book, provided the library meets its conditions. To say what counts as a citation, the statement refers us to a directory. Ask for the contents of that directory and you get Leviticus as well as the Psalms. You could spend a long time looking in the story of Esther for the reason we had to make room for Eruvin.
 
 ## The fastest of the slow proofs

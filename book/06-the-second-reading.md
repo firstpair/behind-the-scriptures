@@ -61,6 +61,28 @@ Third came the *omissions*. The upstream checking machinery is capable of report
 
 Finally we wanted the *assumptions*. A list of permitted axioms belongs to the project. The list of axioms on which a particular result rests belongs to the proof report. A reader deserves to see both.
 
+## What went missing from First John?
+
+The first name on one of our lists was `Bible.FirstJohn.light`. It asks [what we can infer from someone’s profession of fellowship](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/FirstJohn.lean#L3). Suppose the person walks in darkness. Suppose the person walks in the light. The argument takes a different turn in each case.
+
+There were 23 requests about the letter. Our worker had put six files together, taking us as far as [the boats the disciples left on shore](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Bible/GospelBoats.lean#L3). We had asked for 116 results in all. Here is a phrase from the translator’s report.
+
+> drafts for 1105 of 1206 declarations with a source range
+
+Subtract. We seem to be short of 101. Look down at the omissions. The file is empty.
+
+The larger number counts declarations for which Lean has recorded a position in a source file. It takes in the files we imported on the way to those six. We took a private copy of the translator and put a pencil mark beside every name that failed to make it into [the smaller number](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/run.rs#L393). We also recorded what the translator had prepared under each name just before it [discarded work it could do without](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/run.rs#L249).
+
+All [101 pencil marks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/first-john/observation.json) were in `Init`, the library that comes with Lean. Fourteen belonged to theorems. Eight of the 101 names had no separate entry prepared at this stage. The remaining 93 had 105 entries between them. When the translator worked backwards from the results we had requested, it needed none of those 105.
+
+Consider one pencil mark, beside `List.cons`. It is the operation of putting something at the front of a list. How would we ever get by without it?
+
+Look in the draft for `List` itself. It says how to make an empty list. Then it says how to put something at the front. There, under the name `List-cons-con`, was the constructor we wanted. We found it again, in the same three lines, in the source that went through the checks. A search for a separate draft under `List.cons` would have sent us home empty-handed.
+
+We compared all 38 draft files from the pencil experiment with the originals. Every byte agreed. All 116 requested results were present. The final check kept 1,349 declarations and the two kernels checked 6,062 items apiece.
+
+The most useful word in a progress report may be the noun just after the number.
+
 ## A second desk
 
 In AnTT, an elaborator takes source that a person can read and turns it into fully specified items for a kernel. The kernel checks the typing of those items. The tool called `antt-core` can take the finished items up again without linking the elaborator. With `--kernel both` the main and the second, called the proved kernel in the project, each check them.

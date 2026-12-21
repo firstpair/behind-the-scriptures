@@ -215,6 +215,47 @@ def check_esther():
           and "is false" in changed["lean_message"], "damaged verse and damaged narrative")
     print("Checked six trials with the two lions in Megillah.")
 
+def check_first_john():
+    folder = root/"evidence/first-john"
+    obs = read(folder/"observation.json")
+    batch = "arguments-Bible.FirstJohn"
+    target = (folder/"targets.txt").read_text().splitlines()
+    check(len(target) == len(set(target)) == obs["targets"] == 116 and
+          target[0] == "Bible.FirstJohn.light" and "Bible.GospelBoats.leave" in target, batch)
+    check(sum(n.startswith("Bible.FirstJohn.") for n in target) == 23 and
+          len({n.rsplit(".",1)[0] for n in target}) == 6, "six modules")
+    check(set(target) == {r["theorem"] for r in dependencies.rows("bible") if r["batch"]==batch},
+          "requests and results in First John")
+    receipt, = [r for r in ledger("bible-main") if r["batch"] == batch]
+    check((receipt["declarations"], receipt["items_per_kernel"]) == ("1349","6062"), batch)
+    outside = {r["name"]:r for r in obs["outside"]}
+    check(obs["with_range"] == 1206 and obs["counted"] == 1105 and
+          len(outside)==len(obs["outside"])==obs["with_range"]-obs["counted"], "draft count")
+    check(set(target).isdisjoint(outside) and all(x["module"].startswith("Init.") and
+          x["state"]=="empty" and x["slots"][1:]==[0,0] for x in outside.values()), "origins")
+    check(Counter(r["kind"] for r in outside.values()) ==
+          {"constructor":24,"theorem":14,"inductive":7,"definition":56}, "Lean kinds")
+    counts = [x["slots"][0] for x in outside.values()]
+    check(counts.count(0)==8 and sum(counts)==105, "unselected declarations")
+    check(outside["List.cons"]["kind"] == "constructor" and
+          "List-cons-con : α → List α → List α" in obs["list_signature"], "list constructor")
+    check(len(obs["drafts"])==38 and all(re.fullmatch("[a-f0-9]{64}",s) for s in obs["drafts"].values()),
+          "draft fingerprints")
+    print("Matched the First John requests and accounted for all 101 names outside the draft count.")
+
+def batch_source(folder, manifest, key):
+    location, expected = manifest["files"][key]
+    packs = read(folder/"packs.json")
+    pack, start, length = packs.get(location,(location,None,None))
+    path = (folder/pack).resolve()
+    check(path.is_relative_to(folder.resolve()), "source location")
+    if location in packs:
+        content = subprocess.check_output(["zstd", "-qdc", path])[start:start+length]
+    else:
+        content = path.read_bytes()
+    check(hashlib.sha256(content).hexdigest()==expected, key)
+    return content
+
 def check_statement():
     report = read(root/"evidence/statement.json")
     check(report["theorem"] == "Bible.Versions.Library.shared_translation"
@@ -228,6 +269,12 @@ def check_statement():
     check(report["longest_line_name"] == "ml.Citations.Directory.citations_lev"
           and report["longest_line_bytes"] == 33478915 and report["lines"] == 239401,
           "the long line from Leviticus")
+    check(report["source"]["bytes"] == 23254497 < report["longest_line_bytes"]
+          and report["source"]["path"] == "src/Citations/Directory.antt", "directory source")
+    freq = report["counted"]
+    check(freq["name"] == "ml.Init.Prelude.List-cons-con" and freq["occurrences"] == 278403
+          and freq["occurrences"] * (len(freq["name"].encode())+2) == freq["bytes"] == 8630493,
+          "bytes for a repeated quoted name")
     check(report["footer"] == '-- it rests on 82452 other items; items that took an answer from native code: 68922; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"',
           "the tally in the translation report")
 
@@ -235,6 +282,7 @@ def local():
     check_history()
     check_repairs()
     check_esther()
+    check_first_john()
     check_statement()
     bible_history.stages()
     crossings.check(read(crossings.RESULTS))
@@ -398,6 +446,19 @@ def bible(repo):
     lengths=[len(r["words"]) for r in q]
     check((min(lengths),lengths.count(3),max(lengths))==(3,993,27),"quotation lengths")
     if (repo/"AnTT"/"theorems.json").exists():
+        folder = repo/"AnTT"
+        report = read(root/"evidence/statement.json")
+        manifest = read(folder/"batches"/(report["batch"]+".json"))
+        record = report["source"]
+        _, sha = manifest["files"][record["path"]]
+        check(sha == record["sha256"] and manifest["archive_sha256"] == report["archive_sha256"],
+              "citation directory revision")
+        content = batch_source(folder, manifest, record["path"])
+        check(len(content)==record["bytes"] and b"citations_lev =" in content, "citation directory")
+        first = read(folder/"batches/arguments-Bible.FirstJohn.json")
+        signature = read(root/"evidence/first-john/observation.json")["list_signature"]
+        check(signature.encode() in batch_source(folder,first,"src/Init/Prelude.antt"),
+              "List.cons in the checked source")
         compare_reports(repo, "bible", read(repo/"AnTT"/"theorems.json"))
         check(len(read(repo/"AnTT"/"theorems.json"))==sum(groups.values()), "Bible AnTT coverage")
     print("Checked the Bible source snapshot, inventory and quotation analysis.")
