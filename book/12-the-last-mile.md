@@ -62,7 +62,7 @@ Here are [three readings of that address](https://github.com/firstpair/behind-th
 | --- | ---: | ---: |
 | Check the pairings, book by book | 80 | 23,253,229 |
 | Follow a quotation into a translation | 81 | 23,254,497 |
-| Check the whole reader of the translations | 39,394 | 297,859,207 |
+| Check the whole reader of the translations | 39,394 | 300,627,126 |
 
 Take the difference of one first. Which name do you think we had to add to the first file to get the list of names in the second?
 

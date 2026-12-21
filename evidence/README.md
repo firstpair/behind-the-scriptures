@@ -245,6 +245,16 @@ The third arrangement in the chapter was an independent test in the eighty-name 
 
 The maritime batch uses the `--maritime` option of [the volume script](../scripts/volume_paths.py). The original diagnostic records the hash of its first version. The field `regenerated_with` names the version that handles both batches. On the earlier export this version reproduced the original sixteen repairs byte for byte.
 
+## A difference of one, twice
+
+[Four directories](citation-copies.json) compares the file `src/Citations/Directory.antt` from four different exports of the same Lean snapshot. The first three appear in [The proof behind the link](../book/12-the-last-mile.md#a-difference-of-one). The [sword on the eighty-second card](../book/14-the-clock.md#the-sword-on-the-eighty-second-card) supplies the fourth. Byte counts use the uncompressed source. A name is the identifier immediately after `pub` at the start of a declaration, including an abbreviated definition. Names are unique within each file. For each set of names the digest uses lexicographic order and a newline after every name. The first and last differences of one are set differences. At each step the earlier set is contained in the later one.
+
+The [reader proofs](reader-proofs.json) preserve the original and revised proof digests and the unchanged signatures from the two long exports. Fourteen of the volume proofs have the same name, signature and both proof digests in the two exports. The whole draft files need not match. The seven list proofs deal with the same 2,312 positions in each export.
+
+The [recount](../scripts/citation_copies.py) reads the reconstructed proofs directly. It recovers the ordered list of cards from the 544, 441, 309, 292, 287, 247 and 192 uses of the constructor `cons_row` in their respective proofs. A card is stationary if the printed proof reuses a common term, with no application to `one_list` at that position. We compare ordinals starting at one. The only change of status is position 82 in the Psalms. This test says nothing about the number of other differences in spelling, local names, helper order or proof structure. The script finds the sword independently by the name of the quotation proof. For the card digest it takes the exact bytes between two consecutive constructor lines, excluding both lines. It records the references, the distinct locally mentioned auxiliary numbers and applications of the twin of `inPassage` in that part of each term.
+
+Check the starting positions against the [pinned Talmud file](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/WeaponsInTheMessianicAge.lean). The section of the proof that identifies the words starts 64 words into the concatenation of paragraphs 12 and 13. The quotation names paragraph 13 alone. Adding the length of paragraph 12 to its offset gives 31 + 33 = 64.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

@@ -202,6 +202,69 @@ def check_leviticus():
     print("Rebuilt all 544 entries of the Leviticus comparison and matched the checked proof.")
 
 
+def check_readers():
+    copies = read(root/"evidence/citation-copies.json")["copies"]
+    records = read(root/"evidence/reader-proofs.json")
+    check([r["batch"] for r in copies] == citation_copies.CASES and
+          [(r["names"], r["bytes"]) for r in copies] ==
+          [(80,23253229),(81,23254497),(39394,300627126),(39395,300620952)], "four directories")
+    check(copies[1]["single_addition"] == "directory" and not any(r["lost_names"] for r in copies[1:])
+          and copies[2]["new_names"] == {"auxiliary":39233, "equation":40, "twin":40}
+          and copies[3]["single_addition"] == "citations_psa-nat_eq-aux3629", "two differences of one")
+    check(set(records)==set(citation_copies.CASES[2:]), "the two repaired readers")
+    volumes = []
+    masks = []
+    totals = [(volume_paths.TARGETS,80,16,909,487,2176),(volume_paths.MARITIME,27,18,961,564,2177)]
+    for copy, (table,n,editions,chapters,lines,moving) in zip(copies[2:],totals,strict=True):
+        record = records[copy["batch"]]
+        check(record["task_memory"]=="6GiB" and record["targets"]==n, copy["batch"])
+        check(record["scripts"] == {name:digest(root/"scripts"/name) for name in
+              ("volume_paths.py","citation_paths.py")}, "reconstruction tools")
+        check(copy["leviticus_auxiliaries"] == 6286, "Leviticus helpers")
+        changes = record["proof_repairs"]
+        check((len(changes),sum(r["chapters"] for r in changes),
+               sum(r["translation_calls"] for r in changes)) == (editions,chapters,lines),
+              "volume operations")
+        check({r["name"]:r["chapter"] for r in changes} ==
+              {f"Bible.Versions.{lang}.{book}.volume.nat_eq":number
+               for lang, books in table.items() for book,number in books.items()}, "chapter inventory")
+        volumes.append({r["name"]:r for r in changes})
+        directory = copy["comparisons"]
+        proofs = record["citation_proofs"]["proofs"]
+        check(len(proofs)==len(directory)==7 and sum(p["entries"] for p in proofs)==2312 and
+              sum(p["moving"] for p in proofs)==moving, "lists and cards")
+        mask = set()
+        for p in proofs:
+            d = directory[p["symbol"]]
+            for k in ("signature","after","entries"):
+                check(d[k]==p[k],(p["name"],k))
+            fixed = set(d["stationary"])
+            check(d["entries"] - p["moving"] == len(fixed) and
+                  all(1 <= i <= d["entries"] for i in fixed), "cards shared at both ends")
+            mask.update((p["symbol"],i) for i in fixed)
+        masks.append(mask)
+    left,right = volumes
+    both = left.keys() & right.keys()
+    check(len(both)==14 and len(left.keys() | right.keys())==20 and
+          all(left[n][k]==right[n][k] for n in both for k in ("signature","before","after")),
+          "fourteen repeatable volume repairs")
+    for row in read(root/"evidence/volume-paths.json")["cases"]:
+        check(left[row["name"]].items() <= row.items(), "isolated volume hashes")
+    pilot = read(root/"evidence/leviticus.json")
+    lev, = [p for p in records[copies[2]["batch"]]["citation_proofs"]["proofs"] if p["name"]==pilot["name"]]
+    check(all(lev[side]==pilot[side]["proof"] for side in ("before","after")), "Leviticus pilot and reader")
+    psa = "citations_psa-nat_eq"
+    check(masks[0]^masks[1] == {(psa,82)} and (psa,82) in masks[0], "one different journey")
+    a,b = (c["comparisons"][psa]["sword"] for c in copies[2:])
+    check(a["position"]==b["position"]==82 and a["references"]==b["references"]==[[44,4],[44,5],[45,4]]
+          and a["auxiliaries"]==[3607,3616,3621] and b["auxiliaries"]==[1094,1103,1108,1109]
+          and not a["twin_arguments"] and a["comparisons"]==0 and b["comparisons"]==7 and
+          b["twin_arguments"]==["rabbi-eliezer_b_hyrcanus","shmuel__amora_","rabbi_chiyya_b_abba",
+                                "Talmud-Catalog-abaye","rav_dimi","rav_avya","rav_yosef_b_chiyya"],
+          "the sword, its addresses and seven people")
+    print("Compared four quotation directories, 34 volume repairs and 2,312 pairs of cards.")
+
+
 def check_reports(book, files, expected):
     batches = {r["batch"]:r for f in files for r in ledger(f)}
     lean = dependencies.lean(book)
@@ -398,6 +461,7 @@ def local():
     check_volumes()
     check_citation_limits()
     check_leviticus()
+    check_readers()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
@@ -510,6 +574,18 @@ def bible(repo):
             if count:
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
+    card = (repo/"Citations/Directory.lean").read_text().splitlines()[2496]
+    sword = "shared_WeaponsInTheMessianicAge_paragraph13_33"
+    check(sword in card and "Shabbat 63a:12–13" in card and
+          read(repo/"Citations/Douay.json")["Psa.45.4@0+7"]==["Psa.44.4","Psa.44.5"], "sword card")
+    quotes = (repo/"Quotations.lean").read_text().splitlines()
+    check(sword in quotes[26724] and "paragraph13.drop 33).take 7" in quotes[26726] and
+          " ".join(json.loads(quotes[26722].split(" := ")[1]))=="חגור חרבך על ירך גבור הודך והדרך",
+          "Hebrew words of Psalm 45")
+    english = (repo/"Canon/Books/BPsa.lean").read_text().splitlines()
+    check("Gird thy sword upon thy thigh, O thou most mighty." in english[824] and
+          "With thy comeliness and thy beauty set out, proceed prosperously, and reign." in english[825],
+          "two verses of the Douay Psalter")
     lev=(repo/"Citations/Directory.lean").read_text().split("def citationsLev :",1)[1].split("theorem pairedLev",1)[0]
     lists = re.findall(r"^def citations(\w+) : List Citation := (.*?)^theorem paired",
                        (repo/"Citations/Directory.lean").read_text(), re.M | re.S)
@@ -559,6 +635,12 @@ def bible(repo):
     check((min(lengths),lengths.count(3),max(lengths))==(3,993,27),"quotation lengths")
     if (repo/"AnTT"/"theorems.json").exists():
         folder = repo/"AnTT"
+        check(citation_copies.from_release(folder) == read(root/"evidence/citation-copies.json"),
+              "four directory files in the public release")
+        for label,proofs in read(root/"evidence/reader-proofs.json").items():
+            batch = read(folder/"batches"/(label+".json"))
+            check(all(batch[k]==proofs[k] for k in ("proof_repairs","citation_proofs","task_memory"))
+                  and all(batch["repair_tools"][k]==v for k,v in proofs["scripts"].items()), label)
         report = read(root/"evidence/statement.json")
         manifest = read(folder/"batches"/(report["batch"]+".json"))
         record = report["source"]
@@ -577,6 +659,12 @@ def bible(repo):
 
 def shared(bible_repo, talmud_repo, imported):
     check(git(imported,"rev-parse","HEAD").decode().strip()==data["talmud_imported_by_bible"],"dependency revision")
+    sword = (imported/"VerifiedTalmud/WeaponsInTheMessianicAge.lean").read_text()
+    paragraph = [json.loads(l.split(" := ")[1]) for l in sword.splitlines()
+                 if l.startswith(("def paragraph12 ", "def paragraph13 "))]
+    check(list(map(len,paragraph))==[31,40] and
+          " ".join((paragraph[0]+paragraph[1])[64:71])=="חגור חרבך על ירך גבור הודך והדרך" and
+          "words.drop 64).take 7" in sword and sword.count("if p = «")==7, "two starting places for the sword")
     def imports(path):
         return set(re.findall(r"^import\s+(VerifiedTalmud\.[\w.]+)",path.read_text(),re.M))
     def path(m):

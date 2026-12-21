@@ -249,6 +249,42 @@ In [Luke 17](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e
 
 We compared the addresses of the missing pages because we had expected to borrow the sixteen repairs wholesale. We could borrow fourteen. We had to read the second export to discover which four to write.
 
+## The sword on the eighty-second card
+
+Do you still have the three copies of the directory? We have found you a fourth.
+
+The third had 39,394 public names. The fourth had 39,395. Here again was a difference of one. We [took the shorter list](https://github.com/firstpair/behind-the-scriptures/blob/main/scripts/citation_copies.py) out of the longer. We were left with the name of a helper in the Psalms, number 3,629.
+
+Here is a tempting way to waste an afternoon. Open helper 3,629 in the new file and look for the verse that has just arrived.
+
+We knew a little more about the contents of the drawers by now. The two sets of seven lists each had 2,312 cards. We went down them together. At each position we asked a question with two possible answers. Did we put the same card at both ends of the path, or did we need a little journey?
+
+The answers differed in just one place. Look at [card 82 in the Psalms](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean#L2497).
+
+> חגור חרבך על ירך גבור הודך והדרך
+
+Here is the [Douay verse](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BPsa.lean#L825-L826) at the first address on the card.
+
+> Gird thy sword upon thy thigh, O thou most mighty.
+
+We have just reached the fifth word. What has become of the last two? Read on.
+
+> With thy comeliness and thy beauty set out, proceed prosperously, and reign.
+
+We need those words. At [Shabbat 63a](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/WeaponsInTheMessianicAge.lean#L3-L12) somebody wants to know what grounds Rabbi Eliezer has for calling weapons ornaments. Stop at the end of the first English verse and we have a command to wear a sword. We have just left the language of adornment on the other side of the verse number.
+
+One [Hebrew address](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Quotations.lean#L26723-L26729), Psalm 45:4. Two [English addresses](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Douay.json#L305), Psalm 44:4 and 44:5. The two copies of the card agreed on every one of them.
+
+For the third directory we could leave the card where it was. In the fourth it needed a proof. Open that proof and you will find another seven.
+
+Rabbi Eliezer. Shmuel. Rabbi Ḥiyya bar Abba. Abaye. Rav Dimi. Rav Avya. Rav Yosef.
+
+The paragraph gives several accounts of who put the question to whom. The formal account can [check for each of the names](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/WeaponsInTheMessianicAge.lean#L14-L47) without settling that question. The quotation brings the checks along. In the fourth directory the function that looks for a name has acquired a twin. On the card we found seven applications of the proof that the two functions agree, one for each person.
+
+And the number of the helper? The proof for this card in the fourth directory mentions four of them, numbered 1,094, 1,103, 1,108 and 1,109. The corresponding card in the earlier file mentions three, numbered 3,607, 3,616 and 3,621. We could have looked a long time at 3,629. The helpers have been renumbered. The difference in the two counts tells us nothing about where to look.
+
+There is a pair of numbers on which we can try the subtraction with more profit. In the [file about the sword](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/WeaponsInTheMessianicAge.lean#L37-L47) the instruction is to pass over 64 words. On the card it is 33. The file begins one paragraph earlier. Count the words in that paragraph. You should find thirty-one.
+
 ## Which clock finished?
 
 We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.

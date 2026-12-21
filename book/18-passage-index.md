@@ -42,6 +42,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Psalm 21:20–21, Italian | [Which compositor will hear from the checker?](13b-esther.md#what-the-italian-says) |
 | Psalm 22:2, 21–22, Hebrew | [The two animals at 21:21](13b-esther.md#a-visit-to-the-psalter) |
 | Psalm 39:3, Hebrew 40:3 | [The man on the rock and Jonah in the fish](08e-seven-more.md#a-reader-for-the-first-edition) |
+| Psalm 44:4–5, Hebrew 45:4 | [Where the verse ends and the ornament begins](14-the-clock.md#the-sword-on-the-eighty-second-card) |
 | Psalm 151:1–7, Russian | [One brother is enough](13-the-dog.md#after-the-last-psalm) |
 | Song of Songs 1:1, Hebrew | [The separate heading](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Sirach 15:14–18 | [Fire and water](06b-frogs.md#the-choice-that-needed-no-choice) |
@@ -96,6 +97,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Pesachim 94a:9 | [The pot lid](00-the-lid.md#a-kitchen-measure), [three refusals](10-sixty.md#a-record-of-three-refusals) and [the refutation](16-return.md#who-is-being-answered) |
 | Rosh Hashanah 12a:4 | [The two words spelt exactly alike](08e-seven-more.md#one-last-letter) |
 | Shabbat 54b:15 | [Is the answer a man’s name?](09a-small-yoke.md#where-to-put-the-stop) |
+| Shabbat 63a:12–13 | [Seven names on the sword card](14-the-clock.md#the-sword-on-the-eighty-second-card) |
 | Shevuot 34a:4 | [An objection](09b-objection.md#two-kinds-of-or) and [twelve ways of filing it](09b-objection.md#a-trial-with-twelve-outcomes) |
 | Sukkah 5b:5–6 | [A second slow translation](09-the-import.md#the-expensive-flash) |
 | Taanit 10a:9–10 | [A parallel account with different endings](16-return.md#the-last-word) |
@@ -120,6 +122,25 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Terumot 8:3:29 | [Which Yoḥanan was the father?](01-magog.md#the-fourth-word) and [the testimony of the French](09c-second-name.md#a-hare-at-usha) |
 | Yevamot 10:7:8 | [Two lists and two Calebs](09e-the-turn.md#two-ways-of-being-whole) |
 | Yevamot 16:5:5 | [The names in the caravan](09c-second-name.md#when-to-leave-the-names-reversed) |
+
+## A reader’s route through the proof records
+
+Begin with a disagreement. The right column points to a test you can make before changing a word of the text.
+
+| What you see | What to try |
+| :-------------- | :---------------------- |
+| A theorem is missing from the register | [Compare the dates on the two files](08-the-moving-book.md#the-race-between-a-theorem-and-its-entry) |
+| Two readings of the same proof cost different amounts | [Compare the other names in the export](06b-frogs.md#what-joseph-did-for-the-frogs) |
+| 101 declarations seem to have disappeared | [Compare the two counts for First John](06-the-second-reading.md#what-went-missing-from-first-john) |
+| The same name gives two different files | [Recover the batch as well as the path](12-the-last-mile.md#a-module-lives-several-lives) |
+| A proof depends on an earlier Talmud | [Follow the imports from the Bible](09-the-import.md#which-talmud) |
+| A proof exhausts its allowance of steps | [Keep the conclusion and split the arithmetic](10-sixty.md#hold-the-sentences-still) |
+| Two processes die together | [Compare their inputs and the worker’s memory counter](14-the-clock.md#trying-to-get-there-first) |
+| A refusal names a theorem you never asked for | [Lay out the two copies of Job](14-the-clock.md#job-grows-a-second-flower) |
+| One kernel passes and the other runs out of room | [Count the tails of the list](14-the-clock.md#the-longer-proof) |
+| A proof survives a wrong word | [Try a wrong address as well](13b-esther.md#what-the-italian-says) |
+| Every batch passes and part of the Bible is missing | [Count what the selection rule ignores](13-the-dog.md#the-smaller-bible-that-finished-first) |
+| Two rules pass the same test | [Try the exact tick of midnight](15-a-readers-bench.md#the-pencil) |
 
 ## A reader’s route through the two indexes
 

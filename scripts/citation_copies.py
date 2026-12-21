@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare one AnTT source path in the Bible's three different uses of Citations."""
+"""Compare four occurrences of the Bible's quotation directory, down to one card."""
 import argparse
 from collections import Counter
 import hashlib
@@ -11,12 +11,43 @@ import subprocess
 
 KEY = "src/Citations/Directory.antt"
 CASES = ["supplement-Versions.ru.BZec", "supplement-Variants.Search",
-         "supplement-Variants.Books.BZep"]
+         "supplement-Variants.Books.BZep", "supplement-Editions.he.BZep"]
 PUBLIC = re.compile(rb"^(?:abbrev )?pub ([^\s:]+)[ \t]*:", re.M)
+LONG_LISTS = ("gen", "exo", "lev", "num", "deu", "psa", "isa")
 
 
 def digest(buf):
     return hashlib.sha256(buf).hexdigest()
+
+
+def comparisons(buf):
+    """Read the seven reconstructed terms, without assuming equal local names."""
+    result = {}
+    for name in LONG_LISTS:
+        symbol = "citations_" + name + "-nat_eq"
+        start = buf.index(b"pub " + symbol.encode() + b" :")
+        stop = buf.index(b"\n\n", start)
+        sig, proof = buf[start:stop].split(b"\n", 1)
+        rows = proof.split(b"  cons_row (\n")[1:]
+        if not rows or any(t.count(b" one_list)") > 1 for t in rows):
+            raise ValueError(f"Unexpected list layout in {symbol}")
+        stationary = [i for i,t in enumerate(rows, 1) if b" one_list)" not in t]
+        result[symbol] = dict(signature=digest(sig), after=digest(proof), entries=len(rows),
+                              stationary=stationary)
+        if name != "psa":
+            continue
+        # Match by the name of the theorem independently of the card number.
+        match = b"shared_weapons_in_the_messianic_age_paragraph13_33"
+        ((position, card),) = [(i,t) for i,t in enumerate(rows, 1) if match in t]
+        prefix = b"Talmud-WeaponsInTheMessianicAge-in_passage"
+        persons = [x.decode() for x in re.findall(prefix + rb"-nat\s+(\S+)", card)]
+        helpers = sorted(set(map(int, re.findall(rb"citations_psa-nat_eq-aux([0-9]+)", card))))
+        refs = sorted({(int(c),int(v)) for c,v in
+                       re.findall(rb"book = Book-psa-con;\s*chapter = (\d+); verse = (\d+)", card)})
+        result[symbol]["sword"] = dict(position=position, card_sha256=digest(card),
+            references=list(map(list, refs)), auxiliaries=helpers, twin_arguments=persons,
+            comparisons=card.count(prefix + b"-nat_eq "))
+    return result
 
 
 def inventory(read):
@@ -39,14 +70,19 @@ def inventory(read):
                             "twin" if s.endswith("-nat") else s for s in extra)
             info["new_names"] = dict(sorted(kinds.items()))
             info["lost_names"] = sorted(previous - current)
+            if len(extra) == 1:
+                info["single_addition"], = extra
         pages = {int(n.split("-aux")[-1]) for n in current if n.startswith("citations_lev-nat_eq-aux")}
         if pages != set(range(1, len(pages) + 1)):
             raise ValueError(f"Unexpected Leviticus numbering in {batch}")
         info["leviticus_auxiliaries"] = len(pages)
         helpers = Counter(n.split("-nat_eq-aux")[0] for n in current if "-nat_eq-aux" in n)
         info["helpers_by_name"] = dict(sorted(helpers.items()))
+        if batch in CASES[2:]:
+            info["comparisons"] = comparisons(buf)
         rows.append(info)
         previous = current
+        del buf
     return dict(path=KEY, copies=rows)
 
 

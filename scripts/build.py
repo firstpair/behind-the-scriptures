@@ -59,6 +59,9 @@ def paper_body():
     doc=text.read_text().replace("#link(<","#pagelink(<")
     doc=doc.replace("<sources-and-acknowledgements>\n", "<sources-and-acknowledgements>\n#set text(size:11pt)\n")
     doc=doc.replace("<passage-index>\n", "<passage-index>\n#set text(size:11.5pt)\n#set table(inset:(x:5.5pt,y:2.7pt))\n#show figure.where(kind: table): set block(breakable:true)\n")
+    # Keep the two Bible tables, the Bavli and the Yerushalmi on their own pages.
+    doc=re.sub(r"(?m)^== (From Tobit to Revelation|Mishnah and Babylonian Talmud|Jerusalem Talmud)$",
+               lambda m:"#pagebreak(weak:true)\n"+m[0],doc)
     # Give both guided searches a single page, with more space for the longer rows.
     doc=re.sub(r"(?m)^== A reader['’]s route through the two indexes$",
                lambda m:"#pagebreak(weak:true)\n#set table(inset:(x:5.5pt,y:3.2pt))\n"+m[0],doc)

@@ -1,0 +1,531 @@
+{
+  "path": "src/Citations/Directory.antt",
+  "copies": [
+    {
+      "batch": "supplement-Versions.ru.BZec",
+      "archive_sha256": "dd925e1f649e6a2c7ca90d94f3647df6737394b63c572554e4891f2d0fd4c422",
+      "sha256": "5181fc154e7b93a6c2d747571eda40047bd0fec00206a28d1f2b1fd9b6859c8a",
+      "bytes": 23253229,
+      "names": 80,
+      "names_sha256": "9a3711fc28b03e40f83b0c45e818c527d1755ca4451de9dfa6967ce3d9b740d5",
+      "leviticus_auxiliaries": 0,
+      "helpers_by_name": {}
+    },
+    {
+      "batch": "supplement-Variants.Search",
+      "archive_sha256": "74cf7d8517e8d018943c4cc98235101a8332dbb1cb89fdba1dd8996666e492b7",
+      "sha256": "25ba2cae3155481359cea6651b87515028286fbd31590a9f39ead6792a34aba4",
+      "bytes": 23254497,
+      "names": 81,
+      "names_sha256": "7201cb2b97175deb0cce296ee8b92df99fe589bee08e2f48030603e7734803e1",
+      "new_names": {
+        "directory": 1
+      },
+      "lost_names": [],
+      "single_addition": "directory",
+      "leviticus_auxiliaries": 0,
+      "helpers_by_name": {}
+    },
+    {
+      "batch": "supplement-Variants.Books.BZep",
+      "archive_sha256": null,
+      "sha256": "4c24d5388c6eb4a014eee653ed13a32fa018cfd21a81a88ad8c4a26da397eb0d",
+      "bytes": 300627126,
+      "names": 39394,
+      "names_sha256": "da094527a8e54ba5ae510c57075671cf813bcdac0a7da3f9bfe48b1e91a12540",
+      "new_names": {
+        "auxiliary": 39233,
+        "equation": 40,
+        "twin": 40
+      },
+      "lost_names": [],
+      "leviticus_auxiliaries": 6286,
+      "helpers_by_name": {
+        "citations1_ki": 949,
+        "citations1_sa": 650,
+        "citations2_ki": 712,
+        "citations2_sa": 797,
+        "citations_deu": 5448,
+        "citations_ecc": 739,
+        "citations_exo": 3861,
+        "citations_ezk": 1394,
+        "citations_gen": 3172,
+        "citations_hos": 553,
+        "citations_isa": 2407,
+        "citations_jdg": 586,
+        "citations_jer": 1223,
+        "citations_job": 1116,
+        "citations_lev": 6286,
+        "citations_num": 3537,
+        "citations_pro": 2175,
+        "citations_psa": 3628
+      },
+      "comparisons": {
+        "citations_gen-nat_eq": {
+          "signature": "cef00a374c04152a89c739984483db4db7a3c2d47b3eb82a41891e0dc9c4c39f",
+          "after": "3c4450e062dbbf822c4c2c3a1a47af96d809d3ce3d7e72189bd762fec7521057",
+          "entries": 247,
+          "stationary": [
+            60,
+            62,
+            63,
+            233
+          ]
+        },
+        "citations_exo-nat_eq": {
+          "signature": "8398a1876e0931283d49e839d480d43ccbb763a15b7018be64f00b2dd74917de",
+          "after": "02bb3823cdcd7e1408bf018f08143d174e55591bf95b3dd9b306a0a232ff67a9",
+          "entries": 309,
+          "stationary": [
+            135,
+            139,
+            147,
+            164,
+            176,
+            181,
+            194,
+            206,
+            223,
+            245
+          ]
+        },
+        "citations_lev-nat_eq": {
+          "signature": "e56dce69c5f6f17166e6ca15fd9e02aa1e85c9cd90e2ecec7a2838aa0b65612d",
+          "after": "c2930a0f72bfada767180519a5141be7d3bcfa4327b79b3c0d70c37e8fc66efa",
+          "entries": 544,
+          "stationary": [
+            10,
+            38,
+            41,
+            42,
+            47,
+            54,
+            61,
+            82,
+            88,
+            103,
+            124,
+            135,
+            137,
+            138,
+            140,
+            150,
+            171,
+            173,
+            208,
+            232,
+            233,
+            236,
+            238,
+            242,
+            252,
+            257,
+            260,
+            278,
+            286,
+            289,
+            293,
+            305,
+            307,
+            313,
+            315,
+            331,
+            343,
+            345,
+            348,
+            350,
+            378,
+            387,
+            419,
+            420,
+            451,
+            455,
+            490,
+            514,
+            532
+          ]
+        },
+        "citations_num-nat_eq": {
+          "signature": "47753e5a69382e5dd818230ccd319ec3453227644fd46285c21e202d5417ddeb",
+          "after": "8651c032f994a5069355adcb5cf689b03e966c567f1603b7cfbfd305706947da",
+          "entries": 292,
+          "stationary": [
+            4,
+            29,
+            31,
+            141,
+            154,
+            157,
+            163,
+            183,
+            187,
+            195,
+            235,
+            247,
+            259,
+            262,
+            263,
+            277,
+            279,
+            280
+          ]
+        },
+        "citations_deu-nat_eq": {
+          "signature": "ce58a0dfa3566dcdd6a57ab00de88aa909912233819050d9dfade97e42ef30e9",
+          "after": "ca7f77483c2759f142aa8885534a9d4f8da138a24750852dfdfb3b80f9e5a77b",
+          "entries": 441,
+          "stationary": [
+            75,
+            81,
+            86,
+            106,
+            108,
+            144,
+            149,
+            152,
+            169,
+            170,
+            177,
+            179,
+            183,
+            184,
+            186,
+            196,
+            199,
+            203,
+            206,
+            207,
+            211,
+            229,
+            235,
+            257,
+            259,
+            274,
+            285,
+            314,
+            332,
+            357,
+            409,
+            419,
+            429
+          ]
+        },
+        "citations_psa-nat_eq": {
+          "signature": "bca014386b8ccbdc219615a93354eb8c79285a70f4a126d2228fe9a70b37a40c",
+          "after": "8527e23f2e9da988a1ac643eb45d910296aa731504339c29182bcee42b076107",
+          "entries": 287,
+          "stationary": [
+            52,
+            82,
+            93,
+            94,
+            108,
+            121,
+            131,
+            155,
+            179,
+            180,
+            181,
+            210,
+            214
+          ],
+          "sword": {
+            "position": 82,
+            "card_sha256": "c3f2479c024dc9d0e2fb30b25cbc47f4107cb53aac8f5ffb523319f9bbdb4683",
+            "references": [
+              [
+                44,
+                4
+              ],
+              [
+                44,
+                5
+              ],
+              [
+                45,
+                4
+              ]
+            ],
+            "auxiliaries": [
+              3607,
+              3616,
+              3621
+            ],
+            "twin_arguments": [],
+            "comparisons": 0
+          }
+        },
+        "citations_isa-nat_eq": {
+          "signature": "616cf8d79b9e3993782d688873f3a1cb480c522efb4e3a7fc4b729bad7ceb631",
+          "after": "9023384c6d7968028335ef3912f0b4f9c32976db399fe11ca82bbb0b2ddb731a",
+          "entries": 192,
+          "stationary": [
+            61,
+            80,
+            102,
+            121,
+            127,
+            130,
+            132,
+            145,
+            169
+          ]
+        }
+      }
+    },
+    {
+      "batch": "supplement-Editions.he.BZep",
+      "archive_sha256": null,
+      "sha256": "1c6e2e0f44caaa76aa8262fe446e6246dd0282b531b3236d77bd8087e4ad9175",
+      "bytes": 300620952,
+      "names": 39395,
+      "names_sha256": "1298801aa9647aa043d6e73506ce9937fde8d31a2444e40d1acce09f893f0c91",
+      "new_names": {
+        "auxiliary": 1
+      },
+      "lost_names": [],
+      "single_addition": "citations_psa-nat_eq-aux3629",
+      "leviticus_auxiliaries": 6286,
+      "helpers_by_name": {
+        "citations1_ki": 949,
+        "citations1_sa": 650,
+        "citations2_ki": 712,
+        "citations2_sa": 797,
+        "citations_deu": 5448,
+        "citations_ecc": 739,
+        "citations_exo": 3861,
+        "citations_ezk": 1394,
+        "citations_gen": 3172,
+        "citations_hos": 553,
+        "citations_isa": 2407,
+        "citations_jdg": 586,
+        "citations_jer": 1223,
+        "citations_job": 1116,
+        "citations_lev": 6286,
+        "citations_num": 3537,
+        "citations_pro": 2175,
+        "citations_psa": 3629
+      },
+      "comparisons": {
+        "citations_gen-nat_eq": {
+          "signature": "cef00a374c04152a89c739984483db4db7a3c2d47b3eb82a41891e0dc9c4c39f",
+          "after": "9b928a4934ad7a1f2764bec897d5d30d56f6cc866b71664ef89a2202d02bb733",
+          "entries": 247,
+          "stationary": [
+            60,
+            62,
+            63,
+            233
+          ]
+        },
+        "citations_exo-nat_eq": {
+          "signature": "8398a1876e0931283d49e839d480d43ccbb763a15b7018be64f00b2dd74917de",
+          "after": "d22d894f58fac6e9e4cdc5297eb23663b2df3229f61e6b9483f4a53cc5ec505b",
+          "entries": 309,
+          "stationary": [
+            135,
+            139,
+            147,
+            164,
+            176,
+            181,
+            194,
+            206,
+            223,
+            245
+          ]
+        },
+        "citations_lev-nat_eq": {
+          "signature": "e56dce69c5f6f17166e6ca15fd9e02aa1e85c9cd90e2ecec7a2838aa0b65612d",
+          "after": "7318450e7b1f880cfff228ed7d5cca7f4b4ba7139c3668deeb2642e21ebf6e88",
+          "entries": 544,
+          "stationary": [
+            10,
+            38,
+            41,
+            42,
+            47,
+            54,
+            61,
+            82,
+            88,
+            103,
+            124,
+            135,
+            137,
+            138,
+            140,
+            150,
+            171,
+            173,
+            208,
+            232,
+            233,
+            236,
+            238,
+            242,
+            252,
+            257,
+            260,
+            278,
+            286,
+            289,
+            293,
+            305,
+            307,
+            313,
+            315,
+            331,
+            343,
+            345,
+            348,
+            350,
+            378,
+            387,
+            419,
+            420,
+            451,
+            455,
+            490,
+            514,
+            532
+          ]
+        },
+        "citations_num-nat_eq": {
+          "signature": "47753e5a69382e5dd818230ccd319ec3453227644fd46285c21e202d5417ddeb",
+          "after": "f011c37c4f33d57faee79478dd7dfb514ff4c3218dae37e38d74b6f573bc5ebb",
+          "entries": 292,
+          "stationary": [
+            4,
+            29,
+            31,
+            141,
+            154,
+            157,
+            163,
+            183,
+            187,
+            195,
+            235,
+            247,
+            259,
+            262,
+            263,
+            277,
+            279,
+            280
+          ]
+        },
+        "citations_deu-nat_eq": {
+          "signature": "ce58a0dfa3566dcdd6a57ab00de88aa909912233819050d9dfade97e42ef30e9",
+          "after": "f8c2cbc8488e02461a9383abf1b7171d4e882d757a5f0bbfd6c4a87c0b9bea54",
+          "entries": 441,
+          "stationary": [
+            75,
+            81,
+            86,
+            106,
+            108,
+            144,
+            149,
+            152,
+            169,
+            170,
+            177,
+            179,
+            183,
+            184,
+            186,
+            196,
+            199,
+            203,
+            206,
+            207,
+            211,
+            229,
+            235,
+            257,
+            259,
+            274,
+            285,
+            314,
+            332,
+            357,
+            409,
+            419,
+            429
+          ]
+        },
+        "citations_psa-nat_eq": {
+          "signature": "bca014386b8ccbdc219615a93354eb8c79285a70f4a126d2228fe9a70b37a40c",
+          "after": "671476269c6d50c1833342b5e82a0211f20682147e15ee9a532469c2d55c434e",
+          "entries": 287,
+          "stationary": [
+            52,
+            93,
+            94,
+            108,
+            121,
+            131,
+            155,
+            179,
+            180,
+            181,
+            210,
+            214
+          ],
+          "sword": {
+            "position": 82,
+            "card_sha256": "9eaacdd39b5ad370fe814cf452a6d7a71c799d80607435ffeed77e79a541d83d",
+            "references": [
+              [
+                44,
+                4
+              ],
+              [
+                44,
+                5
+              ],
+              [
+                45,
+                4
+              ]
+            ],
+            "auxiliaries": [
+              1094,
+              1103,
+              1108,
+              1109
+            ],
+            "twin_arguments": [
+              "rabbi-eliezer_b_hyrcanus",
+              "shmuel__amora_",
+              "rabbi_chiyya_b_abba",
+              "Talmud-Catalog-abaye",
+              "rav_dimi",
+              "rav_avya",
+              "rav_yosef_b_chiyya"
+            ],
+            "comparisons": 7
+          }
+        },
+        "citations_isa-nat_eq": {
+          "signature": "616cf8d79b9e3993782d688873f3a1cb480c522efb4e3a7fc4b729bad7ceb631",
+          "after": "0991fdfead60d011aaf74190f90aea0515b2cadf17d7038c98a45ec311c71bad",
+          "entries": 192,
+          "stationary": [
+            61,
+            80,
+            102,
+            121,
+            127,
+            130,
+            132,
+            145,
+            169
+          ]
+        }
+      }
+    }
+  ]
+}
