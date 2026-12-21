@@ -1,0 +1,266 @@
+{
+  "Bible.TwoSamuelMighty.according": {
+    "cache_sha256": "234bdb058541aa425adb247ff50745242a0f1b267ff0ee6fcbbcb3f74166ae44",
+    "modules": 103,
+    "items_per_kernel": 6828,
+    "translated": "ml.Bible.TwoSamuelMighty.according",
+    "reports": {
+      "new": {
+        "batch_native_items": 1699,
+        "native_items": 0,
+        "other_items": 4,
+        "axioms": "none",
+        "listing_sha256": "ee95901d7e1e0112aed95b3bd9e52631794e1692f0d76c707101e8775b3c45e7"
+      },
+      "proved": {
+        "batch_native_items": 2374,
+        "native_items": 2,
+        "other_items": 4,
+        "axioms": "none",
+        "listing_sha256": "ee95901d7e1e0112aed95b3bd9e52631794e1692f0d76c707101e8775b3c45e7"
+      }
+    }
+  },
+  "Talmud.AddaMariOnEnforcement.fourSpeakers": {
+    "cache_sha256": "51943020847cb62477684cc6fd9c1d0378910f6ef318b0f0ccd2d7b3704c2d2d",
+    "modules": 209,
+    "items_per_kernel": 10627,
+    "translated": "ml.VerifiedTalmud.AddaMariOnEnforcement.four_speakers",
+    "reports": {
+      "new": {
+        "batch_native_items": 3711,
+        "native_items": 224,
+        "other_items": 1989,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "1a424fbc3119bd38144fee9b71a3bc898956e761ddad11b80cd9c4700be8368a"
+      },
+      "proved": {
+        "batch_native_items": 4860,
+        "native_items": 310,
+        "other_items": 1989,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "1a424fbc3119bd38144fee9b71a3bc898956e761ddad11b80cd9c4700be8368a"
+      }
+    }
+  },
+  "Talmud.BundledLeaf.restrict_conclusion": {
+    "cache_sha256": "62f42fb3b1b84ed5548a1d71c4d6d8dc40b9fcff41c9f06e512c880afa840829",
+    "modules": 208,
+    "items_per_kernel": 10413,
+    "translated": "ml.VerifiedTalmud.BundledLeaf.restrict_conclusion",
+    "reports": {
+      "new": {
+        "batch_native_items": 3568,
+        "native_items": 0,
+        "other_items": 49,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "201c443729f05717c101eb4184b9aee5d5b670006b2ffd94c4a23f4c0419a94c"
+      },
+      "proved": {
+        "batch_native_items": 4689,
+        "native_items": 0,
+        "other_items": 49,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "201c443729f05717c101eb4184b9aee5d5b670006b2ffd94c4a23f4c0419a94c"
+      }
+    }
+  },
+  "Talmud.ChapterEndingsBavaBatra.chapter1": {
+    "cache_sha256": "01c416d9f9e3333d38e4566ee34f6ec1a1374009d2a0b19cca9b7c173fd144be",
+    "modules": 156,
+    "items_per_kernel": 8710,
+    "translated": "ml.VerifiedTalmud.ChapterEndingsBavaBatra.Talmud-ChapterEndingsBavaBatra-chapter1",
+    "reports": {
+      "new": {
+        "batch_native_items": 3064,
+        "native_items": 2212,
+        "other_items": 5755,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "2215cda91d772e863f824233b8e76ee9b4dbda9e4d6e631c5dc00153c2eef888"
+      },
+      "proved": {
+        "batch_native_items": 3874,
+        "native_items": 2878,
+        "other_items": 5755,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "2215cda91d772e863f824233b8e76ee9b4dbda9e4d6e631c5dc00153c2eef888"
+      }
+    }
+  },
+  "Talmud.EgyptAndTheSixtieths.textualCase": {
+    "cache_sha256": "1611eb8ae9f0a302097e59a9c2db7b6ad3421d74ca484e41f74eca1f9eed6b31",
+    "modules": 175,
+    "items_per_kernel": 8399,
+    "translated": "ml.VerifiedTalmud.EgyptAndTheSixtieths.Talmud-EgyptAndTheSixtieths-textual_case",
+    "reports": {
+      "new": {
+        "batch_native_items": 2307,
+        "native_items": 701,
+        "other_items": 3195,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "711f03dd484b53827e834714c49dc6e31e5b51398bec933b40662845281d79f9"
+      },
+      "proved": {
+        "batch_native_items": 3181,
+        "native_items": 1053,
+        "other_items": 3195,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "711f03dd484b53827e834714c49dc6e31e5b51398bec933b40662845281d79f9"
+      }
+    }
+  },
+  "Talmud.EstherInTheHouseOfIdols.consequence": {
+    "cache_sha256": "244a64264668b98c6582d1f4458906f393410a1e472667e61da26fd2d4bc67fd",
+    "modules": 168,
+    "items_per_kernel": 8525,
+    "translated": "ml.VerifiedTalmud.EstherInTheHouseOfIdols.Talmud-EstherInTheHouseOfIdols-consequence",
+    "reports": {
+      "new": {
+        "batch_native_items": 2867,
+        "native_items": 216,
+        "other_items": 1948,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "667d7db7538e721098b8fbde2b591efe9ef8a09ae272740a0a8827c99cd073c2"
+      },
+      "proved": {
+        "batch_native_items": 3695,
+        "native_items": 302,
+        "other_items": 1948,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "667d7db7538e721098b8fbde2b591efe9ef8a09ae272740a0a8827c99cd073c2"
+      }
+    }
+  },
+  "Talmud.FieldVegetables.same_years": {
+    "cache_sha256": "0a9abc2bc5958daaf4bfe379e37ce93eb6fbfd3a02ffdebf18a96dc10dc72fda",
+    "modules": 220,
+    "items_per_kernel": 10535,
+    "translated": "ml.VerifiedTalmud.FieldVegetables.same_years",
+    "reports": {
+      "new": {
+        "batch_native_items": 3524,
+        "native_items": 0,
+        "other_items": 18,
+        "axioms": "none",
+        "listing_sha256": "7e1167a5a57513a88818596ca8bb26b8e58755c5fae6ca015da63b2df1a34f89"
+      },
+      "proved": {
+        "batch_native_items": 4689,
+        "native_items": 0,
+        "other_items": 18,
+        "axioms": "none",
+        "listing_sha256": "7e1167a5a57513a88818596ca8bb26b8e58755c5fae6ca015da63b2df1a34f89"
+      }
+    }
+  },
+  "Talmud.FlockExemptions.exception": {
+    "cache_sha256": "dcd53343d81d2fa07ea25752a275133774540d49f5883da033b313373664d7e5",
+    "modules": 170,
+    "items_per_kernel": 8403,
+    "translated": "ml.VerifiedTalmud.FlockExemptions.exception",
+    "reports": {
+      "new": {
+        "batch_native_items": 2266,
+        "native_items": 1311,
+        "other_items": 4570,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "e7a197416050619915a12d7a07fe171ac89e7c874b442763f702763d3bd06586"
+      },
+      "proved": {
+        "batch_native_items": 3170,
+        "native_items": 1873,
+        "other_items": 4570,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "e7a197416050619915a12d7a07fe171ac89e7c874b442763f702763d3bd06586"
+      }
+    }
+  },
+  "Talmud.InscribedStones.successful_copy": {
+    "cache_sha256": "310e1bb5596fefafe7592db60c0568f552c507a4e684bc3a4f369dd16c3976a8",
+    "modules": 207,
+    "items_per_kernel": 10430,
+    "translated": "ml.VerifiedTalmud.InscribedStones.successful_copy",
+    "reports": {
+      "new": {
+        "batch_native_items": 3536,
+        "native_items": 0,
+        "other_items": 18,
+        "axioms": "none",
+        "listing_sha256": "9254bf85ed56f429d3f7d0358a70294296df00b74fbfe839b1d6910de21995e1"
+      },
+      "proved": {
+        "batch_native_items": 4663,
+        "native_items": 0,
+        "other_items": 18,
+        "axioms": "none",
+        "listing_sha256": "9254bf85ed56f429d3f7d0358a70294296df00b74fbfe839b1d6910de21995e1"
+      }
+    }
+  },
+  "Talmud.Shema.onTime_mono": {
+    "cache_sha256": "c95e7fcc56cdb0cf218c7685f2b946075fcd53c11a48d35c2213acbaea4129ca",
+    "modules": 208,
+    "items_per_kernel": 10438,
+    "translated": "ml.VerifiedTalmud.Shema.OnTime_mono",
+    "reports": {
+      "new": {
+        "batch_native_items": 3541,
+        "native_items": 29,
+        "other_items": 285,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "0a7f6e2b0b5fae67f21239541ac2738f77a8b9b993e282fee2e689ad787932b1"
+      },
+      "proved": {
+        "batch_native_items": 4704,
+        "native_items": 47,
+        "other_items": 285,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "0a7f6e2b0b5fae67f21239541ac2738f77a8b9b993e282fee2e689ad787932b1"
+      }
+    }
+  },
+  "Talmud.SkyRatio.no_common_base": {
+    "cache_sha256": "6fd83b83c336bed9992c61ce71cefe7bda517114323d333f54cb0208d223f116",
+    "modules": 206,
+    "items_per_kernel": 10233,
+    "translated": "ml.VerifiedTalmud.SkyRatio.no_common_base",
+    "reports": {
+      "new": {
+        "batch_native_items": 3490,
+        "native_items": 2160,
+        "other_items": 5721,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "89134a0e8b933dd2fa68be14d7cb43754e434fa2286b0a1883e7ea27da3d4b1d"
+      },
+      "proved": {
+        "batch_native_items": 4589,
+        "native_items": 2845,
+        "other_items": 5721,
+        "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+        "listing_sha256": "89134a0e8b933dd2fa68be14d7cb43754e434fa2286b0a1883e7ea27da3d4b1d"
+      }
+    }
+  },
+  "Talmud.WorldAsALidForGehenna.consequence": {
+    "cache_sha256": "8cd711f1fa24bfc7c8089ff214d9a56d5566c9b8a5a6b9508a33e4191737a09e",
+    "modules": 57,
+    "items_per_kernel": 4682,
+    "translated": "ml.VerifiedTalmud.WorldAsALidForGehenna.consequence",
+    "reports": {
+      "new": {
+        "batch_native_items": 747,
+        "native_items": 239,
+        "other_items": 2008,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "df7d5669c4fa238ce312e75da92d320b9908547722a0d172ed680667702afb11"
+      },
+      "proved": {
+        "batch_native_items": 1003,
+        "native_items": 336,
+        "other_items": 2008,
+        "axioms": "\"Prim.Axiom.lem\"",
+        "listing_sha256": "df7d5669c4fa238ce312e75da92d320b9908547722a0d172ed680667702afb11"
+      }
+    }
+  }
+}

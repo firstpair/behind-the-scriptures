@@ -61,7 +61,8 @@ def experiment(work, antt, dump, translator):
         missing = sorted(REQUIRED-symbols(raw))
         count = int(re.search(r"(\d+) constants, \d+ nodes",info)[1])
         run("translation",[translator,"run","lean.dump","out",tools/"translate/base",*targets])
-        text = run("check",[sys.executable,tools/"check.py",folder,antt,*targets])
+        checker = Path(__file__).resolve().with_name("check_parallel.py")
+        text = run("check",[sys.executable,checker,folder,antt,*targets])
         ok = re.match(r"PASSED: (\d+) of (\d+) declarations; each kernel checked (\d+) items",
                       text.rstrip().splitlines()[-1])
         if not ok or ok[1]!=ok[2] or (folder/"left-out.tsv").read_bytes().strip():

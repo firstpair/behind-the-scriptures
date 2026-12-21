@@ -52,9 +52,14 @@ Look for `pub frogs` in each file. Can you find the first change inside the proo
 
 ## The release
 
-Here and below we use a Unix shell. Work in a new directory. The [Talmud collection](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18) is large. Allow several gigabytes for the checkout and the extracted material. The replay utility uses Python 3.11 or later and the `zstd` command.
+Here and below we use a Unix shell. Start in the book directory. We shall take one small [programme](https://github.com/firstpair/behind-the-scriptures/blob/main/scripts/kernel_pair.py) with us, the one that gives each examiner a chair. It asks the two kernels to work at once, compares their item counts and checks the fingerprints of their input files.
+
+The [Talmud collection](https://github.com/firstpair/verifiedtalmud/tree/104d875724e467f272a579a858723d1e6e183a18) is large. Allow several gigabytes for the checkout and the extracted material. The replay utility uses Python 3.11 or later and the `zstd` command.
 
 ```sh
+runner="$PWD/scripts/kernel_pair.py"
+work=$(mktemp -d)
+cd "$work"
 git clone https://github.com/firstpair/verifiedtalmud.git
 cd verifiedtalmud
 git switch --detach 104d875724e467f272a579a858723d1e6e183a18
@@ -67,7 +72,6 @@ You should see a batch ending in `OpenedMem-24`, a path ending in `Shema.antt`, 
 The utility has just read somebody else’s report. Try going a step further.
 
 ```sh
-work=$(mktemp -d)
 python3 AnTT/replay.py --audit --links "$work/links.json"
 ```
 
@@ -97,7 +101,7 @@ python3 AnTT/replay.py "$name" \
   --extract "$work/shema" --antt-root "$anttdir"
 ```
 
-Start with an empty cache. The first command that does proof work elaborates the project and checks it. Only if that succeeds do we hand the cache to the two kernels.
+Start with an empty cache. The first command that does proof work elaborates the project and checks it. Only if that succeeds do we hand the cache to the two kernels. See if you can find the number 10,438 in both their reports. Tell the programme to complain if either examiner comes back with a different number.
 
 ```sh
 (
@@ -105,43 +109,57 @@ Start with an empty cache. The first command that does proof work elaborates the
   cd "$work/shema"
   export ANTT_CACHE_DIR="$PWD/cache"
   mkdir "$ANTT_CACHE_DIR"
-  antt check -j 1 --memory-limit 4GiB \
+  antt check -j 2 --memory-limit 4GiB \
     --step-limit 500000000 src
-  axioms=Prim.Axiom.ac,Prim.Axiom.lem,ml.Base.Choice.eps
-  antt-core --kernel both -j 1 --memory-limit 4GiB \
-    --step-limit 500000000 --arena-nodes 1073741823 \
-    --allow-native-ext nat --allow-axioms "$axioms" \
-    "$ANTT_CACHE_DIR"
+  ITEMS=10438 python3 "$runner" "$ANTT_CACHE_DIR"
 )
 ```
 
-For this chapter we extracted the evening prayer’s batch anew and checked it on the Linux worker with the installed library. We saw the names of the kernels, `new` and `proved`. Each processed 208 modules. The report gave us the same 10,438 items, with 4,704 items taking an answer from native code. The last line was one word.
+For this chapter we extracted the evening prayer’s batch anew and checked it on the Linux worker with the installed library. We saw the names of the kernels, `new` and `proved`. Each processed 208 modules. Each reported 10,438 items. At the end of each report we read one word.
 
 ```text
 passed
 ```
 
-There are three names on the command line after we expand the variable `axioms`. There was just one in the report for the movement theorem. The command specifies what we would allow in the project. The theorem’s own report records what it used.
+Open the little programme. Under `--allow-axioms` we have given the examiners three names. How many appeared in the report for the movement theorem? Just one. The three tell you what we would permit the whole project to use. The theorem’s own report tells you what it used.
 
-Ask for that report from your own cache. The translated name has a capital O where the Lean name had a small one.
+## A difference of eighteen
+
+We once had a programme that read the first native count it could find. On the evening prayer it had always said 4,704. After we gave the two examiners separate desks it said 3,541. We had lost 1,163 items. Or had we?
+
+Ask for the movement theorem by name. The translated name has a capital O where the Lean name had a small one. Give both examiners exactly the same question.
 
 ```sh
 (
   set -e
   cd "$work/shema"
-  axioms=Prim.Axiom.ac,Prim.Axiom.lem,ml.Base.Choice.eps
-  antt-core --kernel both -j 1 --memory-limit 4GiB \
-    --step-limit 500000000 --arena-nodes 1073741823 \
-    --allow-native-ext nat --allow-axioms "$axioms" \
-    --show ml.VerifiedTalmud.Shema.OnTime_mono "$PWD/cache"
+  ITEMS=10438 python3 "$runner" --show-both "$PWD/cache" \
+    ml.VerifiedTalmud.Shema.OnTime_mono
 )
 ```
 
-Look near the end. The evening rule rests on 285 other items. For the named proof and its dependencies you should read 47 where the whole batch said 4,704. Only excluded middle appears on this line.
+Each examiner now prints a line for the batch and a line for this theorem. [Here are the four numbers](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/parallel-replays.json) in the column headed `items that took an answer from native code`.
+
+| Counted over | new | proved |
+| --- | ---: | ---: |
+| The whole batch | 3,541 | 4,704 |
+| The evening rule and its dependencies | 29 | 47 |
+
+The difference has shrunk to eighteen. We compared every byte of the two listings between the batch count and the final tally. They were identical. The evening rule rests on 285 other items whichever report we read. Both name just one axiom, excluded middle.
+
+Our old command had sent the papers to both examiners and printed [the last examiner’s figures](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420). With two reports in front of us, we had read the first. Now look at [the counter](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L673-L685). It makes a mark against an item when the kernel takes an answer from native code. That mark records something that happened during the examination. You cannot find it by reading the statement of the theorem.
+
+We tried eleven Talmud theorems, one from each of eleven batches. Every time, the two examiners printed the same listing, down to the last byte. Eight times they disagreed about the number of items that had taken a native answer in the theorem and its dependencies. In the three remaining cases both answers were zero. Those were the bundled leaf, the endives and the stones.
+
+And [David’s song](06-the-second-reading.md#the-reward-of-one-letter)? That seemed the fairest possible test. The whole proof in Lean consists of handing back the assumption `h`. Both examiners printed the same statement and counted the same four other items. How many items, including the theorem itself, took a native answer?
+
+`proved` said two. `new` said none.
+
+One might have hoped to put a tick beside a theorem in a catalogue to say whether it used native calculation. We should have to leave room on the card for the name of the examiner.
 
 ## Three more names
 
-Choose any of these for the extraction command. Give each its own directory in place of `shema` in all three steps.
+Choose any of these for the extraction command. Give each its own directory in place of `shema` in all three steps. Change `ITEMS` to the number in the batch verdict, without a comma. To make a prediction first, leave off `ITEMS=10438` and do the comparison yourself.
 
 ```text
 Talmud.WorldAsALidForGehenna.consequence
@@ -149,7 +167,7 @@ Talmud.FieldVegetables.same_years
 Talmud.InscribedStones.successful_copy
 ```
 
-For these three, replace the prefix `Talmud.` with `ml.VerifiedTalmud.` to get the argument to `--show`. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the [record of fresh checks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json).
+For these three, replace the prefix `Talmud.` with `ml.VerifiedTalmud.` to get the final argument to the programme. It passes that name to each kernel with `--show`. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the [record of fresh checks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json).
 
 Try predicting the order of these three by the number of items checked in each batch. Then try ordering them by the number of items on which the individual theorem rests.
 
@@ -163,7 +181,7 @@ We have put the smallest batch first. It contains the proof with the longest lis
 
 ## Whose name is on the door?
 
-Now look for the objection in Esther’s prayer. We extracted the public batch and started again with empty caches. This is the name you can give to `--show`.
+Now look for the objection in Esther’s prayer. We extracted the public batch and started again with empty caches. This is the name you can give to the programme in place of `ml.VerifiedTalmud.Shema.OnTime_mono`.
 
 ```text
 ml.VerifiedTalmud.EstherInTheHouseOfIdols.Talmud-EstherInTheHouseOfIdols-consequence

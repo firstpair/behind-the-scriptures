@@ -67,7 +67,22 @@ python3 scripts/dependencies.py --book bible --order bytes
 
 The [report writer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217) subtracts one from the size of the set for `other_items`. It measures `native_items` over the whole set, **including** the target. Each item taking an answer from native code counts once. The axiom column preserves the original spellings and quotation marks. An empty axiom list prints as `none`. A proof can have an empty axiom list and a positive count of items using native code.
 
-[Fresh checks](replays.json) record the results of extracting eleven Talmud batches, checking from empty caches and asking both kernels about the named targets. The item and native counts for the whole batch are given alongside the individual measurements. The reader’s chapter gives commands for the evening rule. Substitute the other translated names in `--show` when checking their batches.
+[Fresh checks](replays.json) record the results of extracting eleven Talmud batches, checking from empty caches and asking both kernels about the named targets. The item counts agree. The native figures in these rows come from `proved`, which prints the listings at the end of the upstream combined command.
+
+### Two reports from one cache
+
+The [second reading](parallel-replays.json) gives each examiner a column of its own. After a fresh elaboration we set the cache read-only, fingerprinted its contents and ran `new` and `proved` concurrently. We required success, zero omissions, the expected count and unchanged cache contents. We then asked each for the same named theorem in the same cache. To see both outputs in the [reader’s exercise](../book/15-a-readers-bench.md#a-difference-of-eighteen), run these commands from the book directory with `work` still set.
+
+```sh
+symbol=ml.VerifiedTalmud.Shema.OnTime_mono
+ITEMS=10438 python3 scripts/kernel_pair.py --show-both \
+  "$work/shema/cache" "$symbol" > shema.log
+python3 scripts/replay_details.py shema.log "$symbol"
+```
+
+The listing digest covers the UTF-8 bytes between the newline ending the batch’s native count and the start of `-- it rests on`. It includes the definitions and the theorem’s printed type. It excludes both native counts, timings and paths. The cache fingerprint covers one local elaboration. It is used for the before-and-after comparison on that machine. Rebuilding elsewhere can change cache metadata.
+
+The [driver](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420) prints the detailed counts only from the last kernel in a combined run. The [mark attached to an item](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/direct.rs#L673-L685) records a native answer in that examination. Our comparison cannot identify which individual calls led to a difference.
 
 [Overlapping jobs](overlap.json) compares the two pairs of identical exports and selections, their UTC file times, translator exit codes, the change in the worker’s memory limits and the successful receipts for the scheduled copies. The last terms visible in the early logs locate the jobs when the messages were printed. The memory counters cover the entire worker.
 
@@ -157,7 +172,9 @@ diff -u evidence/frog-runs.json river/observations.json
 
 The [shell script](../scripts/translate-frogs.sh) builds the two bridge programs and the table of overrides, then compiles `Frogs.lean` once. If the three are installed together as `bin/lean-dump`, `bin/lean-to-antt` and `overrides.dump`, set `BRIDGE_DIR` to their absolute parent directory to use them. The output directory must be new. No Bible or Talmud checkout is needed.
 
-The [experiment](../scripts/compare-frogs.py) passes different lists to the exporter and the translator. Every run calls the upstream `check.py`, requires a complete passing verdict with an empty omission file and checks for a report for each requested theorem. Compare the [seven observations](frog-runs.json). The columns `other_items`, `native_items` and `axioms` always concern `Workshop.frogs`. The fields `declarations` and `items_per_kernel` concern the batch.
+The [experiment](../scripts/compare-frogs.py) passes different lists to the exporter and the translator. The [parallel driver](../scripts/check_parallel.py) runs the upstream `check.py` with one change to its final check. It starts `new` and `proved` together on a single read-only cache. Both have to pass on the same number of items. The upstream code reads the printed listings from `proved` and checks the axioms. We require an empty omission file and a report for each requested theorem. The same procedure applies to the Esther trials below.
+
+Compare the [seven observations](frog-runs.json). The columns `other_items`, `native_items` and `axioms` always concern `Workshop.frogs`. The fields `declarations` and `items_per_kernel` concern the batch.
 
 The declaration counts in the exporter’s log describe Lean. The seven names are the prerequisites for the bridge’s [shortening rules](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/lines.rs#L17). We checked the name table of each export using the [layout at this revision](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/env.rs#L361). A spelling by itself does not establish that a declaration was loaded. Adding `Eq.mp` increases the exporter’s count by one, adding the already present `Eq.mpr` leaves it unchanged, and we observe the resulting proof in each case.
 

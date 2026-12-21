@@ -128,6 +128,8 @@ Everything to the right of the last equals sign is a single letter. If somebody 
 
 We opened the report. Four other items. Two items that took an answer from native code. Axioms, none.
 
+One small qualification will matter when we come to [the evening prayer](15-a-readers-bench.md#a-difference-of-eighteen). The native counts in this chapter come from the `proved` kernel. Both kernels checked the proof. In the ordinary combined run only the last of the two supplied the figures.
+
 We had been asking the wrong question. The number two counts items, and the checker has had to handle natural numbers even to *state* this theorem. The [counting code](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/shown.rs#L217) looks at the target together with everything it rests on. It counts each item that used the extension once, however often it may have used it. One cannot work backwards from two to two arithmetical operations in David’s song.
 
 There is a pleasing converse in the Talmud. At the end of [a study of a bundled leaf](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/BundledLeaf.lean#L66) we are invited to reason from a local exemption to an exemption for a city. Someone supplies a rule for crossing that distance, provided we can establish that the areas agree. Can we always get across with just the local fact and the rule?

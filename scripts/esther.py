@@ -106,7 +106,8 @@ def trial(work, data, tools, bridge, label, before, after):
     run("export",dump,"lean.dump","-i","Quotations","-f","names")
     record["export_sha256"] = digest((d/"lean.dump").read_bytes())
     run("translate",translator,"run","lean.dump","out",tools/"translate/base",*names)
-    out = run("check", sys.executable,tools/"check.py",d,tools.parent.parent,*names)
+    checker = Path(__file__).resolve().with_name("check_parallel.py")
+    out = run("check", sys.executable,checker,d,tools.parent.parent,*names)
     ok = re.match(r"PASSED: (\d+) of (\d+) declarations; each kernel checked (\d+) items",
                   out.rstrip().splitlines()[-1])
     if not ok or ok[1]!=ok[2] or (d/"left-out.tsv").read_bytes().strip():

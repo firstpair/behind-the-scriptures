@@ -508,7 +508,38 @@ def check_kernel_times():
     check(readings == [[1,2,16.3,38.3,40.6],[2,4,9.5,25.7,27.8],[3,5,8.5,24.0,26.0]], "timing table")
 
 
+def check_parallel_replays():
+    data = read(root/"evidence/parallel-replays.json")
+    single = {s["theorem"]:s for s in read(root/"evidence/replays.json")}
+    check(all(n in data for n in single), "parallel replays cover the sample")
+    changed = set()
+    for n,d in data.items():
+        check(set(d["reports"]) == {"new","proved"}, n)
+        a,b = [d["reports"][k] for k in ("new","proved")]
+        check(all(a[k] == b[k] for k in ("listing_sha256", "axioms", "other_items")), n)
+        check(all(0 <= r["native_items"] <= r["other_items"]+1 <= d["items_per_kernel"]
+                  and r["native_items"] <= r["batch_native_items"] <= d["items_per_kernel"]
+                  for r in (a,b)), n)
+        if n in single:
+            check(all(single[n][k] == d[k] for k in ("translated","items_per_kernel"))
+                  and all(single[n][k] == b[k] for k in
+                          ("other_items","native_items","batch_native_items","axioms")), n)
+        if n.startswith("Talmud.") and a["native_items"] != b["native_items"]:
+            changed.add(n)
+    same = {n for n in data if n.startswith("Talmud.")} - changed
+    check(len(changed) == 8 and same == {"Talmud.InscribedStones.successful_copy",
+          "Talmud.BundledLeaf.restrict_conclusion","Talmud.FieldVegetables.same_years"}
+          and all(data[n]["reports"]["new"]["native_items"] == 0 for n in same),
+          "the three agreements at zero")
+    for n,table in [("Talmud.Shema.onTime_mono",[[3541,29,285],[4704,47,285]]),
+                    ("Bible.TwoSamuelMighty.according",[[1699,0,4],[2374,2,4]])]:
+        pair = data[n]["reports"]
+        check([[pair[k][a] for a in ("batch_native_items","native_items","other_items")]
+               for k in ("new","proved")] == table, n)
+
+
 def local():
+    check_parallel_replays()
     check_kernel_times()
     check_history()
     check_repairs()
@@ -721,6 +752,10 @@ def bible(repo):
               "four directory files in the public release")
         for label,proofs in read(root/"evidence/reader-proofs.json").items():
             batch = read(folder/"batches"/(label+".json"))
+            check(proofs["checked"] == batch["verdict"]
+                  and proofs["archive_sha256"] == batch["archive_sha256"]
+                  and proofs["parallel_kernels"] == batch["parallel_kernels"],
+                  label + " original archive, kernel times and verdict")
             check(all(batch[k]==proofs[k] for k in ("proof_repairs","citation_proofs","task_memory"))
                   and all(batch["repair_tools"][k]==v for k,v in proofs["scripts"].items()), label)
         report = read(root/"evidence/statement.json")
