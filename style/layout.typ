@@ -81,7 +81,7 @@
   block(above:0pt,below:17pt,sticky:true,{
     let i=query(selector(chapters).before(it.location())).len() - 1
     let label=if i==0 {[PROLOGUE]} else if it.body==[The last word] {[EPILOGUE]} else if it.body==[Sources and acknowledgements] {[SOURCES]} else if it.body==[Passage index] {[INDEX]} else {[CHAPTER #numstr(i)]}
-    if i>=1 and i<=27 {
+    if i>=1 and i<=28 {
       let part = parts.filter(p=>p.start<=i).last()
       eyebrow([#label   ·   #upper(part.title)])
     } else { eyebrow(label) }
@@ -134,13 +134,13 @@
     for (i,head) in query(chapters).enumerate() {
       if (i < parts.at(2).start) != (leaf==0) { continue }
       let start=parts.find(p=>p.start==i)
-      if start!=none or i==28 {
+      if start!=none or i==29 {
         block(above:if i==15 {3pt} else {21pt}, below:13pt,
           eyebrow(if start==none {[EPILOGUE AND REFERENCE]} else {[#start.number   ·   #upper(start.title)]}))
       }
       let loc=head.location()
       let num=counter(page).at(loc).first()
-      let idx=if i==0 or i>=28 {diamond()} else {text(font:sans,size:9pt,fill:muted,numstr(i))}
+      let idx=if i==0 or i>=29 {diamond()} else {text(font:sans,size:9pt,fill:muted,numstr(i))}
       block(width:100%, grid(columns:(26pt,1fr,25pt),align:(left+horizon,left+horizon,right+horizon),
         idx,link(loc,[#head.body #box(width:1fr,repeat(text(size:7pt,fill:rgb("b9ccc7"))[.  ]))]),link(loc,text(font:sans,size:9pt,fill:muted,str(num)))))
     }

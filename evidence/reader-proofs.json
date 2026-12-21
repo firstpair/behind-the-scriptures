@@ -458,7 +458,7 @@
     ],
     "citation_proofs": {
       "input_sha256": "92f5a31fe5dfcd6378e02f2db8e1648858d6955706e38bc01636ce4c4adad9dd",
-      "output_sha256": "8b9faf2b024c71e8005648682e6e2ae6b934114934f77be75e0ef61e6ef87805",
+      "output_sha256": "9ae357118c9dfe25cc4c6b2f6d71ac1e98058051538888157cbacbe8fa1247d2",
       "proofs": [
         {
           "name": "Bible.Citations.citationsNum.nat_eq",
@@ -466,8 +466,9 @@
           "entries": 292,
           "moving": 274,
           "before": "bd6b61107fc729f4860e0c088d5e6d6ad5af7d9e986377068d4f014f6d2bdebd",
-          "after": "f011c37c4f33d57faee79478dd7dfb514ff4c3218dae37e38d74b6f573bc5ebb",
-          "signature": "47753e5a69382e5dd818230ccd319ec3453227644fd46285c21e202d5417ddeb"
+          "after": "51321e48020e051052940f730783e78fff191e332e4147dcafcb0da19e8f251f",
+          "signature": "47753e5a69382e5dd818230ccd319ec3453227644fd46285c21e202d5417ddeb",
+          "intermediate": "f011c37c4f33d57faee79478dd7dfb514ff4c3218dae37e38d74b6f573bc5ebb"
         },
         {
           "name": "Bible.Citations.citationsGen.nat_eq",
@@ -528,7 +529,8 @@
     "task_memory": "6GiB",
     "scripts": {
       "volume_paths.py": "11df2cc8e57ac8c7543261cfbf85288d45a6a89d3d799103896b53151f8458c1",
-      "citation_paths.py": "b436f695f7d19408a165287141fd00bbbd596ff7b659a9a61f39795d91f4f3dd"
+      "citation_paths.py": "b436f695f7d19408a165287141fd00bbbd596ff7b659a9a61f39795d91f4f3dd",
+      "numbers_path.py": "84b0bb9bb2edff9486feabdd61b6f3707d25d596b672a45c7f5478cb88b957a2"
     }
   }
 }

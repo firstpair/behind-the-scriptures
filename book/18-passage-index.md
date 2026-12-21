@@ -15,10 +15,11 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Genesis 49:32, Hebrew | [Eight words with no direct parallel](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |
-| Leviticus 1:2 to 27:33 | [The longest line in a report we opened for the Psalms](14-the-clock.md#how-leviticus-got-into-the-psalms) |
+| Leviticus 1:2 to 27:33 | [The longest line in a report we opened for the Psalms](13c-stopwatch.md#how-leviticus-got-into-the-psalms) |
 | Leviticus, 544 quotations | [A longer proof fits in less room](14-the-clock.md#the-longer-proof) |
 | Numbers 11:5 | [A catalogue entry for a fish](08a-the-fish.md#the-fish-we-filed-under-a) |
 | Numbers 11:5 and Proverbs 30:20 | [Does eating settle it?](08d-naomi.md#what-the-woman-ate) |
+| Numbers 11:22 | [A question asked twice](14-the-clock.md#a-question-asked-twice) |
 | Numbers 13:6 and 1 Chronicles 5:14 | [Two entries for the printed name Huri](01-magog.md#two-names-a-few-thousand-lines-apart) |
 | Ruth 1:13 and Ezekiel 27:5, 7 | [What an anchor has to do with waiting](08d-naomi.md#the-thirty-second-word) |
 | Ruth 2–4 | [A proof moved to another name](08-the-moving-book.md#what-came-late-to-the-gate) |
@@ -81,6 +82,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Berakhot 3b:15 | [Two days or two hours?](09c-second-name.md#the-third-month) |
 | Chagigah 13b:2 | [Two lights](04-five-words.md#two-lights) and [their translation cost](09-the-import.md#the-expensive-flash) |
 | Chullin 6b:5 and 7a:4–9 | [What the city can learn from a leaf](06-the-second-reading.md#the-reward-of-one-letter) |
+| Chullin 17a:6 | [The four words on either side of Akiva](14-the-clock.md#a-question-asked-twice) |
 | Eruvin 19a:16–19 | [Seven names for Gehenna](08e-seven-more.md#a-reader-for-the-first-edition) |
 | Gittin 55b | [An attendant who shares a spelling](09e-the-turn.md#the-last-man-out) |
 | Horayot 10b:11 and Nazir 23a:17 | [Where Dinah enters the imports](09a-small-yoke.md#her) |
@@ -135,7 +137,7 @@ Begin with a disagreement. The right column points to a test you can make before
 | The same name gives two different files | [Recover the batch as well as the path](12-the-last-mile.md#a-module-lives-several-lives) |
 | A proof depends on an earlier Talmud | [Follow the imports from the Bible](09-the-import.md#which-talmud) |
 | A proof exhausts its allowance of steps | [Keep the conclusion and split the arithmetic](10-sixty.md#hold-the-sentences-still) |
-| Two processes die together | [Compare their inputs and the worker’s memory counter](14-the-clock.md#trying-to-get-there-first) |
+| Two processes die together | [Compare their inputs and the worker’s memory counter](13c-stopwatch.md#trying-to-get-there-first) |
 | A refusal names a theorem you never asked for | [Lay out the two copies of Job](14-the-clock.md#job-grows-a-second-flower) |
 | One kernel passes and the other runs out of room | [Count the tails of the list](14-the-clock.md#the-longer-proof) |
 | A proof survives a wrong word | [Try a wrong address as well](13b-esther.md#what-the-italian-says) |

@@ -89,10 +89,10 @@ async function check() {
       assert.equal(await page.locator("#attribution").getAttribute("data-decision"),"failed")
       await page.locator(".level1>.next a").click()
       await page.getByRole("heading",{name:"The second Joḥanan",exact:true}).waitFor()
-      const count = process.argv.includes("--live") || width===790 ? [8,15,18,26,28,31] : headings.map((_,i)=>i+1)
+      const count = process.argv.includes("--live") || width===790 ? [8,15,18,26,27,28,29,32] : headings.map((_,i)=>i+1)
       for (const n of count) {
         await visit(pages+"chapter-"+String(n).padStart(3,"0")+".html",n)
-        const expected = {8:".frogs",15:".crossings",18:"#attribution",26:".lions",28:"#the-pencil .exercise"}[n]
+        const expected = {8:".frogs",15:".crossings",18:"#attribution",26:".lions",29:"#the-pencil .exercise"}[n]
         if(expected) assert.equal(await page.locator(expected).count(),1,expected)
       }
       await page.locator(".level1 a").filter({hasText:"Two lists and two Calebs"}).click()

@@ -36,4 +36,4 @@ The offline tests cover navigation, text size, eight settings for the frogs, twe
 
 Open the print proof too. Inspect the title page, the two pages of contents, the Hebrew and proof symbols, chapter endings and the longest tables. Recheck the page immediately after the cover in each release format.
 
-For a First Pair build, `python3 scripts/check-editions.py dist` also verifies the reading order, the publication information, the executable script in all 32 files of the chapter reader, and the internal and external references in every format. The [publication instructions](FIRSTPAIR.md) cover the tests with the library’s HTML handler.
+For a First Pair build, `python3 scripts/check-editions.py dist` also verifies the reading order, the publication information, the executable script in all 33 files of the chapter reader, and the internal and external references in every format. The [publication instructions](FIRSTPAIR.md) cover the tests with the library’s HTML handler.

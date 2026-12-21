@@ -111,7 +111,7 @@ with ZipFile(base.with_suffix(".epub")) as epub:
     docs=[ET.fromstring(epub.read(name)) for name in sorted(epub.namelist())
           if re.fullmatch("EPUB/text/ch[0-9]+.xhtml",name)]
     assert ["".join(d.find(".//{*}h1").itertext()) for d in docs]==headings
-    assert sum(len(d.findall('.//{*}div[@class="edition-label"]')) for d in docs)==27
+    assert sum(len(d.findall('.//{*}div[@class="edition-label"]')) for d in docs)==len(chapters)-4
     assert not sources-Counter(n.get("href") for d in docs for n in d.findall(".//{*}a"))
     css=epub.read("EPUB/styles/stylesheet1.css").decode()
     assert "background-color: #fff" in css and "color: #000" in css

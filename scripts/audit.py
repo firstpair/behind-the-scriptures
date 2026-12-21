@@ -17,6 +17,8 @@ import volume_paths
 import martini
 import citation_copies
 import citation_paths
+import numbers_path
+import positions
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -207,7 +209,7 @@ def check_readers():
     records = read(root/"evidence/reader-proofs.json")
     check([r["batch"] for r in copies] == citation_copies.CASES and
           [(r["names"], r["bytes"]) for r in copies] ==
-          [(80,23253229),(81,23254497),(39394,300627126),(39395,300620952)], "four directories")
+          [(80,23253229),(81,23254497),(39394,300627126),(39395,300621252)], "four directories")
     check(copies[1]["single_addition"] == "directory" and not any(r["lost_names"] for r in copies[1:])
           and copies[2]["new_names"] == {"auxiliary":39233, "equation":40, "twin":40}
           and copies[3]["single_addition"] == "citations_psa-nat_eq-aux3629", "two differences of one")
@@ -218,8 +220,11 @@ def check_readers():
     for copy, (table,n,editions,chapters,lines,moving) in zip(copies[2:],totals,strict=True):
         record = records[copy["batch"]]
         check(record["task_memory"]=="6GiB" and record["targets"]==n, copy["batch"])
-        check(record["scripts"] == {name:digest(root/"scripts"/name) for name in
-              ("volume_paths.py","citation_paths.py")}, "reconstruction tools")
+        scripts = ["volume_paths.py","citation_paths.py"]
+        if n==27:
+            scripts.append("numbers_path.py")
+        check(record["scripts"] == {name:digest(root/"scripts"/name) for name in scripts},
+              "reconstruction tools")
         check(copy["leviticus_auxiliaries"] == 6286, "Leviticus helpers")
         changes = record["proof_repairs"]
         check((len(changes),sum(r["chapters"] for r in changes),
@@ -273,6 +278,33 @@ def check_readers():
                                 "Talmud-Catalog-abaye","rav_dimi","rav_avya","rav_yosef_b_chiyya"],
           "the sword, its addresses and seven people")
     print("Compared four quotation directories, 34 volume repairs and 2,312 pairs of cards.")
+
+
+def check_positions():
+    d = read(root/"evidence/positions.json")
+    check(d["name"] == numbers_path.NAME and d["card"]==97 and
+          d["task_gib"]==6 and d["step_limit"]==500000000, "Numbers question")
+    record = read(root/"evidence/reader-proofs.json")[d["batch"]]
+    target, = [r for r in record["citation_proofs"]["proofs"] if r["name"]==d["name"]]
+    check(target["after"]==numbers_path.AFTER and target["intermediate"]==numbers_path.BEFORE,
+          "card 97 in the maritime batch")
+    term = gzip.decompress((root/"evidence/numbers-term.txt.gz").read_bytes()).decode()
+    final = numbers_path.amended(term)
+    check(len(final.encode())-len(term.encode()) == 300, "word positions repair")
+    for name, candidate in {"num-bad":term, "fixed":final, **positions.controls(final)}.items():
+        trial = d["directory"][name]
+        check((trial["bytes"],trial["proof_sha256"]) ==
+              (len(candidate.encode()),hashlib.sha256(candidate.encode()).hexdigest()), name)
+        check(trial["accepted"]+trial["rejected"]==3540 and
+              trial["rejected"]==trial["code"]==int(name!="fixed"), name)
+        if name!="fixed":
+            check(trial["diagnostic"]=="BoundaryMismatch" and "one_list = 1" in trial["summary"],name)
+    before,mid,after=d["isolated"]
+    check(all(r["requested"]==10313 for r in (before,mid,after)) and
+          [r["omissions"] for r in (before,mid,after)]==[1,1,0] and
+          [r["diagnostic"] for r in (before,mid)]==["TypeMismatch","BoundaryMismatch"] and
+          after["items_per_kernel"]==16294, "two failures and the checked term for Numbers")
+    print("Rebuilt the Numbers proof and all three single omissions on card 97.")
 
 
 def check_reports(book, files, expected):
@@ -472,6 +504,7 @@ def local():
     check_citation_limits()
     check_leviticus()
     check_readers()
+    check_positions()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
@@ -592,6 +625,14 @@ def bible(repo):
     check(sword in quotes[26724] and "paragraph13.drop 33).take 7" in quotes[26726] and
           " ".join(json.loads(quotes[26722].split(" := ")[1]))=="חגור חרבך על ירך גבור הודך והדרך",
           "Hebrew words of Psalm 45")
+    directory = (repo/"Citations/Directory.lean").read_text().splitlines()
+    repeated = "shared_YishmaelAndAkivaOnTheRepeatedQuestion_words_8"
+    check("def citationsNum" in directory[1126] and repeated in directory[1126+97] and
+          "Chullin 17a:6" in directory[1126+97] and repeated in quotes[22128] and
+          " ".join(json.loads(quotes[22126].split(" := ")[1])[:4])=="הצאן ובקר ישחט להם" and
+          "words.drop 8).take 4" in quotes[22130], "card 97 and Numbers 11:22")
+    verse = (repo/"Canon/Books/BNum.lean").read_text().splitlines()[480].split('"')[1]
+    check(verse in (root/"book/14-the-clock.md").read_text(), "Douay quotation on the fish")
     english = (repo/"Canon/Books/BPsa.lean").read_text().splitlines()
     check("Gird thy sword upon thy thigh, O thou most mighty." in english[824] and
           "With thy comeliness and thy beauty set out, proceed prosperously, and reign." in english[825],
@@ -675,6 +716,14 @@ def shared(bible_repo, talmud_repo, imported):
     check(list(map(len,paragraph))==[31,40] and
           " ".join((paragraph[0]+paragraph[1])[64:71])=="חגור חרבך על ירך גבור הודך והדרך" and
           "words.drop 64).take 7" in sword and sword.count("if p = «")==7, "two starting places for the sword")
+    repeat = (imported/"VerifiedTalmud/YishmaelAndAkivaOnTheRepeatedQuestion.lean").read_text()
+    raw = json.loads(repeat.splitlines()[5].split(" := ")[1])
+    words = [re.sub("[^א-ת]","",w) for w in raw]
+    got = [i for i in range(len(words)) if words[i:i+4]=="הצאן ובקר ישחט להם".split()]
+    record = read(root/"evidence/positions.json")
+    check(got==record["positions"]==[8,16] and record["akiva"]==14 and words[14]=="עקיבא" and
+          got[0]+4<=14<got[1] and words[10]!=words[20] and words[11]==words[21]=="להם",
+          "the repeated question in Chullin")
     def imports(path):
         return set(re.findall(r"^import\s+(VerifiedTalmud\.[\w.]+)",path.read_text(),re.M))
     def path(m):

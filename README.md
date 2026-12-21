@@ -64,8 +64,9 @@ The subtitle states the authors’ claim of priority. The book identifies the ed
 23. [The proof behind the link](book/12-the-last-mile.md)
 24. [The dog goes on ahead](book/13-the-dog.md)
 25. [The two lions](book/13b-esther.md)
-26. [How much longer?](book/14-the-clock.md)
-27. [A reader at the bench](book/15-a-readers-bench.md)
+26. [How much longer?](book/13c-stopwatch.md)
+27. [A flower, a sword and a question](book/14-the-clock.md)
+28. [A reader at the bench](book/15-a-readers-bench.md)
 
 ### Epilogue and reference
 

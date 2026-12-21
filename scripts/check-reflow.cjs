@@ -47,7 +47,7 @@ async function check(page, filename, chapter) {
     const base = path.join(temp,"EPUB")
     const spine = fs.readdirSync(path.join(base,"text")).filter(n=>n.endsWith(".xhtml"))
     const chapters = spine.filter(n=>/^ch\d+\.xhtml$/.test(n))
-    assert.equal(chapters.length,31)
+    assert.equal(chapters.length,32)
     browser = await chromium.launch({executablePath:process.env.CHROME || undefined})
     const page = await browser.newPage()
     await page.context().setOffline(true)

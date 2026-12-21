@@ -18,7 +18,7 @@ end
 function Header(h)
   if h.level ~= 1 then return end
   index = index + 1
-  if index < 1 or index > 27 then return end
+  if index < 1 or index > 28 then return end
   local part = parts[1]
   for _, p in ipairs(parts) do
     if p.start <= index then part = p end

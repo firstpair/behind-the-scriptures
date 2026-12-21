@@ -276,8 +276,8 @@
     {
       "batch": "supplement-Editions.he.BZep",
       "archive_sha256": null,
-      "sha256": "1c6e2e0f44caaa76aa8262fe446e6246dd0282b531b3236d77bd8087e4ad9175",
-      "bytes": 300620952,
+      "sha256": "52287238e83d42d4e1f109360b55d0e2a3f06a306c09936607ab8de6a3f1500d",
+      "bytes": 300621252,
       "names": 39395,
       "names_sha256": "1298801aa9647aa043d6e73506ce9937fde8d31a2444e40d1acce09f893f0c91",
       "new_names": {
@@ -393,7 +393,7 @@
         },
         "citations_num-nat_eq": {
           "signature": "47753e5a69382e5dd818230ccd319ec3453227644fd46285c21e202d5417ddeb",
-          "after": "f011c37c4f33d57faee79478dd7dfb514ff4c3218dae37e38d74b6f573bc5ebb",
+          "after": "51321e48020e051052940f730783e78fff191e332e4147dcafcb0da19e8f251f",
           "entries": 292,
           "stationary": [
             4,

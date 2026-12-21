@@ -1,0 +1,96 @@
+{
+  "name": "Bible.Citations.citationsNum.nat_eq",
+  "batch": "supplement-Editions.he.BZep",
+  "card": 97,
+  "verse": "Num.11.22",
+  "positions": [
+    8,
+    16
+  ],
+  "akiva": 14,
+  "task_gib": 6,
+  "step_limit": 500000000,
+  "checker": {
+    "kernel_build": "src-1cdaee743c7e0d3e0b822a8d11d51727b2d718601d1ad90746df933e35073cc1.bid-fb9803c7dafa9f0dc1279a613d8147e3e11eca01",
+    "version": "0.0.0"
+  },
+  "directory": {
+    "num-bad": {
+      "source_sha256": "00030a7d606e15802f9629b4ea28dbbe633f7f0c08814c7a60b3f4f33a56501c",
+      "proof_sha256": "f011c37c4f33d57faee79478dd7dfb514ff4c3218dae37e38d74b6f573bc5ebb",
+      "bytes": 3270903,
+      "code": 1,
+      "accepted": 3539,
+      "rejected": 1,
+      "diagnostic": "BoundaryMismatch",
+      "summary": "on the face `one_list = 1`"
+    },
+    "length": {
+      "source_sha256": "3998470f7300d9d6f6555e6caa7a1e10494e4d45cef9b707629a42bfbb205af7",
+      "proof_sha256": "5a1e590200be4b36b7f4ec8631bf8a0a7906deaaa276e76e7a2ef542decf9541",
+      "bytes": 3271187,
+      "code": 1,
+      "accepted": 3539,
+      "rejected": 1,
+      "diagnostic": "BoundaryMismatch",
+      "summary": "on the face `one_list = 1`"
+    },
+    "first": {
+      "source_sha256": "1b485b0713cfae7e383eb41e660f081d8e24c943d2acef6c3d1c91d3f189a06b",
+      "proof_sha256": "82b3ee5006e2ca54a6da0af71d58c0c87159ed7ff9e0742bbf5ac73841cdf673",
+      "bytes": 3271079,
+      "code": 1,
+      "accepted": 3539,
+      "rejected": 1,
+      "diagnostic": "BoundaryMismatch",
+      "summary": "on the face `one_list = 1`"
+    },
+    "last": {
+      "source_sha256": "cc5f73ebc02a33e24456990d167bd82801b5c6f006820b8a36854b6018c513fa",
+      "proof_sha256": "320faa72c7228b6b3288aef9301d68fbe6f329d91bb388c594cf41faac616d97",
+      "bytes": 3271043,
+      "code": 1,
+      "accepted": 3539,
+      "rejected": 1,
+      "diagnostic": "BoundaryMismatch",
+      "summary": "on the face `one_list = 1`"
+    },
+    "fixed": {
+      "source_sha256": "293201019aec153b7478297350ca6d421485cf1556460055e0ed1ced3cef19c8",
+      "proof_sha256": "51321e48020e051052940f730783e78fff191e332e4147dcafcb0da19e8f251f",
+      "bytes": 3271203,
+      "code": 0,
+      "accepted": 3540,
+      "rejected": 0
+    }
+  },
+  "isolated": [
+    {
+      "label": "original",
+      "requested": 10313,
+      "retained": 10312,
+      "omissions": 1,
+      "diagnostic": "TypeMismatch"
+    },
+    {
+      "label": "list",
+      "requested": 10313,
+      "retained": 10312,
+      "omissions": 1,
+      "diagnostic": "BoundaryMismatch"
+    },
+    {
+      "label": "list and positions",
+      "requested": 10313,
+      "retained": 10313,
+      "omissions": 0,
+      "items_per_kernel": 16294,
+      "report_bytes": 116660291,
+      "report_sha256": "8dc11013ad377611620612acb6d4d83a8fa70a5a966d287211dc13bf8a75e035",
+      "report_ending": [
+        "\"ml.Citations.Directory.citations_num-nat_eq\" : \"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.List\" {0} \"ml.Citations.Index.Citation\") \"ml.Citations.Directory.citations_num\" \"ml.Citations.Directory.citations_num-nat\"",
+        "-- it rests on 13698 other items; items that took an answer from native code: 10325; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\""
+      ]
+    }
+  ]
+}

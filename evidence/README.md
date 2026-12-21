@@ -257,6 +257,24 @@ The [recount](../scripts/citation_copies.py) reads the reconstructed proofs dire
 
 Check the starting positions against the [pinned Talmud file](https://github.com/firstpair/verifiedtalmud/blob/448b26fac52a38d5c1605f9d49daa2af772ae5df/VerifiedTalmud/WeaponsInTheMessianicAge.lean). The section of the proof that identifies the words starts 64 words into the concatenation of paragraphs 12 and 13. The quotation names paragraph 13 alone. Adding the length of paragraph 12 to its offset gives 31 + 33 = 64.
 
+## The repeated question
+
+[Card 97](../book/14-the-clock.md#a-question-asked-twice) belongs to the maritime export of the Numbers list. There are two levels of evidence in [the record](positions.json).
+
+* Under `isolated` are three fresh `check.py` runs with the sole requested name `Bible.Citations.citationsNum.nat_eq`. Each starts from 10,313 declarations. The original translator’s proof and the first attempt to reconstruct the list each lose that declaration. The third run, with the comparison of positions in place, keeps every declaration and reaches both kernels.
+* Under `directory` are the front-end experiments on the isolated `Citations.Directory` module. They use `antt report`, one job, a shared experimental cache, a limit of 6 GiB per task and 500,000,000 steps. The counts 3,539 and 3,540 refer only to that module. The same final module was checked with a fresh cache in the third run above.
+
+The [saved term](numbers-term.txt.gz) is the first reconstruction, which produces `BoundaryMismatch` at the second endpoint. The [repair](../scripts/numbers_path.py) is specific to the symbols in that export. It moves the length and both ends of the list along the existing `hits-nat_eq` proof. For each use it changes the target expression and the expression giving its path. The generated proof’s dependency list gains references to `hits-nat` and `hits-nat_eq`. Neither is a new declaration. The [three controls](../scripts/positions.py) undo one pair of edits at a time. Run `python3 scripts/audit.py` to rebuild all four terms and compare their digests with the records.
+
+To reconstruct from the complete maritime drafts, use the list script first. Supply its output to the second command. Each output directory must be new.
+
+```sh
+python3 scripts/citation_paths.py /path/to/original/out/draft lists
+python3 scripts/numbers_path.py lists positions
+```
+
+The second output is the final directory draft. The separate volume repairs are still needed. The book’s release checks use all the declarations of the complete batches with their requested targets and the original per-task limits.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.
