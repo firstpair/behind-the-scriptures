@@ -228,3 +228,54 @@ In the first row, how did we get two pieces of work adding up to nearly 55 secon
 We had allowed the machine more processors as we went. These are single trials. We can say that on this occasion we nearly halved the last 49 seconds. It would be a mistake to halve the 194. We had done absolutely nothing to the first 145.
 
 The two little numbers in dispute still occupied two places in a list. Each examiner checked 16,294 items. All 116,671,199 bytes of the second examiner’s report came back the same.
+
+## The same page three times
+
+When the time came to sit the two examiners down at the last two parcels, we gave each of them two workers for the first and three for the second. We could see the two clocks start together. We had a long wait between the two answers.
+
+| Names | Items checked by each | `new` | `proved` with printing |
+| ---: | ---: | ---: | ---: |
+| 80 | 168,228 | 3 min 7 s | 17 min 53 s |
+| 27 | 171,107 | 2 min 55 s | 18 min 33 s |
+
+What was the second examiner doing while we waited?
+
+[Look at three results](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Maritime.lean#L148-L193) in the maritime index. Suppose we are reading a passage about a voyage. A quotation takes us to a discussion in the Talmud. Can we find a proof at this address in this edition which uses the very same Talmud declaration as the check on the Hebrew words?
+
+The first result answers for Italian, Latin and Russian. The second goes through all six editions. Three times it can hand the question straight to the first. The third takes an excerpt from a maritime passage, proves that the address belongs to the passage and hands the question about the quotation to the second.
+
+The third proof has four lines after `by`. Here is what we got back when we asked to see the three statements with their supporting material.
+
+| Starting point | Bytes printed | Bytes left over |
+| --- | ---: | ---: |
+| A translation | 2,035,710,869 | 1,053 |
+| Any edition | 2,035,717,590 | 7,774 |
+| An excerpt | 2,035,722,300 | 12,484 |
+
+To get the last column, imagine cutting up the three reports with scissors. Keep each printed line intact. Whenever you can find three identical strips, one in each pile, take them out. If an identical line occurs twice in one pile and only once in each of the others, leave the spare copy in place.
+
+We could make [290,164 sets of three](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/three-reports.json). We had taken 2,035,709,816 bytes out of each pile.
+
+Four strips were left in the first pile. The last two were the sentence we had asked for and the examiner’s reckoning. The other two came from over forty thousand lines further back. They gave us [a little dictionary](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Alignment.lean#L14-L23). Take a member of the group of three translations and give it its name in the larger company of editions. Latin goes to Latin, Italian to Italian, Russian to Russian.
+
+Why is the dictionary missing from the other two listings? The first statement has to say which edition belongs to a translation. The other two have an edition to begin with.
+
+Our scissors tell us how often a line was printed. They cannot tell us how often the checker did the arithmetic behind it.
+
+## The last receipt
+
+The [clock on the final Bible](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/bible-clock.json) began at 18:51 on 20 December 2026, Greenwich time. The second selection started twenty-two minutes later, while the first was still at work. By a little after half past eight that evening we had receipts for all 17,374 names we would once have thought sufficient.
+
+At 03:09 the next morning we reached 19,118. We had 107 names to go. How long for the last hundred and seven?
+
+Two hours and five minutes. We had already done a good deal of work on them before those minutes began. At 04:51 we had the eighty. At 05:14 we had the twenty-seven. From the earlier of the two starts to the last receipt we had spent ten hours and twenty-three minutes. The clock excludes the long succession of earlier Bibles.
+
+In the two parcels we changed thirty-four proofs about volumes and fourteen about lists, counting a repair twice where we made it in both places. Every change was to a helper the translator had supplied. We kept every statement and every proof we had asked it to translate by name.
+
+| Register | Batches | Named results | Omitted |
+| --- | ---: | ---: | ---: |
+| Bible | 259 | 19,225 | 0 |
+| Talmud | 2,104 | 108,090 | 0 |
+| Both | 2,363 | 127,315 | 0 |
+
+What would it take for a reader to sign just one of those receipts?

@@ -1,0 +1,1321 @@
+{
+  "snapshot": "56f80f11d901674e55538594695637db2ef06aa7",
+  "main": {
+    "start_utc": "2026-12-20T18:51:10.372572Z",
+    "last_poll_utc": "2026-12-20T20:36:24.534511Z",
+    "targets_at_poll": 17374,
+    "outstanding_at_poll": [],
+    "receipts": {
+      "arguments-Bible.BaptismQuestion": {
+        "verified_utc": "2026-12-20T18:51:37.237662Z",
+        "archive_sha256": "258b41bce083eee61ad3db8916530ded9f92bb4f44210069c9f5970aeffca97c",
+        "targets": 57
+      },
+      "arguments-Bible.Advent": {
+        "verified_utc": "2026-12-20T18:51:37.445089Z",
+        "archive_sha256": "a68c2a201b90209521c1e74e1f42110b0dddf0f24087702adacd152e2948881e",
+        "targets": 91
+      },
+      "arguments-Bible.Covenant": {
+        "verified_utc": "2026-12-20T18:51:39.036154Z",
+        "archive_sha256": "a8465fddcdb8e56166bdf76443e8eadb668d1ff92a22990dca067e65986d7b0e",
+        "targets": 109
+      },
+      "arguments-Bible.Camp": {
+        "verified_utc": "2026-12-20T18:51:44.253683Z",
+        "archive_sha256": "4851675fe2ebec8b9f993cbbf4a764b1369816f2e7fa5aba818963550c944841",
+        "targets": 130
+      },
+      "arguments-Bible.FirstJohn": {
+        "verified_utc": "2026-12-20T18:52:00.195019Z",
+        "archive_sha256": "bdc8f8e60d0ba46023e242d15379654cb14c70552b4c842da15045ead85db045",
+        "targets": 116
+      },
+      "arguments-Bible.GospelReadings": {
+        "verified_utc": "2026-12-20T18:52:01.643317Z",
+        "archive_sha256": "7d57d7217723bf1547fd54117b5fc944b93fa51d9d0101f115b1ad8077675a03",
+        "targets": 99
+      },
+      "arguments-Bible.Inquiry": {
+        "verified_utc": "2026-12-20T18:52:11.425458Z",
+        "archive_sha256": "453f8ac2e5da976d7363594bb0095deab498be6ed63a47331fa7092691849a5f",
+        "targets": 99
+      },
+      "arguments-Bible.Jonah": {
+        "verified_utc": "2026-12-20T18:52:25.540448Z",
+        "archive_sha256": "e1b355c43a65b0bbe84865273e1cfedfb1dec2d57fc32da085c60d4bf834716e",
+        "targets": 74
+      },
+      "arguments-Bible.KingsWaters": {
+        "verified_utc": "2026-12-20T18:52:29.658785Z",
+        "archive_sha256": "eb323cf2c4e42262c416be683d316f2b2f8187dd1da0351d133780568b66bfca",
+        "targets": 114
+      },
+      "arguments-Bible.NeighborsAndElders": {
+        "verified_utc": "2026-12-20T18:52:47.198772Z",
+        "archive_sha256": "1561520039e8e1ae7fcf7a63a976a172d6a63f9a93915c8355979bf60a632abf",
+        "targets": 76
+      },
+      "arguments-Bible.OfferingChoices": {
+        "verified_utc": "2026-12-20T18:52:48.277524Z",
+        "archive_sha256": "f69a5e8d8802d8d157e0ebed234c7749ada73b73aef0aca9827961ef3e043a36",
+        "targets": 69
+      },
+      "arguments-Bible.PsalmSeas": {
+        "verified_utc": "2026-12-20T18:53:08.675626Z",
+        "archive_sha256": "ddf2a6bea5ac380bfe81fc40feab47259465c9e8dbe1b5a7ab825aebb069c820",
+        "targets": 95
+      },
+      "arguments-Bible.Restitution": {
+        "verified_utc": "2026-12-20T18:53:12.678784Z",
+        "archive_sha256": "22b2abcbe219e570bb6f57069e9bf8ed0c32cd4a5371ef45cac367d8c4a32354",
+        "targets": 110
+      },
+      "arguments-Bible.LostAndFound": {
+        "verified_utc": "2026-12-20T18:53:30.221518Z",
+        "archive_sha256": "9647ab407e81e53482c6f0b1555d8cbc54ae7b3bcee7c83aaa59331cb5eda4f0",
+        "targets": 82
+      },
+      "arguments-Bible.SeparationAndPriesthood": {
+        "verified_utc": "2026-12-20T18:53:30.590188Z",
+        "archive_sha256": "672220b4f04c74de7a9ed5a48e6617cdc4f798a5f0cfb22010b96d05b9fa8043",
+        "targets": 123
+      },
+      "arguments-Bible.Unwitting": {
+        "verified_utc": "2026-12-20T18:53:36.087485Z",
+        "archive_sha256": "dfd0b9e5e342256d86499cc56d51aeb18e1fc51e77e1fd23e18d5d619f019837",
+        "targets": 87
+      },
+      "arguments-Bible.JudgesAgreements": {
+        "verified_utc": "2026-12-20T19:02:38.314978Z",
+        "archive_sha256": "0214ec1b2498206faff5dcfffe12d4f4ba24d2be98cc784e74ad8065c8644e7d",
+        "targets": 154
+      },
+      "arguments-Bible.NumAgreements": {
+        "verified_utc": "2026-12-20T19:02:39.866962Z",
+        "archive_sha256": "19baec3300b5bab3d4b28a6acc8de47df4e805284b34e9a3058ccd31ec52b28b",
+        "targets": 151
+      },
+      "arguments-Bible.HolinessAgreements": {
+        "verified_utc": "2026-12-20T19:02:54.212954Z",
+        "archive_sha256": "35640f2ea2c3676f33e6712628adbe3fd300b1767da27ec1181b860895435084",
+        "targets": 124
+      },
+      "arguments-Bible.ActsCouncil": {
+        "verified_utc": "2026-12-20T19:03:03.612809Z",
+        "archive_sha256": "58abc1fda370b3dad08dccfa9a1a590ddcc669751a43979456ff2a0677976b9c",
+        "targets": 48
+      },
+      "arguments-Bible.ActsFestus": {
+        "verified_utc": "2026-12-20T19:03:05.288997Z",
+        "archive_sha256": "41eb5e73212d87d66d5901f7f57103012441739b566f082fed88b462a32e3737",
+        "targets": 43
+      },
+      "arguments-Bible.ActsLetter": {
+        "verified_utc": "2026-12-20T19:03:12.428493Z",
+        "archive_sha256": "19e5c1075c9ebc042fcf8986422b0b9d03553f9ddfba57164b95754c2ee4eb71",
+        "targets": 61
+      },
+      "arguments-Bible.AmosVisions": {
+        "verified_utc": "2026-12-20T19:03:20.589994Z",
+        "archive_sha256": "55bdc91905827a24242ad527afdb68eda0e8674d0dc5d7ab300e7f6ae2c887a2",
+        "targets": 71
+      },
+      "arguments-Bible.ActsPrison": {
+        "verified_utc": "2026-12-20T19:03:28.560808Z",
+        "archive_sha256": "289a7e832d208d639521c123ea20b6f32f3717c9975220f6af0d926459363311",
+        "targets": 57
+      },
+      "arguments-Bible.ApocalypseLocusts": {
+        "verified_utc": "2026-12-20T19:03:32.243809Z",
+        "archive_sha256": "7de67fc4cae535697c4f2d50b2f77887d9169c3a246a6a98f71458e0b0ad3e02",
+        "targets": 75
+      },
+      "arguments-Bible.BaruchExile": {
+        "verified_utc": "2026-12-20T19:03:40.111924Z",
+        "archive_sha256": "2f98f2bd7d9c6021cc732b3f1e67533867d7721c3d74cb267e55c1087aa68735",
+        "targets": 113
+      },
+      "arguments-Bible.ChronicleParallels": {
+        "verified_utc": "2026-12-20T19:03:45.341393Z",
+        "archive_sha256": "1caea06eefcd14361f88d309622ee5321033e0cad9123014a775423118d7b240",
+        "targets": 80
+      },
+      "arguments-Bible.DeuteronomyReview": {
+        "verified_utc": "2026-12-20T19:03:58.536494Z",
+        "archive_sha256": "f9956361f4ef9bea2a248ad3c69f101311ba7a2487ead54d11eb5a65187f2333",
+        "targets": 71
+      },
+      "arguments-Bible.EstherCourt": {
+        "verified_utc": "2026-12-20T19:04:04.306098Z",
+        "archive_sha256": "c60d1ffb9fc144fc914f6052863f0c0f8a3dee2076d290b259ee82ee28339b14",
+        "targets": 86
+      },
+      "arguments-Bible.DanielCourt": {
+        "verified_utc": "2026-12-20T19:04:13.944007Z",
+        "archive_sha256": "4c9014dbac9de5b157040fa407c34ec9b6c0950edbdae306137dce1bbdf7ff0c",
+        "targets": 111
+      },
+      "arguments-Bible.ExodusBuilding": {
+        "verified_utc": "2026-12-20T19:04:25.014461Z",
+        "archive_sha256": "b311772d5d61f30007d838fa587a334fbaa29d0889c03346eb02961ce9b42b0c",
+        "targets": 147
+      },
+      "arguments-Bible.EzekielPortions": {
+        "verified_utc": "2026-12-20T19:04:54.383386Z",
+        "archive_sha256": "9973fed2ab53ffbb5e07f56b8d07f83b3022fbcf36ae9213980d920b8a8d17c8",
+        "targets": 146
+      },
+      "arguments-Bible.ExodusCovenantAgreements": {
+        "verified_utc": "2026-12-20T19:05:04.756735Z",
+        "archive_sha256": "9d6b189c0b501765e002b436ffd06a48ae96468b3a4b69f7d7f0336397650645",
+        "targets": 150
+      },
+      "arguments-Bible.ExodusLawAgreements": {
+        "verified_utc": "2026-12-20T19:05:06.568402Z",
+        "archive_sha256": "4bebc23e321f33258977e01c522cee14fe9b8e7cd2ccb7e9a468ae0479050443",
+        "targets": 137
+      },
+      "arguments-Bible.BoothsAndDedication": {
+        "verified_utc": "2026-12-20T19:05:25.278028Z",
+        "archive_sha256": "6e24d819921bbc71b3f4dcf818381f5af97c5b3b4b3f7cd6f913fb414fdcd4ed",
+        "targets": 51
+      },
+      "arguments-Bible.ApocalypseCity": {
+        "verified_utc": "2026-12-20T19:05:41.894243Z",
+        "archive_sha256": "08a929df0a68c20a5014299ffd07d3060b37335bcc7288674a8db39798ae12e0",
+        "targets": 46
+      },
+      "arguments-Bible.ActsMalta": {
+        "verified_utc": "2026-12-20T19:05:42.325472Z",
+        "archive_sha256": "b5cb36b65f694e871b53bb3281e695c2865b467b75aa612518720c522f20096d",
+        "targets": 64
+      },
+      "arguments-Bible.ExodusAgreements": {
+        "verified_utc": "2026-12-20T19:05:46.253836Z",
+        "archive_sha256": "b1a18944a0dc1907765a93fd37ad9d24311aa542bac02ab4d3f0ff69e2c2bbce",
+        "targets": 56
+      },
+      "arguments-Bible.ApocalypseTribes": {
+        "verified_utc": "2026-12-20T19:05:52.874564Z",
+        "archive_sha256": "4cf5ce6db4a23ce55b0fa774e9b83cd2e830ae5531a381752c62ec5b005c304d",
+        "targets": 45
+      },
+      "arguments-Bible.AtonementAgreements": {
+        "verified_utc": "2026-12-20T19:05:54.670410Z",
+        "archive_sha256": "97cc0d05bbe3cff775f84fcba863c2ca15e6594e4c625874e20d6158968ce8ff",
+        "targets": 139
+      },
+      "arguments-Bible.BeyondJordan": {
+        "verified_utc": "2026-12-20T19:06:05.282439Z",
+        "archive_sha256": "590c9a119ee34d4e40727bf6e2c7d70b7109978641f9872736ca795639f2c169",
+        "targets": 53
+      },
+      "arguments-Bible.CampAndSanctuary": {
+        "verified_utc": "2026-12-20T19:06:06.537740Z",
+        "archive_sha256": "0a3a1f83df65ff4ec03c289abb000dbd38e681546c537a7a49d35240ebc66b55",
+        "targets": 55
+      },
+      "arguments-Bible.DeuWaters": {
+        "verified_utc": "2026-12-20T19:06:50.680669Z",
+        "archive_sha256": "2faf53c32be613e818133b5eb2135e69bad7ce8fbd8b817d02bf89e765d098d5",
+        "targets": 78
+      },
+      "arguments-Bible.CrossingsOfIsrael": {
+        "verified_utc": "2026-12-20T19:06:59.868098Z",
+        "archive_sha256": "e7894f4e7450a6bdb43f6b1bcd53a07176b1ea21c68acc7e16548e9af624fa7e",
+        "targets": 55
+      },
+      "arguments-Bible.CoastAgreements": {
+        "verified_utc": "2026-12-20T19:07:00.307778Z",
+        "archive_sha256": "8d96b60a1d3a6b53e47145afa5e3deda829823ae499e369b2064082d3f758744",
+        "targets": 84
+      },
+      "arguments-Bible.EzekielChobar": {
+        "verified_utc": "2026-12-20T19:07:52.834544Z",
+        "archive_sha256": "1d448ca03450cfe3b09bf91a601d49d358b8e37cc628a3ed0498be6f4eecb373",
+        "targets": 125
+      },
+      "arguments-Bible.DoveAgreements": {
+        "verified_utc": "2026-12-20T19:08:05.979821Z",
+        "archive_sha256": "b287ec5af4ef18d70a6245fad6dbf61b85ce0343936f622c47b9f3eeab6639c1",
+        "targets": 152
+      },
+      "arguments-Bible.FirstAndSecondPassover": {
+        "verified_utc": "2026-12-20T19:08:32.823533Z",
+        "archive_sha256": "560f45ee29c73cfec01fd27051ce517dadc4baf950ac74ade586161aacc99d1f",
+        "targets": 53
+      },
+      "arguments-Bible.EzraReturn": {
+        "verified_utc": "2026-12-20T19:08:33.921847Z",
+        "archive_sha256": "b3c3e953c694544bbd2589f6bdfc551ce7412e07e3c3db1c4463ac9b790dfb37",
+        "targets": 74
+      },
+      "arguments-Bible.ExodusEgyptAgreements": {
+        "verified_utc": "2026-12-20T19:08:39.584157Z",
+        "archive_sha256": "6340881a96f6af7e33c1f9a77540afd94233e6012113820372c848e73ccb5e27",
+        "targets": 150
+      },
+      "arguments-Bible.FirstCorinthChange": {
+        "verified_utc": "2026-12-20T19:08:50.185665Z",
+        "archive_sha256": "a1c1abe3c91f2656e93984e6122c3216eca767d12d498fbcb39e27c04a6ecd80",
+        "targets": 40
+      },
+      "arguments-Bible.FirstCorinthOrder": {
+        "verified_utc": "2026-12-20T19:09:05.658174Z",
+        "archive_sha256": "20f172e4eea222101397a6e8b6369fd91498262b1166e9906ebd804a319cfc14",
+        "targets": 68
+      },
+      "arguments-Bible.FirstCorinthFarewell": {
+        "verified_utc": "2026-12-20T19:09:10.255980Z",
+        "archive_sha256": "c9e36b19978ffcebdfdef60640989f13ebb3a3ce76d561fe113d3db2482c678c",
+        "targets": 54
+      },
+      "arguments-Bible.FirstCorinthTable": {
+        "verified_utc": "2026-12-20T19:09:24.806261Z",
+        "archive_sha256": "60763bc48e1919bb49e57cb707757251e0590e1a28f4349efb3c868f5c5af282",
+        "targets": 88
+      },
+      "arguments-Bible.FormsOfAddress": {
+        "verified_utc": "2026-12-20T19:09:29.059953Z",
+        "archive_sha256": "9967e597bc75d5cbccb512c9e30cca40086b62eee38cecb806c4d5340e7c2772",
+        "targets": 103
+      },
+      "arguments-Bible.GenesisHeadwaters": {
+        "verified_utc": "2026-12-20T19:09:41.454530Z",
+        "archive_sha256": "22ce573fe030c8493d971bd12144ae80b7b1bcc1aa498e6641956eaf57740a24",
+        "targets": 49
+      },
+      "arguments-Bible.GenesisEgypt": {
+        "verified_utc": "2026-12-20T19:09:42.636594Z",
+        "archive_sha256": "2b50c6f7c75a6d950ae931deb714770a14d71653f9def609339af7e683eff0fb",
+        "targets": 148
+      },
+      "arguments-Bible.GenesisReturn": {
+        "verified_utc": "2026-12-20T19:10:00.578586Z",
+        "archive_sha256": "89404437215f41e8ba03a28d7ec9b22d9a4e93a1b2ad3d25bed599cc2d032d75",
+        "targets": 64
+      },
+      "arguments-Bible.HarbourRoutes": {
+        "verified_utc": "2026-12-20T19:10:01.633067Z",
+        "archive_sha256": "544e9028c10869eadd32bf2229cb88412155e139c48ce62a8b923bed60f7bd20",
+        "targets": 121
+      },
+      "arguments-Bible.GenesisPatriarchsAgreements": {
+        "verified_utc": "2026-12-20T19:10:42.640512Z",
+        "archive_sha256": "c47f9780c6e9d5af32472d0fbe47b712d6217e3f61384e4a32ff40b9e0f5bfba",
+        "targets": 144
+      },
+      "arguments-Bible.HebrewsPriesthood": {
+        "verified_utc": "2026-12-20T19:10:42.826684Z",
+        "archive_sha256": "c92d8e576bc02526f1ec52c410ed623852f4b3f587fcac168e0e7fa8e908d1ce",
+        "targets": 58
+      },
+      "arguments-Bible.Households": {
+        "verified_utc": "2026-12-20T19:11:08.633562Z",
+        "archive_sha256": "1256beae0b811ea9671ffbeabfc4d4a0f66b922dbdeedae2fdf4871c5a3e5019",
+        "targets": 150
+      },
+      "arguments-Bible.HorebAgreements": {
+        "verified_utc": "2026-12-20T19:11:08.753023Z",
+        "archive_sha256": "27e16b30e3a19527de6cdabfdb1ecdabf465b40924f9f33c8cbafb980e197743",
+        "targets": 128
+      },
+      "arguments-Bible.IsaiahGlory": {
+        "verified_utc": "2026-12-20T19:11:50.171459Z",
+        "archive_sha256": "efdbcd8873feb1346e6311f78bd0210d3c045fcd254529dddf890872799160c4",
+        "targets": 114
+      },
+      "arguments-Bible.HoseaAgreements": {
+        "verified_utc": "2026-12-20T19:11:56.731814Z",
+        "archive_sha256": "1a9bbb40e01a0d5c5c86260711cdbc8d42e003bf93bd95de281bc38ba76f2a97",
+        "targets": 154
+      },
+      "arguments-Bible.IsaiahRemnant": {
+        "verified_utc": "2026-12-20T19:12:11.487530Z",
+        "archive_sha256": "2c6948a6dbb54244c08014e3e360caa3bd096b9527615a7fad42c7625a04392b",
+        "targets": 127
+      },
+      "arguments-Bible.IsaiahAgreements": {
+        "verified_utc": "2026-12-20T19:12:13.276093Z",
+        "archive_sha256": "42aab7ad79d2aa6e256d0e16a5adfb28807535db0eb3053e1b44c5800e379511",
+        "targets": 141
+      },
+      "arguments-Bible.IsaiahVision": {
+        "verified_utc": "2026-12-20T19:12:25.611690Z",
+        "archive_sha256": "9141ba14131334fd647532877d84dc06196e545b594eb77f4bba72627f132eea",
+        "targets": 132
+      },
+      "arguments-Bible.JeremiahCall": {
+        "verified_utc": "2026-12-20T19:12:42.031402Z",
+        "archive_sha256": "1afdb296d08aafce4e8b1e09afb586cbbdc5b27cec6ef685741227866151b4e7",
+        "targets": 142
+      },
+      "arguments-Bible.JeremiahGate": {
+        "verified_utc": "2026-12-20T19:12:46.811291Z",
+        "archive_sha256": "701f0e5b2da82b1d229cb566fa8eb24e1dc02c62a23f50268e7076a0dac6dac2",
+        "targets": 150
+      },
+      "arguments-Bible.JeremiahYoke": {
+        "verified_utc": "2026-12-20T19:13:06.880762Z",
+        "archive_sha256": "fb10cbce13735eadfccb1728cac2b660782939cecf81a0b633c1e4cc0c7c69bd",
+        "targets": 143
+      },
+      "arguments-Bible.JobReplies": {
+        "verified_utc": "2026-12-20T19:13:20.643353Z",
+        "archive_sha256": "ed94fa70a65a73dc52d14983fcf728db073efdeee6c3086cc802b86751258e7d",
+        "targets": 144
+      },
+      "arguments-Bible.JeremiahTalmudAgreements": {
+        "verified_utc": "2026-12-20T19:13:31.212678Z",
+        "archive_sha256": "286166462b691e4a182c29c44e1f06d69af521a53745cc40870e1d3f63d84368",
+        "targets": 124
+      },
+      "arguments-Bible.JohnBasin": {
+        "verified_utc": "2026-12-20T19:13:37.276020Z",
+        "archive_sha256": "550cc6d7b70cfd605636440882037ec1e19944955b5c827abd8bcdeea7a85c98",
+        "targets": 59
+      },
+      "arguments-Bible.JobTalmudAgreements": {
+        "verified_utc": "2026-12-20T19:13:49.867735Z",
+        "archive_sha256": "cc2bb99388d212a36e1546032fe8340c2a837fb3d8a9f4cda7f79c8826c8e093",
+        "targets": 140
+      },
+      "arguments-Bible.JohnPavement": {
+        "verified_utc": "2026-12-20T19:14:05.132876Z",
+        "archive_sha256": "d247c9cc33de0fa6ef1d3e55abafe398d2bdf48df941359037a9b7849b04767c",
+        "targets": 57
+      },
+      "arguments-Bible.JohnSiloe": {
+        "verified_utc": "2026-12-20T19:14:11.274349Z",
+        "archive_sha256": "428aa3f1a93c3f92fea33c5a18e717120019a5428ee903ac63b90ab19d5492d6",
+        "targets": 74
+      },
+      "arguments-Bible.JohnDeparture": {
+        "verified_utc": "2026-12-20T19:14:20.055170Z",
+        "archive_sha256": "0137b33465d9856634af895ced9ab28719ce904f394c33451b366877ec031d5d",
+        "targets": 74
+      },
+      "arguments-Bible.JoshuaBorders": {
+        "verified_utc": "2026-12-20T19:15:02.659533Z",
+        "archive_sha256": "72a5db0effdd556a65d94505a47986ca1cc7c9fe04a8d62864844fe4438e4623",
+        "targets": 145
+      },
+      "arguments-Bible.JohnWitnessAgreements": {
+        "verified_utc": "2026-12-20T19:15:15.092421Z",
+        "archive_sha256": "5a32cbc2580ad99776ec17c26a5207aa04f2c28a154d2826779894dc49b8de58",
+        "targets": 97
+      },
+      "arguments-Bible.JudithVictory": {
+        "verified_utc": "2026-12-20T19:15:29.286335Z",
+        "archive_sha256": "a710ab34fe1cf30d9f47e81aea481f8f851fb7e31270a7680ed3f8c29a767780",
+        "targets": 94
+      },
+      "arguments-Bible.JudgesCycles": {
+        "verified_utc": "2026-12-20T19:15:36.549359Z",
+        "archive_sha256": "97aeaf1b745c29672b99042e767fdd51be2ea81484ed211cefc50c8570a396a7",
+        "targets": 152
+      },
+      "arguments-Bible.LetterReadings": {
+        "verified_utc": "2026-12-20T19:15:42.794527Z",
+        "archive_sha256": "fb5c668c126ea46ab4b8f77f280165e25894c63b622bff0c6a7a308179aaefe0",
+        "targets": 89
+      },
+      "arguments-Bible.LukeJordan": {
+        "verified_utc": "2026-12-20T19:16:01.719882Z",
+        "archive_sha256": "313f9028485e8017e96ac10635e7863eec2afaaef5e0f097f16305486ffd620c",
+        "targets": 65
+      },
+      "arguments-Bible.LukeQuestions": {
+        "verified_utc": "2026-12-20T19:16:10.541408Z",
+        "archive_sha256": "528f866caab0c750474f054d0fea8fd8f784c9ba1b274f99300da3072056f334",
+        "targets": 78
+      },
+      "arguments-Bible.LukeSupper": {
+        "verified_utc": "2026-12-20T19:16:32.455721Z",
+        "archive_sha256": "78c8367c4d69c69fc3a815da9b0d2271751bc398ef24eed6f8e2313c4155e67a",
+        "targets": 134
+      },
+      "arguments-Bible.MalachiNames": {
+        "verified_utc": "2026-12-20T19:16:35.304386Z",
+        "archive_sha256": "1964485d7918a86cbf98964480dd3fd6fdb85576c4e7a19d30ef3b59a5e6e6fd",
+        "targets": 42
+      },
+      "arguments-Bible.MachabeesOpening": {
+        "verified_utc": "2026-12-20T19:16:55.914754Z",
+        "archive_sha256": "2054d9b87f42e21a6d1636a97e0f3b268b4c66a2098b5c1a3965d2f226c8fd52",
+        "targets": 159
+      },
+      "arguments-Bible.MarkDesert": {
+        "verified_utc": "2026-12-20T19:17:09.034282Z",
+        "archive_sha256": "411bce39152ff929d372b85bf4731421c01d2a94935916f338a6cb1e17464596",
+        "targets": 76
+      },
+      "arguments-Bible.MarkRoad": {
+        "verified_utc": "2026-12-20T19:17:20.251966Z",
+        "archive_sha256": "69efe705e0a5bd4e565535a42e4d239c1f59c6adc931cbf50ce95c1c02703336",
+        "targets": 94
+      },
+      "arguments-Bible.MatthewJordan": {
+        "verified_utc": "2026-12-20T19:17:35.814063Z",
+        "archive_sha256": "3605c8e1693c4b765570aa8578f724675c726dbbecb934e57c36a2985043ef92",
+        "targets": 107
+      },
+      "arguments-Bible.Modin": {
+        "verified_utc": "2026-12-20T19:17:45.183702Z",
+        "archive_sha256": "f3a68d6ee94c79e06831bac45c7a8634e63b7c7f23eb837122d9e3098aa7eb80",
+        "targets": 40
+      },
+      "arguments-Bible.MatthewSigns": {
+        "verified_utc": "2026-12-20T19:17:48.351724Z",
+        "archive_sha256": "44df098768292702060f863e759aa650be4b9c77bb6701996ce49769800aec56",
+        "targets": 104
+      },
+      "arguments-Bible.NamedMonths": {
+        "verified_utc": "2026-12-20T19:18:13.435680Z",
+        "archive_sha256": "a253bd4d57343ebb3b311aaade39029bb3414d2ff097b9efb879c1a3f49b5fbc",
+        "targets": 43
+      },
+      "arguments-Bible.NationsAndSanctuary": {
+        "verified_utc": "2026-12-20T19:18:36.622751Z",
+        "archive_sha256": "c2e2bdeaeb0f2d401076c7eb60cf213959ce242783352b931883106fb518e9b6",
+        "targets": 117
+      },
+      "arguments-Bible.NileAgreements": {
+        "verified_utc": "2026-12-20T19:19:15.258979Z",
+        "archive_sha256": "ab3773669a8a2253a7a112b9dac0fbd2adb51f3c0f7b59ac3b68c9497eb3e71d",
+        "targets": 132
+      },
+      "arguments-Bible.OneChroniclesCourses": {
+        "verified_utc": "2026-12-20T19:19:48.709167Z",
+        "archive_sha256": "6589534e99e7daa9d50846f6b920063bb2d69a2013991c51a5d9374b061c9cd3",
+        "targets": 136
+      },
+      "arguments-Bible.OneKingsAhab": {
+        "verified_utc": "2026-12-20T19:20:04.513601Z",
+        "archive_sha256": "3e2fe42f66008159f5d7df2eb91d178adcc282ec54926ad52a3d7b5823346637",
+        "targets": 132
+      },
+      "arguments-Bible.OneKingsThrone": {
+        "verified_utc": "2026-12-20T19:20:12.362783Z",
+        "archive_sha256": "6fe882a3b0000c95db4222824c4dfa3cc72ebd04d35064b40def0c1bc2c3f442",
+        "targets": 137
+      },
+      "arguments-Bible.OneSamuelKingdom": {
+        "verified_utc": "2026-12-20T19:20:30.175844Z",
+        "archive_sha256": "ff5ef2c99ad63f6a0cfbbc24aeb7be37957a29c3157a9765165937b248e7b8b5",
+        "targets": 132
+      },
+      "arguments-Bible.ProverbsContrasts": {
+        "verified_utc": "2026-12-20T19:20:48.443693Z",
+        "archive_sha256": "c4144c41dc82a956c900a1515a398edf7128146b346b72db38c79abf4747abff",
+        "targets": 138
+      },
+      "arguments-Bible.PriestlyPortions": {
+        "verified_utc": "2026-12-20T19:20:51.677557Z",
+        "archive_sha256": "c206a21aa8a472cb7fc0ac1407cc6e3eb4380ce3ecae6e8b02fae1f2303fac47",
+        "targets": 50
+      },
+      "arguments-Bible.PrayersAndKings": {
+        "verified_utc": "2026-12-20T19:20:52.678977Z",
+        "archive_sha256": "0cb36002045149bb85ef9592e1afd86083824403e21c0e4d31db265b41856a7d",
+        "targets": 32
+      },
+      "arguments-Bible.PaulJourneys": {
+        "verified_utc": "2026-12-20T19:21:10.715271Z",
+        "archive_sha256": "67d7c581cc687891ed7224a39d007a6ca050688bd5d7e9d729ff2ef4b885a7de",
+        "targets": 157
+      },
+      "arguments-Bible.ProverbsRulersAndFriends": {
+        "verified_utc": "2026-12-20T19:21:30.029647Z",
+        "archive_sha256": "164c4d1d1fe431a6802a729f6ea133a5493b3192953eb3198a10f594818f6f01",
+        "targets": 156
+      },
+      "arguments-Bible.PsalmsPraise": {
+        "verified_utc": "2026-12-20T19:21:41.070681Z",
+        "archive_sha256": "843dc76ea5e4c0fd0d24018978633b9ca0def944bc6cb9cd44a5f684bd74af75",
+        "targets": 158
+      },
+      "arguments-Bible.PsalmsKingdom": {
+        "verified_utc": "2026-12-20T19:21:42.028713Z",
+        "archive_sha256": "23885043987c9ec4cb0fb0b4884a625215c663e8da7b44bff155658bdd51aebb",
+        "targets": 141
+      },
+      "arguments-Bible.PsalmsWaiting": {
+        "verified_utc": "2026-12-20T19:21:49.912003Z",
+        "archive_sha256": "7f852a9b29bcbc6bab2747c72edea15429aa893803509ba5b63cd18e7b316e29",
+        "targets": 124
+      },
+      "arguments-Bible.PeaceAgreements": {
+        "verified_utc": "2026-12-20T19:21:52.041032Z",
+        "archive_sha256": "021b5930129d43d4fe7d8f9750d97f505e3331d20f7229c2cdec9f90adfabd3c",
+        "targets": 132
+      },
+      "arguments-Bible.RiversOfJudges": {
+        "verified_utc": "2026-12-20T19:22:11.863485Z",
+        "archive_sha256": "3bb50218ffe1925e8fea436951233012ba87eef788fba1aa187e90c1f5a86d76",
+        "targets": 35
+      },
+      "arguments-Bible.RomansBaptism": {
+        "verified_utc": "2026-12-20T19:22:17.987588Z",
+        "archive_sha256": "212e5e28b791059af69b19a918893b64ada357fc7714968d7ac82e01626b1e6d",
+        "targets": 54
+      },
+      "arguments-Bible.ProverbsInstructionAgreements": {
+        "verified_utc": "2026-12-20T19:22:27.074081Z",
+        "archive_sha256": "042e4bbb3c197e52f2e8119067833eea67d606d89d9fad6f434c483dfcc67be8",
+        "targets": 123
+      },
+      "arguments-Bible.RecordsAndPrayers": {
+        "verified_utc": "2026-12-20T19:22:29.104076Z",
+        "archive_sha256": "86fa93f1dee5348aa15297852a17e8b8d198178b235cf273b3b28edf752e9430",
+        "targets": 41
+      },
+      "arguments-Bible.RedemptionAgreements": {
+        "verified_utc": "2026-12-20T19:22:35.520214Z",
+        "archive_sha256": "934ed220ad7a00506df2876c80a900092340740bb79bd20323670b3f39d1abdd",
+        "targets": 124
+      },
+      "arguments-Bible.RefugeAgreements": {
+        "verified_utc": "2026-12-20T19:22:38.664750Z",
+        "archive_sha256": "4289822ed263a6f7032e3cb28b4566cda59a06dd85ae9268e88c7356d39a1af7",
+        "targets": 109
+      },
+      "arguments-Bible.RomansLaw": {
+        "verified_utc": "2026-12-20T19:22:40.442617Z",
+        "archive_sha256": "e5b74971f061c56ecca2091e5e7feee113a7f64be890ded3e12fbbb0c3bfa8f4",
+        "targets": 64
+      },
+      "arguments-Bible.RomansReconciliation": {
+        "verified_utc": "2026-12-20T19:22:42.971851Z",
+        "archive_sha256": "d637aeefcd1c5449575b62039e72b0d784b7fcf830fbbbff57e77fe0c15a9d85",
+        "targets": 54
+      },
+      "arguments-Bible.SecondCorinthLight": {
+        "verified_utc": "2026-12-20T19:23:01.249253Z",
+        "archive_sha256": "9f95d290e129fa02073596c3b3f411ec28985f6e5e1e4fb2437da9d0fbb1171a",
+        "targets": 61
+      },
+      "arguments-Bible.SamuelWaters": {
+        "verified_utc": "2026-12-20T19:23:02.500928Z",
+        "archive_sha256": "5cb943d63fdbec76def38d215168ef431e9fd4886f31650c38523cd1e00a0c61",
+        "targets": 82
+      },
+      "arguments-Bible.SignAndSanctuary": {
+        "verified_utc": "2026-12-20T19:23:10.551871Z",
+        "archive_sha256": "0dfb893b2af3b9bf82ed22c272b4fde4ea4cc9921b6a1e10268013cc2c294902",
+        "targets": 32
+      },
+      "arguments-Bible.SirachAncestors": {
+        "verified_utc": "2026-12-20T19:23:22.603146Z",
+        "archive_sha256": "36e2a87c4292f66949e9b4302cf54fbb833f176cac79f7007b90e2c3c678bbcf",
+        "targets": 160
+      },
+      "arguments-Bible.SecondCorinthVeil": {
+        "verified_utc": "2026-12-20T19:23:26.861616Z",
+        "archive_sha256": "fd9583df2c0c2f7bd26fc81092eee580ea891345e1799ea3cb59ee1d81b6ae9d",
+        "targets": 125
+      },
+      "arguments-Bible.SirachNeighbours": {
+        "verified_utc": "2026-12-20T19:23:31.422371Z",
+        "archive_sha256": "46584ba3b69f7a962fee0566dccd45f4aa56dd162c4bbb4f02da4aa8723a559d",
+        "targets": 151
+      },
+      "arguments-Bible.SongRefrains": {
+        "verified_utc": "2026-12-20T19:23:32.640100Z",
+        "archive_sha256": "c901bfab02e758363359bfa060c531f1243eee2cbceecc695f48e863d0e62bd2",
+        "targets": 90
+      },
+      "arguments-Bible.RomansAgreements": {
+        "verified_utc": "2026-12-20T19:23:49.059462Z",
+        "archive_sha256": "074e3ed86e36a85c2e20474aa58cce5b26df212904051b2490bb4b8e59a703a5",
+        "targets": 106
+      },
+      "arguments-Bible.TempleSea": {
+        "verified_utc": "2026-12-20T19:24:12.145390Z",
+        "archive_sha256": "af38d786e612a0adf50fd5dfa179fa0f3dccce2026ed4500d699a2442cc55e39",
+        "targets": 97
+      },
+      "arguments-Bible.SacredFood": {
+        "verified_utc": "2026-12-20T19:24:17.868335Z",
+        "archive_sha256": "64f417b4bd3064daf1c9929489b42cd365453e47eb173ea545ec5e4832ed1840",
+        "targets": 94
+      },
+      "arguments-Bible.Wilderness": {
+        "verified_utc": "2026-12-20T19:24:46.921701Z",
+        "archive_sha256": "c8cc9321cd800d02d0cf03483fd8184b6e3c437cdf3d44b1b648c8a974808103",
+        "targets": 103
+      },
+      "arguments-Bible.SupportsInTheCourt": {
+        "verified_utc": "2026-12-20T19:24:58.540700Z",
+        "archive_sha256": "4ed4f26193f43401acc2d69afb11692fd2b0d059c736fae8259e3898f7c5445c",
+        "targets": 27
+      },
+      "arguments-Bible.TwoSamuelHebron": {
+        "verified_utc": "2026-12-20T19:25:17.948758Z",
+        "archive_sha256": "8e8a0120b4bcf6e358e4da1106f512c6c4654fcec628cc2c0ca5616df4bfe1b2",
+        "targets": 146
+      },
+      "arguments-Bible.TwoChroniclesOzias": {
+        "verified_utc": "2026-12-20T19:25:39.820395Z",
+        "archive_sha256": "ad40d2e5fe5434e4fb4bae2b8d3c34ca870140a6b0b92d83359dc37f9555c307",
+        "targets": 153
+      },
+      "arguments-Bible.StormAgreements": {
+        "verified_utc": "2026-12-20T19:25:44.865804Z",
+        "archive_sha256": "76523da1cfb25d1d149cab35d588a9edaedee7c266a27052d89c94546485819e",
+        "targets": 63
+      },
+      "arguments-Bible.TwoKingsJehu": {
+        "verified_utc": "2026-12-20T19:25:46.347656Z",
+        "archive_sha256": "458c045493d764eb57f916261ba11c6be6c518aae340906e3d553a6e9416f7e9",
+        "targets": 131
+      },
+      "arguments-Bible.TobiasReturn": {
+        "verified_utc": "2026-12-20T19:25:47.027592Z",
+        "archive_sha256": "0cde34f6e7f4867efa3a21c2d9679f5652549133adceb4afd9354739192d12f0",
+        "targets": 130
+      },
+      "arguments-Bible.Zephaniah": {
+        "verified_utc": "2026-12-20T19:25:50.121328Z",
+        "archive_sha256": "6d410d8da1222471c83c6cc8bcca95368fe75b78d483eade882278d5b2ba42c0",
+        "targets": 57
+      },
+      "arguments-Bible.WisdomVoyage": {
+        "verified_utc": "2026-12-20T19:26:00.011781Z",
+        "archive_sha256": "6549cc26d0ba1110302ce39a066f3b2f697747212e3a9cb6e2df9249daea3af0",
+        "targets": 74
+      },
+      "arguments-Bible.ZechariahWaters": {
+        "verified_utc": "2026-12-20T19:26:12.790654Z",
+        "archive_sha256": "08928c0510f1574d8f9c5d0a87dbce50b28b60bf4b98e99468a386b4097f9cef",
+        "targets": 34
+      },
+      "indexes-Canon.Books.B2Th": {
+        "verified_utc": "2026-12-20T19:26:32.316477Z",
+        "archive_sha256": "f4269844807d78942097ca8015f5bee45ee29d8d799296bc50a60b4bda295000",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BCol": {
+        "verified_utc": "2026-12-20T19:26:40.577124Z",
+        "archive_sha256": "8a497de4fb529f55cd637b4371da5b7666bb5c865dbc5cac2a3c01e42e65dae6",
+        "targets": 12
+      },
+      "indexes-Canon.Books.B2Co": {
+        "verified_utc": "2026-12-20T19:26:48.438875Z",
+        "archive_sha256": "d55b4c02c6bcbf2de105f3f0915ebea28b2fb3494b23f93b3722681910ccbf46",
+        "targets": 12
+      },
+      "indexes-Canon.Books.B1Ma": {
+        "verified_utc": "2026-12-20T19:26:52.278286Z",
+        "archive_sha256": "502626b6cc28298750f280ac3d41b183fb1ad41ea2f714b2e0cde2b3e5215034",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BHag": {
+        "verified_utc": "2026-12-20T19:26:57.895934Z",
+        "archive_sha256": "e4bec57d7955f5578aed0dd62678a0f5c6758030f1fdc858e4c5dbc8694f7a80",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BExo": {
+        "verified_utc": "2026-12-20T19:27:11.786748Z",
+        "archive_sha256": "46910aec48812131936ed97cb07fa2b5eb4ea843f2ed18bfcb59572f2e068603",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BJdt": {
+        "verified_utc": "2026-12-20T19:27:18.435709Z",
+        "archive_sha256": "484b54c9606b2d1e86945eaf9bd567c93a6ff7815614db0584bcf3e6225b49b9",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BJos": {
+        "verified_utc": "2026-12-20T19:27:32.785956Z",
+        "archive_sha256": "ecb79bd71a3191b7bf12a887ef260d082baa3d31e36d157637c12189834dd7a6",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BRom": {
+        "verified_utc": "2026-12-20T19:27:38.853967Z",
+        "archive_sha256": "61ced5b2b135ab12710bf421fb011e71d2d7b38d62d9b41a3a1d2a241cc0cdf1",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BOba": {
+        "verified_utc": "2026-12-20T19:27:44.253893Z",
+        "archive_sha256": "10bc0c0ff7ae87f5cb99ab9e63a8c9b3fc74aff4d39e6eb3fd88725a72aec9bf",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BMat": {
+        "verified_utc": "2026-12-20T19:27:52.599369Z",
+        "archive_sha256": "79083147297205dc02920e7d5730f08d201093cd84b1319d835487704c73026b",
+        "targets": 12
+      },
+      "indexes-Register.Books.B1Ti": {
+        "verified_utc": "2026-12-20T19:29:41.188750Z",
+        "archive_sha256": "650e09f8515ae99041fb048ea5e1cc12030adbd337275e810a376df02d6bf8fc",
+        "targets": 12
+      },
+      "indexes-Register.Books.BBar": {
+        "verified_utc": "2026-12-20T19:30:44.992752Z",
+        "archive_sha256": "9cc0f1f1e4ab8e6a8f0d5694e1f3bbe3ee42c0c1af4cf31cb1bcf08bf7b09a4a",
+        "targets": 12
+      },
+      "indexes-Register.Books.B2Co": {
+        "verified_utc": "2026-12-20T19:30:47.793580Z",
+        "archive_sha256": "444a81df0ff95b60c930ea09b9ea7ea23c4e7b5a61f9da9f5e0316e6774577ba",
+        "targets": 12
+      },
+      "indexes-Register.Books.BGal": {
+        "verified_utc": "2026-12-20T19:32:10.305247Z",
+        "archive_sha256": "4b4d2aaa9055b3ad7250600d6db5656a8f2a438d5ddf0bbe75e76c20a697cda9",
+        "targets": 12
+      },
+      "indexes-Register.Books.B1Ma": {
+        "verified_utc": "2026-12-20T19:32:57.642583Z",
+        "archive_sha256": "0b51cca925098a7a9ce195f95e91b4640a74155783a6675643e98ee83f97307e",
+        "targets": 12
+      },
+      "indexes-Register.Books.BJdt": {
+        "verified_utc": "2026-12-20T19:33:47.256965Z",
+        "archive_sha256": "b5f4620fa4509180859c4680b3f89348d59c97e3122a43311bedadde46c4e9a8",
+        "targets": 12
+      },
+      "indexes-Register.Books.B2Sa": {
+        "verified_utc": "2026-12-20T19:34:12.893117Z",
+        "archive_sha256": "92163320bc586b71ca8cf9dd66251f609af256d3f05c625637d5dd3d07b5e677",
+        "targets": 12
+      },
+      "indexes-Register.Books.BTit": {
+        "verified_utc": "2026-12-20T19:34:28.632153Z",
+        "archive_sha256": "c7ac9b1b10277f87f3cef42420751fd0ab5cd00f8d27b2f23fd33eb01b8ea57e",
+        "targets": 12
+      },
+      "indexes-Canon.Lexical": {
+        "verified_utc": "2026-12-20T19:35:11.931224Z",
+        "archive_sha256": "876516e0039a6aaaefb9dd6d0e18181a09af7a3a4ce8ae63c7ad24fcee2d3a9e",
+        "targets": 14
+      },
+      "indexes-Register.Books.BZep": {
+        "verified_utc": "2026-12-20T19:36:32.377836Z",
+        "archive_sha256": "ce33cef1cea799f558b3927ec7be9889cf6e7fa982d6883210e69d30d029b74b",
+        "targets": 12
+      },
+      "indexes-Register.Books.BPro": {
+        "verified_utc": "2026-12-20T19:40:09.927396Z",
+        "archive_sha256": "7374f8437464b04cb416703295a88b6f89565a52fd0a85d831826cf465963ac4",
+        "targets": 12
+      },
+      "indexes-Register.Index": {
+        "verified_utc": "2026-12-20T19:42:10.559338Z",
+        "archive_sha256": "769e052f3705531f02150180d02d65ced1af4330f4bfc367dc6e97dd3417b3ad",
+        "targets": 27
+      },
+      "indexes-Register.Books.BNum": {
+        "verified_utc": "2026-12-20T19:45:37.856180Z",
+        "archive_sha256": "ab20a2af826173d4491bd3ccba3e962b810e98f9481ffefc17da74b82e77fc0f",
+        "targets": 10
+      },
+      "quotations-Quotations": {
+        "verified_utc": "2026-12-20T20:09:17.955122Z",
+        "archive_sha256": "c28d95ce36e44ddd44db63b0340edcc73aad85d4050ed43b0f058537436aa0bf",
+        "targets": 3472
+      },
+      "indexes-Canon.Library": {
+        "verified_utc": "2026-12-20T20:19:53.074101Z",
+        "archive_sha256": "a938858d54dd14b494267dc9aba7b70f32f12fd6ff0c0f00f90296a9789d1fcf",
+        "targets": 12
+      },
+      "indexes-Canon.Books.BWis": {
+        "verified_utc": "2026-12-20T20:36:19.752611Z",
+        "archive_sha256": "a4a96fc247ff7a8c5935f53bf31fbacf30513eef3f75e00d5b95c17d3350acda",
+        "targets": 48
+      }
+    }
+  },
+  "extra": {
+    "start_utc": "2026-12-20T19:13:22.985799Z",
+    "last_poll_utc": "2026-12-21T03:57:55.799788Z",
+    "targets_at_poll": 1744,
+    "outstanding_at_poll": [
+      "supplement-Editions.he.BZep",
+      "supplement-Variants.Books.BZep"
+    ],
+    "receipts": {
+      "supplement-Concordance.Names.A": {
+        "verified_utc": "2026-12-20T19:19:54.643808Z",
+        "archive_sha256": "5fb0504624b217d034b12d2b9f1d0025b5e80dcfcd1ba7bcb14b6bc84f2d2c3b",
+        "targets": 34
+      },
+      "supplement-Concordance.Names.G": {
+        "verified_utc": "2026-12-20T19:20:55.175922Z",
+        "archive_sha256": "afe8db90dd7e382df981504b99b1844de45a0d2f3499cd0eea6705bb41e8b66f",
+        "targets": 26
+      },
+      "supplement-Concordance.Names.M": {
+        "verified_utc": "2026-12-20T19:21:34.910092Z",
+        "archive_sha256": "830c4bcc631d2e1b79681ede77b744317033c17b9162b4b3b76ada228af068be",
+        "targets": 24
+      },
+      "supplement-Concordance.Names.S": {
+        "verified_utc": "2026-12-20T19:22:28.236651Z",
+        "archive_sha256": "d753f4eda852edad650975a43f74f928f9a09128764da68f2a6977cf78c415bf",
+        "targets": 19
+      },
+      "supplement-Editions.el.B2Co": {
+        "verified_utc": "2026-12-20T19:25:46.324659Z",
+        "archive_sha256": "1027214d5cabf0d0434c1f21160681407c193b532f8a1c1aed040499f9e5200d",
+        "targets": 12
+      },
+      "supplement-Editions.he.B1Sa": {
+        "verified_utc": "2026-12-20T19:29:24.702758Z",
+        "archive_sha256": "30bd2744656486619a50d1c3f7933ac6e5b49e550d6f411323a69b8c54842fde",
+        "targets": 12
+      },
+      "supplement-Editions.el.BAct": {
+        "verified_utc": "2026-12-20T19:31:29.378991Z",
+        "archive_sha256": "56ebed00af535970d8a819f940deb3f7cab602fa924a360f2cf5f6c9bc1a436a",
+        "targets": 12
+      },
+      "supplement-Editions.he.BDeu": {
+        "verified_utc": "2026-12-20T19:32:53.428507Z",
+        "archive_sha256": "28eb4fbf474fac4d20966eb2c1b2059eb0b5d724c83b4d25bf7f1a8b1d1128e2",
+        "targets": 12
+      },
+      "supplement-Editions.he.BGen": {
+        "verified_utc": "2026-12-20T19:36:24.672549Z",
+        "archive_sha256": "a47f0cd6042a0fc1d2f4dcc84f017de718c5434df14178f5fe4c9f6eefd0a29e",
+        "targets": 12
+      },
+      "supplement-Editions.he.BJer": {
+        "verified_utc": "2026-12-20T19:39:40.948090Z",
+        "archive_sha256": "1b88917fbff853f572e156c6e776c9ef35942776fa18002b378f4a23dfcea643",
+        "targets": 12
+      },
+      "supplement-Variants.Acts": {
+        "verified_utc": "2026-12-20T19:40:29.337337Z",
+        "archive_sha256": "670c18f05e4630060098f912656f802cfbceaf418d21a8d5b8b848ea6cc7c7d1",
+        "targets": 65
+      },
+      "supplement-Editions.el.BJhn": {
+        "verified_utc": "2026-12-20T19:41:08.468358Z",
+        "archive_sha256": "f1bfb1273305ce8531feca6f98bced8d0087cc293b4b4c67148d0beba985f370",
+        "targets": 12
+      },
+      "supplement-Editions.el.BPhp": {
+        "verified_utc": "2026-12-20T19:42:48.288278Z",
+        "archive_sha256": "411bcc4760bf1e30c88d453dd11a249e9124e2c5bc47a5cd547df58c49b82d9c",
+        "targets": 12
+      },
+      "supplement-Editions.he.BLev": {
+        "verified_utc": "2026-12-20T19:43:20.757528Z",
+        "archive_sha256": "3290b6da997cc9ac959560941317e30d6fec068a066188ef98c06c00b4970116",
+        "targets": 12
+      },
+      "supplement-Editions.he.BOba": {
+        "verified_utc": "2026-12-20T19:44:11.666017Z",
+        "archive_sha256": "9878055e2ebc6ce0226fdfb05f66bfcad37be285856c3eef7510e021f6f210ff",
+        "targets": 12
+      },
+      "supplement-Versions.el.B1Jn": {
+        "verified_utc": "2026-12-20T19:44:29.205654Z",
+        "archive_sha256": "210bcc65c54f81795b7a21009d876e5b71ab8749aeed03e0cd61657efbfcd5be",
+        "targets": 18
+      },
+      "supplement-Versions.el.B2Pe": {
+        "verified_utc": "2026-12-20T19:45:39.943331Z",
+        "archive_sha256": "e0065deb07dc5ad99f04fd00e411e204ac77cf5b5db9eec9275640bfeae9aef8",
+        "targets": 18
+      },
+      "supplement-Versions.el.BEph": {
+        "verified_utc": "2026-12-20T19:46:11.031482Z",
+        "archive_sha256": "f58d4f33eba895e340a199481c5a54e84d9680124fbe9aaea8cf6bb958dd3d2c",
+        "targets": 18
+      },
+      "supplement-Versions.he.B2Ki": {
+        "verified_utc": "2026-12-20T19:49:16.614154Z",
+        "archive_sha256": "0733a4849f5e79a368a060decbe7fae7f756a2dfc1c46f268db77da4874fe02f",
+        "targets": 18
+      },
+      "supplement-Versions.he.BEst": {
+        "verified_utc": "2026-12-20T19:51:21.190980Z",
+        "archive_sha256": "0e10851966b0f6fe133d4ebc302d115c4959deb057adb04d1b509c297f8b24e4",
+        "targets": 18
+      },
+      "supplement-Versions.he.BJol": {
+        "verified_utc": "2026-12-20T19:52:31.907555Z",
+        "archive_sha256": "8d840764f0dad3e7508da3e13490bc88b423372b45f0eedbc5a8364f64965742",
+        "targets": 18
+      },
+      "supplement-Versions.he.BHag": {
+        "verified_utc": "2026-12-20T19:52:32.552539Z",
+        "archive_sha256": "93805742cfb83af753c4e1b7612c6d880ab98dd952b2f59741b6869c040a2e53",
+        "targets": 18
+      },
+      "supplement-Versions.it.B1Co": {
+        "verified_utc": "2026-12-20T19:59:32.050891Z",
+        "archive_sha256": "2c6fa0fcec8b250c7e8e8d97b39316aba005d234b437f679a3e78372a4f65991",
+        "targets": 18
+      },
+      "supplement-Versions.it.B1Th": {
+        "verified_utc": "2026-12-20T19:59:53.839561Z",
+        "archive_sha256": "025a2f50a467d41ac20f9fd33f8a189a78603bf73d5bd172fc74f79ac96aae35",
+        "targets": 18
+      },
+      "supplement-Versions.it.B2Ma": {
+        "verified_utc": "2026-12-20T20:00:28.173646Z",
+        "archive_sha256": "7ea49c2b5fa61ef8ce98e976cc5e6a3e91e1bdca6b8e9b412ed4391d9c8b63b7",
+        "targets": 18
+      },
+      "supplement-Versions.it.BAct": {
+        "verified_utc": "2026-12-20T20:04:51.957999Z",
+        "archive_sha256": "511c9a3b93f047d514c52d650e320c4187bb2732a18eb7aefa6cbf3040cd6e45",
+        "targets": 18
+      },
+      "supplement-Versions.it.BEcc": {
+        "verified_utc": "2026-12-20T20:06:47.379652Z",
+        "archive_sha256": "4cddddd6e0a459749ebbd4b47ddf3562a94c6dac47ee7ab255ddf7c3dce89911",
+        "targets": 18
+      },
+      "supplement-Versions.it.BGal": {
+        "verified_utc": "2026-12-20T20:08:10.642135Z",
+        "archive_sha256": "aff00caf75c0ce083a5af5b7b59d19b936920c1abf9bad75b9f1fb91d143eca7",
+        "targets": 18
+      },
+      "supplement-Versions.it.BJob": {
+        "verified_utc": "2026-12-20T20:11:25.184179Z",
+        "archive_sha256": "2b5749631deaf0166a0f3e9e931890d7cda13f6109f2ab2c06c290f719622272",
+        "targets": 18
+      },
+      "supplement-Versions.it.BIsa": {
+        "verified_utc": "2026-12-20T20:11:38.218558Z",
+        "archive_sha256": "d571b0c501a10f0a561cea748e5b4499fd936af77106e1007648e716fdd701fd",
+        "targets": 18
+      },
+      "supplement-Versions.it.BLev": {
+        "verified_utc": "2026-12-20T20:16:58.057918Z",
+        "archive_sha256": "ecf0ca940680caf5a6af70daf4fdf37732ff1d0fae7e3ecfc4091046dd85a3e5",
+        "targets": 18
+      },
+      "supplement-Versions.it.BNam": {
+        "verified_utc": "2026-12-20T20:17:40.231206Z",
+        "archive_sha256": "1a27ca13314d145c79537f3c2635b7d807724522b1bd34445b812ba102a6562a",
+        "targets": 18
+      },
+      "supplement-Versions.it.BSng": {
+        "verified_utc": "2026-12-20T20:21:27.178597Z",
+        "archive_sha256": "47e8e96d5eb0907f7ba574958cef6543f4b28be3d4ef7fcaef5c4783ae4a5f16",
+        "targets": 18
+      },
+      "supplement-Versions.it.BPro": {
+        "verified_utc": "2026-12-20T20:24:00.512938Z",
+        "archive_sha256": "0974ce0f01a484c4f42ff62be47dea97d28b05bf257d4fa3f4844336335198bd",
+        "targets": 18
+      },
+      "supplement-Versions.la.B1Ch": {
+        "verified_utc": "2026-12-20T20:26:33.438340Z",
+        "archive_sha256": "50207975c6ca3e517d6689b84f2f31a615f0e4db94fe218051b3e09eee65790f",
+        "targets": 18
+      },
+      "supplement-Versions.la.B1Sa": {
+        "verified_utc": "2026-12-20T20:27:07.980885Z",
+        "archive_sha256": "bb3bc458ca032aa22979f3eb9df31f4bcbdc9ec72288cc13c689b851c8afa4b1",
+        "targets": 18
+      },
+      "supplement-Versions.la.B2Ki": {
+        "verified_utc": "2026-12-20T20:29:13.734588Z",
+        "archive_sha256": "da7ca5d6aa67217d38405baef231b5cf009ebaf20a7b3de2938f94e7fb54f1a8",
+        "targets": 18
+      },
+      "supplement-Versions.la.B3Jn": {
+        "verified_utc": "2026-12-20T20:31:08.617052Z",
+        "archive_sha256": "e579a91af78a3c3d1835fc4d006e0f12cc5d698a2fec8e9988ee1de613f60e3a",
+        "targets": 18
+      },
+      "supplement-Versions.la.BDeu": {
+        "verified_utc": "2026-12-20T20:34:39.011777Z",
+        "archive_sha256": "1323f6da3dffa5d41ec7f4c288c5f36fb271006d6c171f445e9f6efd66041df4",
+        "targets": 18
+      },
+      "supplement-Versions.la.BEzr": {
+        "verified_utc": "2026-12-20T20:35:31.813264Z",
+        "archive_sha256": "139704fcc5e53a17037a1ecfbe26c76ab7b928ac8fef4e1ed664de12b0c70355",
+        "targets": 18
+      },
+      "supplement-Versions.la.BJhn": {
+        "verified_utc": "2026-12-20T20:38:20.313147Z",
+        "archive_sha256": "b83d08466ad46678afa297f68d373ad8654100f1de7a4ee721dc4289e53ee57c",
+        "targets": 18
+      },
+      "supplement-Versions.la.BHos": {
+        "verified_utc": "2026-12-20T20:38:21.741057Z",
+        "archive_sha256": "e0d5b7043c907a9285195aafcf2d72f7c8125682354b143eeab44059e6d0514c",
+        "targets": 18
+      },
+      "supplement-Versions.la.BLam": {
+        "verified_utc": "2026-12-20T20:41:11.038334Z",
+        "archive_sha256": "49a760081d5b85c9eceb14afd05fd64269c4da25a771a823e5a85171f7c34037",
+        "targets": 18
+      },
+      "supplement-Versions.la.BMrk": {
+        "verified_utc": "2026-12-20T20:41:39.977148Z",
+        "archive_sha256": "a45363a3ee339a2f94f5d200faad9d6148983101d7a1f732db9c95a5a1859706",
+        "targets": 18
+      },
+      "supplement-Versions.la.BZep": {
+        "verified_utc": "2026-12-20T20:43:40.317541Z",
+        "archive_sha256": "5d188c90c04f4c02080eeb7051a3bb22d12bc968515d894ed6c8d0530aac2884",
+        "targets": 18
+      },
+      "supplement-Versions.la.BSir": {
+        "verified_utc": "2026-12-20T20:43:50.939492Z",
+        "archive_sha256": "b0257830f45c7973e1c310c615fd648b5430fe64b2b62fe953947a07bc852934",
+        "targets": 18
+      },
+      "supplement-Versions.la.BPhp": {
+        "verified_utc": "2026-12-20T20:44:12.445498Z",
+        "archive_sha256": "f4d69422b79eca71d08336a212ef1bfd96310ceec1c8125c70936a53c67abae1",
+        "targets": 18
+      },
+      "supplement-Versions.ru.B1Pe": {
+        "verified_utc": "2026-12-20T20:45:16.031279Z",
+        "archive_sha256": "682d93606910a9cd9f2ac0157afc61e0566cec3cb7c44bb15c13efa9020c5b17",
+        "targets": 18
+      },
+      "supplement-Versions.ru.B2Jn": {
+        "verified_utc": "2026-12-20T20:45:25.771680Z",
+        "archive_sha256": "c126e6a8b6d9b9b2e0d693db0db6e7682c193734790e3905b73461ac4daacb6c",
+        "targets": 18
+      },
+      "supplement-Versions.ru.B2Ti": {
+        "verified_utc": "2026-12-20T20:45:36.123835Z",
+        "archive_sha256": "704fb88e83187a866ff0592deb858e492c760c25ce794df9461e145bf52ed912",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BDan": {
+        "verified_utc": "2026-12-20T20:47:06.863560Z",
+        "archive_sha256": "e0a8b886d3e9d4c2ecebf7869a8f593584e055ffa7505f9ca829fa2b0b9d88c2",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BEzk": {
+        "verified_utc": "2026-12-20T20:47:25.886762Z",
+        "archive_sha256": "9562306e67ce81c62365d0331f83d9529e5702a3aab2452e8b2aaa88f417545f",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BHeb": {
+        "verified_utc": "2026-12-20T20:47:27.291787Z",
+        "archive_sha256": "bab6f91454f7e7b570cec28d9b1a096545ccd7f9ab1281dd674cc725b4991ed9",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BMic": {
+        "verified_utc": "2026-12-20T20:49:14.971049Z",
+        "archive_sha256": "efd74ceba6ccadec1ec28c5b0a3a46af60dda903f7f8e774aa3c60ffcb8d62d2",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BJer": {
+        "verified_utc": "2026-12-20T20:49:19.496091Z",
+        "archive_sha256": "1595a2635e34335681ca9414b25f19bbc5b7a65e0914203ed2d1799b716bf167",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BJud": {
+        "verified_utc": "2026-12-20T20:49:21.055107Z",
+        "archive_sha256": "b0594196c16c74c2b28203477eb9b58d4871e97e563193c749021fed749c5cd9",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BRut": {
+        "verified_utc": "2026-12-20T20:50:51.400642Z",
+        "archive_sha256": "ff6027b5794e64c538bc59d2240c78563cc07aebdefc62a2c37650343435370b",
+        "targets": 18
+      },
+      "supplement-Versions.el.BLuk": {
+        "verified_utc": "2026-12-20T20:50:54.786714Z",
+        "archive_sha256": "cd1800c8a5e7276969051341f38614e53020fa8b60852302137e430d258c8a88",
+        "targets": 18
+      },
+      "supplement-Versions.ru.BPhm": {
+        "verified_utc": "2026-12-20T20:51:15.128160Z",
+        "archive_sha256": "3cf0f3bee6601a6e032c68eef09d9907fcef1ff670fe21d1b2118d9681b0369c",
+        "targets": 18
+      },
+      "supplement-Versions.he.BMic": {
+        "verified_utc": "2026-12-20T20:52:52.750979Z",
+        "archive_sha256": "ff6aa59ecd18cef30d04e420ba593af5d7bc7dbbb9d63686b4c33d1af243edbc",
+        "targets": 18
+      },
+      "supplement-Versions.el.BRom": {
+        "verified_utc": "2026-12-20T20:52:54.867969Z",
+        "archive_sha256": "0528aec77939ee12476a0f1635d3808dbe7f4fb891eb684fd5852bd4e5f4de93",
+        "targets": 18
+      },
+      "supplement-Variants.Letters": {
+        "verified_utc": "2026-12-20T20:53:17.246913Z",
+        "archive_sha256": "d3213ac71c0f486c2677aeeae7e33272dbe4f76941fcdacaa0bf5db1203d2235",
+        "targets": 44
+      },
+      "supplement-Versions.he.BPsa": {
+        "verified_utc": "2026-12-20T20:55:05.401559Z",
+        "archive_sha256": "3f78373a60ebfec59070ec1c5a117fcd21f1e2283222cf171f635b84dd69333c",
+        "targets": 18
+      },
+      "supplement-Psalter.Readings": {
+        "verified_utc": "2026-12-20T21:03:29.126646Z",
+        "archive_sha256": "320449883f1559da43bafce3c6a8044cde0a542d26385ac6b4416b11e2f91d88",
+        "targets": 28
+      },
+      "supplement-Versions.Tables.B1Sa": {
+        "verified_utc": "2026-12-20T21:05:46.231753Z",
+        "archive_sha256": "8aed3a3819d92eef9cf6738fb222a3742a4106082d53921f0b286e304aa3b673",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.B2Ki": {
+        "verified_utc": "2026-12-20T21:08:50.107718Z",
+        "archive_sha256": "d346b688ede95df1bdf203ecf46cfe923e84e0cb1a987cf473ab01dfe234075a",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BAct": {
+        "verified_utc": "2026-12-20T21:18:22.285240Z",
+        "archive_sha256": "30c5f1c5ef567648d5d43f04fb1585d62b502bd91961a94f72a6efed19404c2d",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BEph": {
+        "verified_utc": "2026-12-20T21:21:49.648821Z",
+        "archive_sha256": "fd680f198050c91609d0a0b88e4bdf20d3fd3d19a5494eeed157dfe9e595ae60",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BGen": {
+        "verified_utc": "2026-12-20T21:31:06.755885Z",
+        "archive_sha256": "ded3d62a31f8312cec9a3aa6d5d6f6f741696f20fe4deec514fd92b83d561e60",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BJon": {
+        "verified_utc": "2026-12-20T21:35:07.907632Z",
+        "archive_sha256": "443c4fef9aa240e76a84648259a567369519a0850aef09a8331c01fc628da210",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BMal": {
+        "verified_utc": "2026-12-20T21:35:53.646810Z",
+        "archive_sha256": "a2ac28d479b18f9617cce3d7c243bd0d2daeef401ab92d3a72570b616dc909fb",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BJas": {
+        "verified_utc": "2026-12-20T21:38:35.382579Z",
+        "archive_sha256": "9bdb693d038da67839c5624b5faaf8d224dc8fc68022b7975a95ece45216fe7d",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BRev": {
+        "verified_utc": "2026-12-20T21:40:25.757780Z",
+        "archive_sha256": "1b91b2e702a814cd2286e972bec60d940a0ae655938d0b1b15e1bdaa423ed875",
+        "targets": 24
+      },
+      "supplement-Editions.Titles": {
+        "verified_utc": "2026-12-20T21:40:57.540840Z",
+        "archive_sha256": "1de36a5dda968e0e37495bdc1f48b225a5fc2abb686007a6f2c8179d96c6c88c",
+        "targets": 13
+      },
+      "supplement-Variants.Books.B1Sa": {
+        "verified_utc": "2026-12-20T21:43:32.781040Z",
+        "archive_sha256": "a9e2f0705934cdd1d80e93a16142805a94eb07f027033de08edab84871d46240",
+        "targets": 6
+      },
+      "supplement-Variants.Books.B1Ch": {
+        "verified_utc": "2026-12-20T21:45:53.125836Z",
+        "archive_sha256": "305411fb73bb3cc8d11ff850fdc308d2fcf39ec82d52dfd9304dde1ed29ccf84",
+        "targets": 6
+      },
+      "supplement-Variants.Books.B2Ki": {
+        "verified_utc": "2026-12-20T21:46:21.209364Z",
+        "archive_sha256": "7e8535dce8e604e28f289d29545c61218db16bf69715b5a2fb6dea92d84f4412",
+        "targets": 6
+      },
+      "supplement-Variants.Books.B3Jn": {
+        "verified_utc": "2026-12-20T21:48:10.844954Z",
+        "archive_sha256": "4c807424ce1a1b932e6f013877d409cdbe4fc319fc3aa0a1740f4aed7bf9ac7e",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BDeu": {
+        "verified_utc": "2026-12-20T21:50:05.206359Z",
+        "archive_sha256": "b6c1ea4e84c5a9ad67314b74918f0ea7a62f8bf2aebf5beb7a2558ad26b641a8",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BEzr": {
+        "verified_utc": "2026-12-20T21:51:10.419300Z",
+        "archive_sha256": "339ccbd8ca3588c9c6710bb766c470c030afdddd9d869bddab816f19e9023681",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BHos": {
+        "verified_utc": "2026-12-20T21:53:59.288680Z",
+        "archive_sha256": "abbff5ee8ff77795cdd80b6391f9facfd18f0b010bdc14d0185d8ecdcb2135c9",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BLam": {
+        "verified_utc": "2026-12-20T21:54:28.718755Z",
+        "archive_sha256": "b6b56f45dbb3191135a6bdab867baf84d05a71c9bbca1373c4abfc9ce37664d2",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BSir": {
+        "verified_utc": "2026-12-20T21:56:19.335134Z",
+        "archive_sha256": "12250ad9927b08e8fa7e8d633ab585392082d01064cc771500ac2365595a2ae3",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BJhn": {
+        "verified_utc": "2026-12-20T21:56:52.119761Z",
+        "archive_sha256": "d5de0496d3456331259fc4cf05ca45c376443812505b08e012ffcea979ec5ef8",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BMrk": {
+        "verified_utc": "2026-12-20T21:59:39.044736Z",
+        "archive_sha256": "9db15f5da8a621eb5321484a88c1a4423d0a4eb09315690d583e89558fe6cfbc",
+        "targets": 6
+      },
+      "supplement-Variants.Books.BPhp": {
+        "verified_utc": "2026-12-20T22:02:30.146082Z",
+        "archive_sha256": "3f15e6cc5bba3b38ee20f8ae7c5618c84d9a8e658ae0271c9bb73ca6a7a72685",
+        "targets": 6
+      },
+      "supplement-Versions.Tables.BNum": {
+        "verified_utc": "2026-12-20T22:08:20.072604Z",
+        "archive_sha256": "3d2c402e44df2dcf0f6d0dff60ea6568e4b6e4284198193540278cccb8a2d825",
+        "targets": 24
+      },
+      "supplement-Versions.Tables.BJdt": {
+        "verified_utc": "2026-12-20T22:17:35.889598Z",
+        "archive_sha256": "c3dceeb10e9262f447069a65adebbe9b2869e738ffa972edbf68026c17e3844a",
+        "targets": 50
+      },
+      "supplement-Versions.Tables.BZep": {
+        "verified_utc": "2026-12-20T23:16:08.340152Z",
+        "archive_sha256": "8de83b5c2296762505570f5ff58ec7a289fae9b2c4e32e8b313d7e210ab79031",
+        "targets": 13
+      },
+      "supplement-Concordance.Names.Y": {
+        "verified_utc": "2026-12-20T23:25:44.128145Z",
+        "archive_sha256": "4487aa08f8bd11687f6170617e081ce96c4765aa3f40653cec17369279300717",
+        "targets": 24
+      },
+      "supplement-Variants.Search": {
+        "verified_utc": "2026-12-20T23:37:16.210075Z",
+        "archive_sha256": "74cf7d8517e8d018943c4cc98235101a8332dbb1cb89fdba1dd8996666e492b7",
+        "targets": 28
+      },
+      "supplement-Citations": {
+        "verified_utc": "2026-12-21T00:26:02.528282Z",
+        "archive_sha256": "28530b7b7ca42cde1b8c5e6af321dc94bdfe336a0557f19a2071c8a0b0761fda",
+        "targets": 34
+      },
+      "supplement-Versions.ru.BZec": {
+        "verified_utc": "2026-12-21T03:09:06.312249Z",
+        "archive_sha256": "dd925e1f649e6a2c7ca90d94f3647df6737394b63c572554e4891f2d0fd4c422",
+        "targets": 64
+      },
+      "supplement-Variants.Books.BZep": {
+        "verified_utc": "2026-12-21T04:51:06.974124Z",
+        "archive_sha256": "ca705b73c864c2cb9db1e2cb04f036bbb607986764b0a38ac77284797e146776",
+        "targets": 80,
+        "original_seconds": 7470.041707515717,
+        "recheck_seconds": 3611.7319622039795
+      },
+      "supplement-Editions.he.BZep": {
+        "verified_utc": "2026-12-21T05:14:10.438655Z",
+        "archive_sha256": "64fa7170c882be77f395ceb6b2d5a1dda2c9629946993cad4fcbd659c8b94f39",
+        "targets": 27,
+        "original_seconds": 11033.842036247253,
+        "recheck_seconds": 3485.101870775223
+      }
+    }
+  }
+}

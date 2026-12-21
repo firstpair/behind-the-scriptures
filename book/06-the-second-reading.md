@@ -81,6 +81,8 @@ Look in the draft for `List` itself. It says how to make an empty list. Then it 
 
 We compared all 38 draft files from the pencil experiment with the originals. Every byte agreed. All 116 requested results were present. The final check kept 1,349 declarations and the two kernels checked 6,062 items apiece.
 
+We went back to [all 259 Bible batches](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/bible-drafts.csv) and tried the subtraction. There was a difference every time. First John gave us the smallest, 101. In the batch called `Canon.Library` it was 627. The file for omitted results was empty in every case. We had followed the individual pencil marks through First John. It would take a fresh investigation to say where each of the 627 went.
+
 The most useful word in a progress report may be the noun just after the number.
 
 ## A second desk
@@ -138,12 +140,12 @@ If the areas agree, of course. To test the converse, choose the easiest local fa
 
 The translated proof rests on 49 other items. Here the native count is zero. The report lists excluded middle. A reader who has just followed the argument may find that last detail surprising. It is a good reason to remember the difference between a dependency of the particular translation and a logical necessity.
 
-We took the two questions to the first 17,374 Bible reports. Do any items in the proof and its dependencies use native code? Does the axiom list contain anything? All four answers occur.
+We took the two questions to all 19,225 Bible reports. Do any items in the proof and its dependencies use native code? Does the axiom list contain anything? All four answers occur.
 
 | Report for a Bible target | No native items | One or more |
 | --- | ---: | ---: |
-| Empty axiom list | 770 | 289 |
-| At least one axiom | 811 | 15,504 |
+| Empty axiom list | 777 | 289 |
+| At least one axiom | 811 | 17,348 |
 
 And the endives and the stones? We unpacked the two Talmud batches again, started with empty caches and asked for those proofs by name. For the endives the checker counted 4,689 items using native code in the batch. For the stones it counted 4,663. Each named proof rested on exactly eighteen other items. Each had a native count of zero.
 

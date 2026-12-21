@@ -1,0 +1,48 @@
+{
+  "reports": {
+    "Bible.Maritime.translated_companion": {
+      "bytes": 2035710869,
+      "lines": 290168,
+      "sha256": "898fc836cd1bfb737aed9883f041cc364622689ec8bae4628559a5905e40dd08",
+      "translation_version_lines": 2,
+      "last_line": "-- it rests on 164874 other items; items that took an answer from native code: 145389; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "bytes_outside_intersection": 1053
+    },
+    "Bible.Maritime.quotation_companion": {
+      "bytes": 2035717590,
+      "lines": 290183,
+      "sha256": "9d22d7d985bc4ee72e4520a159699e1c23723d8f8b8229ea06a99616e54d0042",
+      "translation_version_lines": 0,
+      "last_line": "-- it rests on 164885 other items; items that took an answer from native code: 145391; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "bytes_outside_intersection": 7774
+    },
+    "Bible.Maritime.excerpt_reading": {
+      "bytes": 2035722300,
+      "lines": 290210,
+      "sha256": "a450b0275f0c673d8e3383df4bbfc3ad312a12cfed330069f0ec5ccd40079b8e",
+      "translation_version_lines": 0,
+      "last_line": "-- it rests on 164895 other items; items that took an answer from native code: 145395; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "bytes_outside_intersection": 12484
+    }
+  },
+  "shared_lines": 290164,
+  "shared_bytes_per_report": 2035709816,
+  "first_residue": [
+    {
+      "line": 249125,
+      "text": "\"ml.Versions.Alignment.Translation-version\" : \"ml.Versions.Alignment.Translation\" \u2192 \"ml.Versions.Index.Version\"\n"
+    },
+    {
+      "line": 249126,
+      "text": "\"ml.Versions.Alignment.Translation-version\" = \u03bb a. elim \"ml.Versions.Alignment.Translation\" {0} (\u03bb x. \"ml.Versions.Index.Version\") \"ml.Versions.Index.Version-la-con\" \"ml.Versions.Index.Version-it-con\" \"ml.Versions.Index.Version-ru-con\" a\n"
+    },
+    {
+      "line": 290167,
+      "text": "\"ml.Maritime.Root.translated_companion\" : (lang : \"ml.Versions.Alignment.Translation\") \u2192 (r : \"ml.Canon.Index.Bible-Canon-Ref\") \u2192 (c : \"ml.Citations.Index.Citation\") \u2192 \"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Citations.Index.Citation\" (\"ml.Init.Prelude.List\" {0} \"ml.Citations.Index.Citation\") (\"ml.Init.Data.List.Basic.List-inst_membership\" {0} \"ml.Citations.Index.Citation\") (\"ml.Versions.Alignment.at_translation\" lang r) c \u2192 \"ml.Maritime.Root.CompanionAt\" (\"ml.Maritime.Root.Edition-other-con\" (\"ml.Versions.Alignment.Translation-version\" lang)) r c\n"
+    },
+    {
+      "line": 290168,
+      "text": "-- it rests on 164874 other items; items that took an answer from native code: 145389; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"\n"
+    }
+  ]
+}

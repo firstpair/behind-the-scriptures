@@ -49,7 +49,9 @@ This compares the two Pesachim claims, the two releases’ source locations, the
 
 The [Talmud table](talmud-batches.csv) contains all 2,104 accepted batches, including the revised pair from Pesachim. The [Bible main table](bible-main.csv) contains 164 batches covering the first 17,374 names. The three progress observations near the end of that run are in [measurements.json](measurements.json). The queue count excluded jobs already running.
 
-Each row describes **one successful batch**. The timer starts before creating the attempt directory, after Lean compilation. It includes export, translation, checking, statement reports and making and hashing the ZIP file. These times overlap. Do not add them to estimate wall time. The Talmud’s resource refusals appear separately in the measurements file. Failed attempts have no row among successful ones.
+The [second selection](bible-extra.csv) adds 1,851 names in 95 batches. [The clock](bible-clock.json) records the two start times, the last observation by each dispatcher and the modification time of each original `verified.json` on the worker, in UTC. We matched each timestamp to its original ZIP digest. The second dispatcher had counted 1,744 successes at its last poll. The last two receipts were made separately after repairing generated helpers. Intervals measured from the two starts overlap. The interval from the earlier start to the last receipt includes the time spent on the unsuccessful attempts and repairs for this edition.
+
+Each row describes **one successful batch**. Ordinarily the timer starts before creating the attempt directory, after Lean compilation. It includes export, translation, checking, statement reports and making and hashing the ZIP file. For the last two rows by time of arrival we combined the original export and translation interval, the check of the amended drafts and the recording of the archive. The first two components appear separately in the clock record. Failed attempts have no row among successful ones. The Talmud’s resource refusals appear separately in the measurements file.
 
 The report size sums the uncompressed lengths of the individual targets’ text reports. Each includes the supporting definitions printed for that target. Two additional batch files, `eps_exists.txt` and `axioms.txt`, are excluded. The archive size is the byte length of the complete ZIP including other materials. The SHA-256 column identifies that original archive. The public collections distribute the source, verdicts and replay manifests. The raw ZIPs and the full statement dumps remain working records. The repository check can match the digest on a receipt to a published manifest. The original durations and file lengths are observations from that run.
 
@@ -57,7 +59,7 @@ The tables use UTF-8, a header row and decimal seconds. The last column provides
 
 ## Two questions about one proof
 
-The [Talmud](talmud-dependencies.csv.gz) and [main Bible](bible-dependencies.csv.gz) tables give one line per requested theorem. They include the last line of each `--show` report in separate columns and the uncompressed length of the whole report in bytes. Read them without unpacking them first.
+The [Talmud](talmud-dependencies.csv.gz) and [Bible](bible-dependencies.csv.gz) tables give one line per requested theorem. They include the last line of each `--show` report in separate columns and the uncompressed length of the whole report in bytes. The Bible file covers both selections. Use the batch prefix `supplement-` to separate the second. Read them without unpacking them first.
 
 ```sh
 python3 scripts/dependencies.py
@@ -89,6 +91,8 @@ The [driver](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf5
 The self-contained audit compares every batch’s target count and total report length with the individual rows. With the source checkouts, it compares target names, batch assignments and axiom lists against the released maps. To repeat the original extraction in the workshop, point [read-reports.py](../scripts/read-reports.py) at the directories of verified batches. It checks the ZIP digests and omissions, reads each statement to its end and compares the printed axioms with the structured report. We sort the resulting rows by name and compress the CSV with gzip.
 
 ## The 101 names in the First John batch
+
+The [draft counts](bible-drafts.csv) come from `translation.log` in all 259 archives. The [extraction script](../scripts/read-reports.py) with `--draft-counts` reads the items, drafts and declarations with source ranges, checks the requested names and requires empty failure and omission files. Subtract `drafts` from `with_range`. Only the First John batch received the separate instrumentation below.
 
 The worker’s [list of 116 requests](first-john/targets.txt) begins with `Bible.FirstJohn.light`. The [observation](first-john/observation.json) records all the names outside the draft count, the signature of `List` and the SHA-256 digests of the 38 original draft files. We compared the output of [a copy of the translator with two counters added](../scripts/draft-count.py) with those files. Every digest agreed. The copy reads the selection immediately before the translator removes unneeded entries. It also prints names rejected by the original final counting predicate, returning that predicate’s value unchanged.
 
@@ -299,6 +303,21 @@ The second output is the final directory draft. The separate volume repairs are 
 The input was the same 4,211 modules in all three replays. The cache digest uses SHA-256 of a JSON list in sorted path order with each entry holding a relative path and its file digest, or null for a directory. The check ran with the natural-number extension, the same three permitted axioms, 6 GiB per task, 500,000,000 steps and 1,073,741,823 arena nodes. The `proved` process printed `ml.Base.Choice.eps_exists` and `ml.Citations.Directory.citations_num-nat_eq`. Its complete output, starting with `kernel: proved` and ending with `passed` and a newline, matched the corresponding part of the first run. The individual target’s file in [positions.json](positions.json) excludes the header, axioms, choice lemma and final verdict.
 
 The processor quotas were 0.95, 2, 4 and 5 cores respectively. The last trial allowed six worker threads to share five cores. Other jobs shared the virtual machine. We report one observation in each configuration. The comparison changes both scheduling and processor allocation. It cannot estimate the gain from either change alone. The [Talmud runner](https://github.com/firstpair/verifiedtalmud/blob/e1d601e05098562690584c2c913fbd828dc2dcc5/AnTT/check.py) supplied the method.
+
+For the [last two batches](reader-proofs.json) the front end completed all its passes on the corrected drafts. We paused the automatic sequential kernel command, kept its input cache, then ran the two kernel commands separately on that cache at the same time. We retired the paused command after validating both independent results. Its interruption is excluded from the verdict. The records show start and end times in Unix seconds, exit codes, worker counts and cache digests. Both processes saw every module. Only `proved` wrote the full statement listings, as in a combined run. Consequently the time difference includes printing and does not measure a difference in kernel speed alone.
+
+## Three maritime reports
+
+[Three reports](three-reports.json) preserves the final counts, lengths and SHA-256 digests of three `proved` listings and the four lines left from the first after removing all complete lines shared by the three. The [script](../scripts/three_reports.py) reads the original ZIP for `supplement-Editions.he.BZep`, or its `statements` directory. We ran the comparison on both copies and compared the results byte for byte.
+
+```sh
+python3 scripts/three_reports.py "$archive" > three.json
+diff -u evidence/three-reports.json three.json
+```
+
+Each key is a byte length and a SHA-256 digest of a full line including its newline. For each key take the smallest of its three counts. Subtract that many copies from each report. For repeated lines we remove the earliest available copies first. The comparison ignores ordering between the three files. It does not estimate repeated computation. In the first listing two of the four lines left over give the type and body of `Translation-version`. We checked separately for the two declaration lines in the other listings.
+
+The [public replay](../book/15-a-readers-bench.md#a-clean-desk) normally omits the large printouts. To ask for one, extract the corresponding maritime batch with `AnTT/replay.py` and use the translated name from its index. A saved full kernel transcript contains headers and other information outside the individual report. [The upstream driver](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/check.py) writes each requested listing separately. The three working files alone occupied 6,107,150,759 bytes.
 
 ## The moving register
 

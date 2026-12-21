@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import Counter
+from datetime import datetime
 import gzip
 import hashlib
 import json
@@ -53,6 +54,95 @@ def verify_batches(folder, names):
             check(b["verdict"].startswith(
                 f"PASSED: {count} of {count} declarations; each kernel checked {items} items"),label)
     check(seen=={f.stem for f in (folder/"batches").glob("*.json")},"batch register")
+
+def check_clocks():
+    clock = read(root/"evidence/bible-clock.json")
+    check(data["bible_snapshot"].startswith(clock["snapshot"]) and
+          len(clock["snapshot"]) == 40, "timed Bible snapshot")
+    def utc(t):
+        check(t.endswith("Z"), "UTC timestamp")
+        return datetime.fromisoformat(t[:-1]+"+00:00").timestamp()
+    rows = {}
+    times = []
+    repaired = read(root/"evidence/reader-proofs.json")
+    for group, expected, targets in [("main",164,17374),("extra",95,1851)]:
+        block = clock[group]
+        stamps = block["receipts"]
+        batch = ledger("bible-"+group)
+        start, poll = map(utc, (block["start_utc"], block["last_poll_utc"]))
+        check(start < poll and len(batch) == len(stamps) == expected and
+              sum(int(r["targets"]) for r in batch) == targets, group+" receipts")
+        open_at_poll = []
+        total = 0
+        for row in batch:
+            k = row["batch"]
+            r = stamps[k]
+            check(k not in rows and row["archive_sha256"] == r["archive_sha256"] and
+                  int(row["targets"]) == r["targets"], k)
+            rows[k] = row
+            stamp = utc(r["verified_utc"])
+            check(start < stamp, k+" date")
+            times.append((stamp,k,r["targets"]))
+            if stamp > poll:
+                open_at_poll.append(k)
+            else:
+                total += r["targets"]
+            if k in repaired:
+                proof = repaired[k]
+                check(r["archive_sha256"] == proof["archive_sha256"] and
+                      0 < r["original_seconds"] + r["recheck_seconds"] < float(row["seconds"]), k)
+                pair = proof["parallel_kernels"]
+                a,b = (pair["kernels"][v] for v in ("new","proved"))
+                check(pair["parallel"] and max(a["start"],b["start"]) < min(a["end"],b["end"])
+                      and max(a["end"],b["end"]) < stamp, k+" measured overlap")
+                for kernel in [a,b]:
+                    check(kernel["exit"] == 0 and kernel["threads"] == (2 if r["targets"] == 80 else 3)
+                          and kernel["items"] == int(row["items_per_kernel"]), k+" check")
+        check(total == block["targets_at_poll"] and
+              sorted(open_at_poll) == block["outstanding_at_poll"], group+" late arrivals")
+    last = sorted(times)[-3:]
+    check([n for _,_,n in last] == [64,80,27] and {k for _,k,_ in last[1:]} == set(repaired),
+          "last 171 names")
+    check(round(last[2][0] - utc(clock["main"]["start_utc"])) == 37380
+          and round((last[2][0] - last[0][0]) / 60) == 125, "elapsed time")
+    check([int(rows[k]["target_reports_bytes"]) for _,k,_ in last[1:]]
+          == [17578751609,19633746710], "last two sets of reports")
+    entries = ledger("bible-drafts")
+    check(len(entries) == len(rows) and {x["batch"] for x in entries} == rows.keys(),
+          "translator logs")
+    gaps = {}
+    for x in entries:
+        k = x["batch"]
+        check(rows[k]["targets"] == x["targets"] and int(x["items"]) >= int(x["drafts"]), k)
+        gaps[k] = int(x["with_range"]) - int(x["drafts"])
+    check(gaps["arguments-Bible.FirstJohn"] == min(gaps.values()) == 101 and
+          gaps["indexes-Canon.Library"] == max(gaps.values()) == 627, "ranges and drafts")
+    print("Matched 259 translation logs, dated receipts and the two simultaneous kernel runs.")
+
+def check_three_reports():
+    d = read(root/"evidence/three-reports.json")
+    reports = d["reports"]
+    n = "Bible.Maritime."
+    names = [n+s for s in ("translated_companion","quotation_companion","excerpt_reading")]
+    check(set(reports) == set(names), "maritime reports")
+    check(d["shared_lines"] == 290164 and d["shared_bytes_per_report"] == 2035709816,
+          "common lines")
+    residues = d["first_residue"]
+    check([s["line"] for s in residues] == [249125,249126,290167,290168] and
+          sum(len(s["text"].encode()) for s in residues) == 1053 and
+          all(s["text"].startswith('"ml.Versions.Alignment.Translation-version" ')
+              for s in residues[:2]), "four strips left")
+    rows = {r["theorem"]:r for r in dependencies.rows("bible") if r["theorem"] in reports}
+    for name,size,count in zip(names, [1053,7774,12484], [2,0,0]):
+        report,row = reports[name],rows[name]
+        check(row["batch"] == "supplement-Editions.he.BZep" and
+              row["bytes"] == report["bytes"] == d["shared_bytes_per_report"]+size and
+              report["bytes_outside_intersection"] == size and
+              report["translation_version_lines"] == count, name)
+        check(report["last_line"] == f'-- it rests on {row["other_items"]} other items; '
+              f'items that took an answer from native code: {row["native_items"]}; '
+              f'axioms: {row["axioms"]}', name+" report")
+    check(residues[-1]["text"] == reports[names[0]]["last_line"]+"\n", "first report ending")
 
 def check_history():
     starts=ledger("snapshots")
@@ -540,6 +630,8 @@ def check_parallel_replays():
 
 def local():
     check_parallel_replays()
+    check_clocks()
+    check_three_reports()
     check_kernel_times()
     check_history()
     check_repairs()
@@ -568,8 +660,14 @@ def local():
     check_readers()
     check_positions()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
-    check_reports("bible", ["bible-main"], {
-        (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
+    check_reports("bible", ["bible-main","bible-extra"], {
+        (lem,True):811, (lem,False):14190, (both,False):3158, ("none",True):777, ("none",False):289})
+    check(dependencies.counts(r for r in dependencies.rows("bible")
+          if not r["batch"].startswith("supplement-")) == {
+        (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289},
+        "first selection")
+    check(sum(r["bytes"] for r in dependencies.rows("bible")) == 176842541785,
+          "size of individual Bible reports")
     check_reports("talmud", ["talmud-batches"], {
         (lem,True):76, (lem,False):79742, (both,False):28270, ("none",True):2})
     samples = read(root/"evidence/replays.json")
@@ -748,6 +846,7 @@ def bible(repo):
     check((min(lengths),lengths.count(3),max(lengths))==(3,993,27),"quotation lengths")
     if (repo/"AnTT"/"theorems.json").exists():
         folder = repo/"AnTT"
+        verify_batches(folder, ["bible-main","bible-extra"])
         check(citation_copies.from_release(folder) == read(root/"evidence/citation-copies.json"),
               "four directory files in the public release")
         for label,proofs in read(root/"evidence/reader-proofs.json").items():

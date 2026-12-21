@@ -139,6 +139,7 @@ Begin with a disagreement. The right column points to a test you can make before
 | A proof exhausts its allowance of steps | [Keep the conclusion and split the arithmetic](10-sixty.md#hold-the-sentences-still) |
 | Two processes die together | [Compare their inputs and the worker’s memory counter](13c-stopwatch.md#trying-to-get-there-first) |
 | Both kernels run, one after the other | [Time the same proof with two processes](14-the-clock.md#what-does-both-mean) |
+| A four-line proof brings back two gigabytes | [Cut up the three maritime reports](14-the-clock.md#the-same-page-three-times) |
 | Two kernels give different native counts | [Read both reports for the evening prayer](15-a-readers-bench.md#a-difference-of-eighteen) |
 | A refusal names a theorem you never asked for | [Lay out the two copies of Job](14-the-clock.md#job-grows-a-second-flower) |
 | One kernel passes and the other runs out of room | [Count the tails of the list](14-the-clock.md#the-longer-proof) |
