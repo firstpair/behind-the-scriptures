@@ -309,6 +309,32 @@ The processor quotas were 0.95, 2, 4 and 5 cores respectively. The last trial al
 
 For the [last two batches](reader-proofs.json) the front end completed all its passes on the corrected drafts. We paused the automatic sequential kernel command, kept its input cache, then ran the two kernel commands separately on that cache at the same time. We retired the paused command after validating both independent results. Its interruption is excluded from the verdict. The records show start and end times in Unix seconds, exit codes, worker counts and cache digests. Both processes saw every module. Only `proved` wrote the full statement listings, as in a combined run. Consequently the time difference includes printing and does not measure a difference in kernel speed alone.
 
+### Checking the released Bible from empty caches
+
+Could a reader check every proof from the files on GitHub? We tried it with [Verified Bible at 871e5ff1](https://github.com/firstpair/verifiedbible/tree/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT). The original translation had produced two kinds of evidence. Each kernel could say whether the proof passed, and the printer could tell us which statement we had checked. This time we asked for the verdicts alone. The test began with the released AnTT files. It skipped the Lean export, the translation and the long statement listings.
+
+The [receipts](bible-replay.jsonl) give one result for each of the 259 batches. Their 19,225 target names occur once each across the manifests. Each kernel checked 3,349,513 items across those batches. A shared dependency gets counted again each time it appears. To compare a receipt with the public source, use its `sha256` for the batch manifest. The `cache_sha256` in the [timings](bible-replay-times.jsonl) identifies the single read-only cache shared by the two processes in that run. We sorted both files by batch name.
+
+To check the records from this repository without running proofs, use
+
+```sh
+python3 scripts/overlap.py
+```
+
+With a checkout of the linked revision next door, add `--bible ../verifiedbible` to compare the manifests and memory limits. To run the proofs, follow the [Linux setup instructions](https://github.com/firstpair/verifiedbible/blob/871e5ff16cc5a01081caace9b12b58c1e5f4f412/AnTT/README.md). Our run had a quota of seven CPU cores, a 41 GiB container limit and the AnTT library at `/opt/antt`. We used this command in the **Verified Bible** checkout.
+
+```sh
+python3 -B AnTT/check.py --all --jobs 3 --elab-workers 1 \
+  --parallel-kernels --timing > fresh.jsonl 2> fresh-timing.log &&
+python3 -B AnTT/check.py --compare fresh.jsonl &&
+python3 ../behind-the-scriptures/scripts/overlap.py --bible . \
+  --receipts fresh.jsonl --times fresh-timing.log
+```
+
+The runner allowed three smaller batches at once, with one worker per kernel. It took the nine batches of at least 70,000 items singly, with three workers per kernel. In the `indexes-Canon.Books.BWis` batch, `new` took 49.9 seconds and `proved` took 69.0. Their intervals overlapped for 49.9 seconds. The two kernel calls therefore occupied about 69 seconds of wall time together. Preparing the cache had already taken several minutes.
+
+[The timing check](../scripts/overlap.py) subtracts the later start from the earlier finish in each pair. All 259 differences were positive. The times in Unix seconds bracket the kernel calls. They exclude the front end and the cache comparisons. Different batches can overlap with one another, so adding up the intervals cannot tell us the elapsed time of the run or how long a serial run would have taken.
+
 ## Three maritime reports
 
 [Three reports](three-reports.json) preserves the final counts, lengths and SHA-256 digests of three `proved` listings and the four lines left from the first after removing all complete lines shared by the three. The [script](../scripts/three_reports.py) reads the original ZIP for `supplement-Editions.he.BZep`, or its `statements` directory. We ran the comparison on both copies and compared the results byte for byte.

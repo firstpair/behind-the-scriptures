@@ -20,6 +20,7 @@ import citation_copies
 import citation_paths
 import numbers_path
 import positions
+import overlap
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -633,7 +634,16 @@ def check_parallel_replays():
             for r in data[n]["reports"].values()), n)
 
 
+def check_bible_replay(repo=None):
+    record = overlap.check(root/"evidence/bible-replay.jsonl",
+                           root/"evidence/bible-replay-times.jsonl", bible=repo)
+    check(record["batches"] == 259 and record["targets"] == 19225 and
+          record["items_per_kernel"] == 3349513 and record["peak_workers"] == 6 and
+          record["overlap_seconds"] > 0, "released Bible replay")
+
+
 def local():
+    check_bible_replay()
     check_parallel_replays()
     check_clocks()
     check_three_reports()
@@ -762,6 +772,8 @@ def read_from_git(repo,rev,name):
     return json.loads(git(repo,"show",rev+":"+name))
 
 def bible(repo):
+    if (repo/"AnTT/theorems.json").is_file():
+        check_bible_replay(repo)
     brothers = (repo/"Versions/Readings.lean").read_text().splitlines()
     check("theorem brothers" in brothers[333] and "passed (rule _ stature)" in brothers[336],
           "Psalm 151 and the inferred brother")
