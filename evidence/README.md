@@ -180,6 +180,22 @@ Compare `observations.json` in the new directory with the six records. The first
 
 In [measurements.json](measurements.json) the entries for the two extremes of the Judith batch give a theorem name, the size of its report in bytes and the number of other items named by the checker.
 
+## The Italian Psalter
+
+The [three Martini trials](martini.json) kept the edition, then changed the one word, then restored the word and changed only the address in the [Italian Psalter](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/it/BPsa.lean#L360). The [programme](../scripts/martini.py) builds four modules from source for each trial. It checks the exact text and address at the cell itself by `rfl`. When the build succeeds it checks the pair again through `reader.texts`. No trial writes to a source checkout or to the original compiled library.
+
+With the book directory as the starting directory and a separate checkout of Verified Bible, use
+
+```sh
+book="$PWD"
+cd ../verifiedbible
+lake build Versions
+lake env python3 "$book/scripts/martini.py" --bible "$PWD" \
+  --objects "$PWD/.lake/build/lib/lean"
+```
+
+We used Lean 4.35.0 on Linux with the checked imports of the frozen Bible. Allow room for the tables. Our first trial under a 6 GiB limit could not finish the build. We ran all three trials in a container with a 12 GiB limit and one CPU. The final diagnostic points to `decide +kernel` at [line 54](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions.lean#L54). The checks make no claim about the quality of Martini’s original translation.
+
 ## The two copies of Job
 
 The [sixteen comparisons](volume-paths.json) come from two isolated `antt report` runs with an identical list of imports. The project imported the sixteen language modules from a private copy of the translator’s tree. We regenerated each module from all its draft declarations with the standard `check.write` function. One run read the original drafts, the other read the reconstructed ones. No holes were enabled. The counts refer to the sixteen modules alone. The commands shared a private cache. These are front-end diagnostics. The release check starts separately with a fresh cache and both kernels.

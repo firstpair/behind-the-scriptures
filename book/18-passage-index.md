@@ -36,7 +36,9 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | :-------------- | :---------------------- |
 | Tobit 4:1 | [Two men called Tobias](08b-two-simons.md#at-the-gate) |
 | Tobit 5:17 and 6:1–3, Russian | [The dog, the tears and the Tigris](13-the-dog.md#where-the-dog-went) |
+| Job 14:2, Italian | [The chapter we compared with itself](14-the-clock.md#job-grows-a-second-flower) |
 | Job 38:23 and Isaiah 51:8, Russian | [A shore and a wave that vanish](08c-soundings.md#five-thousand-springs) |
+| Psalm 21:20–21, Italian | [Which compositor will hear from the checker?](13b-esther.md#what-the-italian-says) |
 | Psalm 22:2, 21–22, Hebrew | [The two animals at 21:21](13b-esther.md#a-visit-to-the-psalter) |
 | Psalm 39:3, Hebrew 40:3 | [The man on the rock and Jonah in the fish](08e-seven-more.md#a-reader-for-the-first-edition) |
 | Psalm 151:1–7, Russian | [One brother is enough](13-the-dog.md#after-the-last-psalm) |
@@ -54,6 +56,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Acts 27:26–35 | [The two soundings and the bread](08c-soundings.md#where-to-stop-a-story) |
 | Acts 27:30–32 and 28:1 | [The boat, the ropes and Paul in Russian](08c-soundings.md#the-boat-they-let-go) |
 | Hebrews 6:17–20 | [An anchor beyond the veil](08e-seven-more.md#a-reader-for-the-first-edition) |
+| 1 John 1:6–7 | [What happened to the 101 names outside the count?](06-the-second-reading.md#what-went-missing-from-first-john) |
 | Revelation 20:7–9 | [Whom does the index mean?](01-magog.md#can-the-computer-tell-us-whom-john-meant) |
 | Revelation 22:21 | [Looking one verse beyond the end](03-whole.md#the-trip-to-the-end-of-revelation) |
 

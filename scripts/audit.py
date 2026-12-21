@@ -13,6 +13,7 @@ import bible_history
 import crossings
 import dependencies
 import volume_paths
+import martini
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -212,6 +213,28 @@ def compare_reports(repo, book, idx):
             mod = path.removeprefix("sources/src/").removesuffix(".antt").replace("/",".")
             check(samples[name]["translated"] == ".".join([manifest["project"]["name"],mod,sym]),name)
 
+def check_martini():
+    d = read(root / "evidence/martini.json")
+    check(d["bible"] == martini.REV and "version 4.35.0," in d["lean"], "Martini inputs")
+    check(d["inputs"] == dict(zip(martini.MODULES, martini.WITNESSES)), "Italian reading")
+    trials = d["trials"]
+    check([(t["trial"],t["word"],t["douay"]) for t in trials] ==
+          [("edition","Leone",[21,22]),("word","cane",[21,22]),("link","Leone",[21,21])],
+          "lion controls")
+    for t in trials:
+        check(t["cell"]["exit"] == 0, "Italian Psalter cell")
+        check([c["module"] for c in t["checks"]] ==
+              [m.replace("/",".") for m in martini.MODULES], "Italian reader checks")
+        link = t["trial"] == "link"
+        check([c["exit"] for c in t["checks"]] == [0,0,0,int(link)], t["trial"])
+        if link:
+            check("reading" not in t and "verifiedPlaces reader Book.Psa = true\nis false"
+                  in t["checks"][-1]["diagnostic"], "wrong verse")
+        else:
+            check(t["reading"]["exit"] == 0, "read back through the library")
+    print("Checked the two substitutions in the Italian Psalter and the unaltered control.")
+
+
 def check_esther():
     trials = read(root/"evidence/esther.json")
     check([r["trial"] for r in trials] == [
@@ -306,6 +329,7 @@ def local():
     check_history()
     check_repairs()
     check_esther()
+    check_martini()
     check_first_john()
     check_statement()
     bible_history.stages()
@@ -416,6 +440,14 @@ def read_from_git(repo,rev,name):
     return json.loads(git(repo,"show",rev+":"+name))
 
 def bible(repo):
+    trial_data = read(root/"evidence/martini.json")
+    for module,h in trial_data["inputs"].items():
+        check(digest(repo/(module+".lean")) == h, module)
+    text = (repo/"Versions/it/BPsa.lean").read_text()
+    check(text.count(martini.CELL) == 1 and text.splitlines()[359] == martini.CELL, "Italian cell")
+    for r in trial_data["trials"]:
+        cell = martini.CELL.replace("Leone,",r["word"]+",").replace("(21,22)",f"(21,{r['douay'][1]})")
+        check(martini.digest(text.replace(martini.CELL,cell)) == r["sha256"], r["trial"])
     paths = git(repo,"ls-files","-z","--","*.lean","statements.json","quotations.json",
                 "lean-toolchain","lakefile.toml").decode().split("\0")
     hashes = {p:digest(repo/p) for p in paths if p}

@@ -1,0 +1,133 @@
+{
+  "bible": "47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "inputs": {
+    "Versions/it/BPsa": "6fe8d087928c4e404edc08e3905358a366209a324ac0f9ade43f15cfd3f2fc0d",
+    "Versions/Tables/BPsa": "fa52a7122072eee16b935e741a1d53001a0d2b38f1bc187bc73e63d9dd148059",
+    "Versions/Library": "9d745afaece33f698e8b6ab2581f197feeac76211a93b34f67aa9d1de8a991b4",
+    "Versions": "81e8534c1128fb352ebe29fa28427570b9ad13cd596c9e06cd4a67f88b1c2cb7"
+  },
+  "trials": [
+    {
+      "trial": "edition",
+      "word": "Leone",
+      "douay": [
+        21,
+        22
+      ],
+      "sha256": "6fe8d087928c4e404edc08e3905358a366209a324ac0f9ade43f15cfd3f2fc0d",
+      "checks": [
+        {
+          "module": "Versions.it.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Tables.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Library",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions",
+          "exit": 0,
+          "errors": []
+        }
+      ],
+      "cell": {
+        "module": "Cell",
+        "exit": 0,
+        "errors": []
+      },
+      "reading": {
+        "module": "ReadBack",
+        "exit": 0,
+        "errors": []
+      }
+    },
+    {
+      "trial": "word",
+      "word": "cane",
+      "douay": [
+        21,
+        22
+      ],
+      "sha256": "ecd9164b1de22767f5a4554d7eb44721c2149f0d20054fe0b177637025bff5cf",
+      "checks": [
+        {
+          "module": "Versions.it.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Tables.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Library",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions",
+          "exit": 0,
+          "errors": []
+        }
+      ],
+      "cell": {
+        "module": "Cell",
+        "exit": 0,
+        "errors": []
+      },
+      "reading": {
+        "module": "ReadBack",
+        "exit": 0,
+        "errors": []
+      }
+    },
+    {
+      "trial": "link",
+      "word": "Leone",
+      "douay": [
+        21,
+        21
+      ],
+      "sha256": "d54df5d34aa29d2dca48e327872760c2b1e19a952eede3f1f964c5feca996aa2",
+      "checks": [
+        {
+          "module": "Versions.it.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Tables.BPsa",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions.Library",
+          "exit": 0,
+          "errors": []
+        },
+        {
+          "module": "Versions",
+          "exit": 1,
+          "errors": [
+            "Versions.lean:54:14: error: Tactic `decide` proved that the proposition"
+          ],
+          "diagnostic": "Versions.lean:54:14: error: Tactic `decide` proved that the proposition\n  verifiedPlaces reader Book.Psa = true\nis false"
+        }
+      ],
+      "cell": {
+        "module": "Cell",
+        "exit": 0,
+        "errors": []
+      }
+    }
+  ]
+}

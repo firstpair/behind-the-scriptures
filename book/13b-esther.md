@@ -97,3 +97,29 @@ We could have protected the word *lion* by taking only one word. Three seemed wo
 As for the identity of the man, consider what a seventh test would have to do. On the voyage to Rome we had two entries and a reason to require that their keys be different. Here we have a choice of two entries and a word which supplies neither name. We could give each reading an address, put the name of its witness beside it and test whether our reader sent a visitor to the right place.
 
 We would much rather have both addresses than win an argument by choosing the name that goes in a comment.
+
+## What the Italian says
+
+On our way out of Megillah we found a third lion.
+
+Turn to [Martini’s Psalm 21](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/it/BPsa.lean#L359). There is the dog, *cane*, in verse twenty. The next verse begins *Salvami dalla gola del Leone*. Save me from the lion’s throat.
+
+The Italian lion has the same chapter and verse number as the English dog. Somebody who noticed the difference had done us a kindness. Next to the Italian words is a little pair of numbers, `(21,22)`, directing us to the English lion. We had arrived at the Italian line by following [another pair of numbers](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Locations.lean#L2424), `(21,21)`, from the quotation in Megillah.
+
+Imagine two compositors at work on this page. One sets *cane* in place of *Leone*. The other sets every word correctly and gives the English reference as 21:21. Each has made one mistake. A proof in our Bible bears the splendid name [`all_translated`](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions.lean#L52). Which compositor is going to hear from it?
+
+We took three fresh copies of the Italian Psalter. One we left alone. In each of the others we made one of the mistakes. We asked Lean to build the Psalter again, then the tables for the several editions of the Psalms, then the library that holds them, then the reader that uses it.
+
+The first compositor got away with it.
+
+We mistrusted that answer. Perhaps we had changed a file on the shelf while the reader was still consulting a copy it had made yesterday. So we asked the reader for the words at 21:21. We made it prove, letter for letter, what it had there.
+
+*Salvami dalla gola del cane.*
+
+It gave us the dog. It gave us the address of the lion.
+
+The second compositor got as far as the reader. Then Lean stopped at [line 54](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions.lean#L54). It could prove that the claim about the placing of the quotations in the Psalms was false.
+
+We looked up the [two questions](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/Alignment.lean#L35) the checker asks about a translated line. Can you get back to the Hebrew verse of the quotation? Can you get to at least one of the English verses on its card? Our second compositor had broken a connection. Our first had kept both.
+
+The proof we have just tested is one we would very much like the maker of a multilingual Bible to supply. The person checking the Italian has quite a different engagement at 21:21. We nearly sent that person home.
