@@ -1,7 +1,7 @@
 # Formalising the Bible and the Talmud on First Pair
 
 slug: behind-the-scriptures
-shelf: history, programming, literature
+shelf: history, theology, programming, literature
 default_edition: full
 
 ## Ownership
