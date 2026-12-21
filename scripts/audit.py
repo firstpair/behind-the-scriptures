@@ -14,6 +14,7 @@ import crossings
 import dependencies
 import volume_paths
 import martini
+import citation_copies
 
 root = Path(__file__).resolve().parents[1]
 def read(p):
@@ -152,6 +153,26 @@ def check_volumes():
     check([job[k] for k in ("chapters", "chapter", "translation_calls", "before_accepted")] ==
           [42, 14, 22, 173], "Job 14")
     print("Checked the paired diagnostic reports for sixteen volume equalities.")
+
+
+def check_citation_limits():
+    d = read(root/"evidence/citation-limits.json")
+    check(d["unchanged_translator_output_after_repairs"]["files"] == 4016 and
+          re.fullmatch("[0-9a-f]{64}", d["unchanged_translator_output_after_repairs"]["sha256"]),
+          "matched translation output")
+    check((d["declarations"], d["targets"], d["modules"]) == (138265, 80, 4116),
+          "translation reader, first kernel attempt")
+    check((d["task_gib"], d["status"], d["kernel"]) == (6,3,"proved"), "kernel memory limit")
+    hits = {"ml.Citations.Directory.citations_"+r["book"].lower()+"-nat_eq.@unfolding"
+            for r in d["lists"][:7]}
+    check(len(hits) == len(d["affected"]) == 7 and set(d["affected"]) == hits, "seven largest lists")
+    check([r["book"] for r in d["lists"][:8]] ==
+          ["Lev", "Deu", "Exo", "Num", "Psa", "Gen", "Isa", "Pro"], "order by quotation count")
+    sizes = [r["entries"] for r in d["lists"]]
+    check(len(sizes)==39 and sizes == sorted(sizes, reverse=True) and
+          sum(sizes)==3472 and sum(sizes[:7])==2312 and sizes[:8]==[544,441,309,292,287,247,192,168],
+          "sizes of the citation lists")
+    print("Matched the seven memory limits with the seven largest lists of quotations.")
 
 
 def check_reports(book, files, expected):
@@ -348,6 +369,7 @@ def local():
           and trials[4]["targets"] == trials[0]["targets"] == ["Workshop.frogs"],"frog controls")
     print("Checked the seven export comparisons with a single printed theorem type.")
     check_volumes()
+    check_citation_limits()
     lem, both = '"Prim.Axiom.lem"', '"Prim.Axiom.lem", "ml.Base.Choice.eps"'
     check_reports("bible", ["bible-main"], {
         (lem,True):811, (lem,False):13512, (both,False):1992, ("none",True):770, ("none",False):289})
@@ -461,6 +483,11 @@ def bible(repo):
                 groups[p.removesuffix(".lean").split("/")[0]]+=count
     check(groups==data["bible_groups"],"Bible group counts")
     lev=(repo/"Citations/Directory.lean").read_text().split("def citationsLev :",1)[1].split("theorem pairedLev",1)[0]
+    lists = re.findall(r"^def citations(\w+) : List Citation := (.*?)^theorem paired",
+                       (repo/"Citations/Directory.lean").read_text(), re.M | re.S)
+    check([dict(book=k, entries=v.count("excerpt%")) for k,v in
+           sorted(lists, key=lambda r:(-r[1].count("excerpt%"),r[0]))] ==
+          read(root/"evidence/citation-limits.json")["lists"], "citation frequency by book")
     entries=[s for s in lev.splitlines() if "excerpt%" in s]
     check(len(entries)==544 and "Eruvin 96b:7" in entries[0] and ".«Lev»,1,2" in entries[0]
           and "Bekhorot 31b:18" in entries[-1] and ".«Lev»,27,33" in entries[-1], "Leviticus register")

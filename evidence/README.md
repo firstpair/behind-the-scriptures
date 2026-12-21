@@ -210,6 +210,12 @@ It writes sixteen JSONL files and a list of hashes. The recorded `before`, `afte
 
 We retired the first batch check after its log reported four, eight and four refusals in three groups. The short diagnostic log names only some of them. The isolated reports identify all sixteen. The [translator code](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/src/twin.rs) explains why twins arise. Which part of the translator lost those particular comparisons remains an open question.
 
+## The seven slips
+
+[The memory record](citation-limits.json) matches the `proved` kernel’s seven `not checked` lines to [the thirty-nine quotation lists](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean). The first run on the amended drafts retained every requested declaration. The `new` kernel checked 4,116 modules. The `proved` kernel reported seven per-task memory limits and the combined command exited with status 3. We counted this as a failed attempt.
+
+For the next run we compared all 4,016 files under `out`, including the two TSV files. The recorded digest is SHA-256 over the concatenation, in sorted relative path order, of each lowercase SHA-256 digest, two spaces, the path starting with `out/`, and a newline. Both passes used one task at a time, a step limit of 500,000,000 and the same arguments to `check.py`. The per-task memory allowance went from 6 GiB to 30 GiB. The latter is an allowance, not a measurement of peak use.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

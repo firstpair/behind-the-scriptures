@@ -164,6 +164,37 @@ We took the [sixteen volumes](https://github.com/firstpair/behind-the-scriptures
 
 An isolated comparison had told us how to proceed. We still owed the reader a check of the whole parcel, from an empty desk, by both kernels.
 
+## The whole of the Law
+
+For forty minutes the signs were excellent. The first group to refuse Job let it through. The next two passed the rest of the volumes. The final count came up on the screen. All 138,265 declarations kept. Nobody left out.
+
+The first kernel went through 4,116 modules. The second went through the same modules and brought back [seven slips of paper](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/citation-limits.json).
+
+We put them in a familiar order. Genesis. Exodus. Leviticus. Numbers. Deuteronomy. Psalms. Isaiah.
+
+We were rather taken with that list. The whole of the Law, followed by a representative of the Writings and a representative of the Prophets. What had the computer discovered about the Bible?
+
+We tried a little experiment. Forget the traditional divisions. Give each book one mark every time it occurs on a card in the quotation directory. Put the books in order of marks. Keep the first eight.
+
+| Book | Marks | Did the kernel run out of room? |
+| --- | ---: | --- |
+| Leviticus | 544 | Yes |
+| Deuteronomy | 441 | Yes |
+| Exodus | 309 | Yes |
+| Numbers | 292 | Yes |
+| Psalms | 287 | Yes |
+| Genesis | 247 | Yes |
+| Isaiah | 192 | Yes |
+| Proverbs | 168 | No |
+
+We had our seven, exactly. Between them they had 2,312 of the 3,472 cards. All seven slips concerned the work of opening up an equality for a list in the directory. Remember the 6,286 little helpers for Leviticus? Even with their assistance the checker had more work to do.
+
+This makes a good prediction about which files to open. It would be a poor way to estimate how much memory to buy. A card can carry quite a short piece of Hebrew and point to a very long proof. We had found the order in *this* register, with *these* proofs.
+
+Here one must read the small print on the slip. We had been moving the allowance of the whole worker, first to 36 GiB and later to 41. The kernel had its own allowance of 6 GiB for the values it could hold in a single task. We could have doubled the size of the machine and met exactly the same seven limits.
+
+We made a second copy of all 4,016 files the checker would be given from the translation. We compared the copies by digest, left the sixteen repairs alone and began again with an empty cache. This time an individual task could use up to 30 GiB.
+
 ## Which clock finished?
 
 We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.

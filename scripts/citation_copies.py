@@ -43,6 +43,8 @@ def inventory(read):
         if pages != set(range(1, len(pages) + 1)):
             raise ValueError(f"Unexpected Leviticus numbering in {batch}")
         info["leviticus_auxiliaries"] = len(pages)
+        helpers = Counter(n.split("-nat_eq-aux")[0] for n in current if "-nat_eq-aux" in n)
+        info["helpers_by_name"] = dict(sorted(helpers.items()))
         rows.append(info)
         previous = current
     return dict(path=KEY, copies=rows)

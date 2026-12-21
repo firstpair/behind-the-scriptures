@@ -1,0 +1,181 @@
+{
+  "batch": "supplement-Variants.Books.BZep",
+  "unchanged_translator_output_after_repairs": {
+    "files": 4016,
+    "sha256": "9b05f1c9c1b00da6b8d62ce9ac84257a60e335719e9b3d2f40d948346111e343"
+  },
+  "declarations": 138265,
+  "modules": 4116,
+  "targets": 80,
+  "task_gib": 6,
+  "status": 3,
+  "kernel": "proved",
+  "affected": [
+    "ml.Citations.Directory.citations_deu-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_exo-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_gen-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_isa-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_lev-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_num-nat_eq.@unfolding",
+    "ml.Citations.Directory.citations_psa-nat_eq.@unfolding"
+  ],
+  "diagnostic": "the task's values outgrew the memory limit (6GiB per task; the default is 8GiB): if the computation is genuinely this large, raise the limit; usually it unfolds much further than was meant",
+  "lists": [
+    {
+      "book": "Lev",
+      "entries": 544
+    },
+    {
+      "book": "Deu",
+      "entries": 441
+    },
+    {
+      "book": "Exo",
+      "entries": 309
+    },
+    {
+      "book": "Num",
+      "entries": 292
+    },
+    {
+      "book": "Psa",
+      "entries": 287
+    },
+    {
+      "book": "Gen",
+      "entries": 247
+    },
+    {
+      "book": "Isa",
+      "entries": 192
+    },
+    {
+      "book": "Pro",
+      "entries": 168
+    },
+    {
+      "book": "Ezk",
+      "entries": 114
+    },
+    {
+      "book": "Jer",
+      "entries": 98
+    },
+    {
+      "book": "Job",
+      "entries": 94
+    },
+    {
+      "book": "1Ki",
+      "entries": 73
+    },
+    {
+      "book": "2Ki",
+      "entries": 55
+    },
+    {
+      "book": "Ecc",
+      "entries": 54
+    },
+    {
+      "book": "2Sa",
+      "entries": 53
+    },
+    {
+      "book": "Jdg",
+      "entries": 45
+    },
+    {
+      "book": "1Sa",
+      "entries": 44
+    },
+    {
+      "book": "Hos",
+      "entries": 40
+    },
+    {
+      "book": "Sng",
+      "entries": 37
+    },
+    {
+      "book": "Jos",
+      "entries": 29
+    },
+    {
+      "book": "Lam",
+      "entries": 29
+    },
+    {
+      "book": "Dan",
+      "entries": 23
+    },
+    {
+      "book": "Mal",
+      "entries": 23
+    },
+    {
+      "book": "Zec",
+      "entries": 23
+    },
+    {
+      "book": "2Ch",
+      "entries": 21
+    },
+    {
+      "book": "Amo",
+      "entries": 21
+    },
+    {
+      "book": "Est",
+      "entries": 19
+    },
+    {
+      "book": "Neh",
+      "entries": 18
+    },
+    {
+      "book": "Ezr",
+      "entries": 14
+    },
+    {
+      "book": "1Ch",
+      "entries": 12
+    },
+    {
+      "book": "Mic",
+      "entries": 11
+    },
+    {
+      "book": "Zep",
+      "entries": 10
+    },
+    {
+      "book": "Hab",
+      "entries": 8
+    },
+    {
+      "book": "Jon",
+      "entries": 7
+    },
+    {
+      "book": "Jol",
+      "entries": 6
+    },
+    {
+      "book": "Hag",
+      "entries": 5
+    },
+    {
+      "book": "Rut",
+      "entries": 3
+    },
+    {
+      "book": "Nam",
+      "entries": 2
+    },
+    {
+      "book": "Oba",
+      "entries": 1
+    }
+  ]
+}
