@@ -1,8 +1,10 @@
 # Two Talmuds on the same desk
 
-Back at the conversion bench we had to do the same work at the seam between the books. A new Talmud had become available. It was tempting to let the Bible borrow it.
+Which Talmud did we just search?
 
-When the Talmud conversion started in earnest, the Bible worker had already been translating a considerable amount of Talmud. It seemed an obvious kindness to introduce the two workers.
+While we were putting the Bible into Lean we borrowed names, word lists and whole arguments from Verified Talmud. The Bible kept the address of the edition from which we borrowed them. The Talmud went on growing.
+
+By the time a second worker took up the Talmud in earnest, the Bible worker had already translated a considerable amount of it into AnTT. It seemed an obvious kindness to introduce the two workers.
 
 Alexy asked us to find out which shared theorems we had already translated. The question sounded like an afternoon’s work with two alphabetical lists. It produced one of the least intuitive results of the project.
 
@@ -71,4 +73,6 @@ What the observation did change was the way we watched a long run. If the name o
 
 A new release of Verified Talmud reached its public repository during the Bible run. The Bible’s Lake file still referred to [the older revision](https://github.com/firstpair/verifiedtalmud/tree/448b26fac52a38d5c1605f9d49daa2af772ae5df). We checked all 2,517 imported files against that revision and kept the pin.
 
-If we wanted the Bible to use the new collection, we would change the dependency deliberately, rebuild and record the new results. The exact old address is a courtesy to the next reader. That reader can now ask a very good question about the two books, and has both versions necessary to answer it.
+An upgrade would require a new build and a new record of the results. The exact old address is a courtesy to the next reader. With both versions to hand we could ask a question that had been bothering us since we first did the subtraction.
+
+What had disturbed the dependencies of **2,344 proof files** without changing a single letter in the files themselves?

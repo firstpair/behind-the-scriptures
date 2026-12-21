@@ -21,7 +21,7 @@ const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).
       assert.equal(await page.locator("#rail nav a").count(),count)
       assert.equal(await page.locator("#front img").evaluate(img=>img.naturalWidth),1520)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
-      assert.equal(await page.evaluate(()=>[...document.querySelectorAll("a[href^='#']")].every(a=>document.getElementById(a.hash.slice(1)))),true)
+      assert.equal(await page.evaluate(()=>[...document.querySelectorAll("a[href^='#']")].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))),true)
       await page.screenshot({path:path.join(root,"build","reader-"+width+".png")})
       await page.locator(".begin").click()
       await page.waitForSelector("#rail nav a[aria-current]",{state:"attached"})

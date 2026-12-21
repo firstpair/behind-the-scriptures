@@ -78,6 +78,33 @@ A progress report became much more useful when we began to say what was still on
 
 Three workers were already on the extra selection while the main run was finishing. They had their own list of 1,851 names. We could use spare capacity to build some of the Lean modules they would want later. The receiving worker still checked the source digest, the imported objects and the compiler version before using one. This shortened a queue without changing what would count as an answer.
 
+## Trying to get there first
+
+One afternoon we found some spare processors. We thought we could save the reader half an hour.
+
+Three of the remaining parcels would be expensive. We could put them through early and leave the completed work where the ordinary queue would find it. The first was Judith, the one that led us to Esther. That arrangement worked beautifully. The worker took delivery of fifty answers for the price of inspecting a receipt and its contents.
+
+There is an important difference between *ready to be collected* and *I am doing it now*. We had provided for the first message. The second one never went out.
+
+| Job | Early export ready | Ordinary export ready |
+| --- | --- | --- |
+| Concordance, 24 names | 21:36:10 | 22:02:35 |
+| Variants, 28 names | 21:38:06 | 22:08:32 |
+
+The times are in UTC on 20 December 2026. Put a finger on the rightmost entry in the second row. At that moment both of the jobs in the left column were still going. We now had four translators at work on two translations.
+
+We compared the lists of names and the two copies of each export from Lean, byte by byte. The [two comparisons](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/overlap.json) agreed on all 150,116,130 bytes for the concordance. All 152,998,224 agreed for the variants.
+
+A little after 22:10 the two that had started early were dead. The parent programme wrote `-9` twice. That number tells us that a process received a signal to kill it. The worker had a separate counter for processes killed when it ran out of memory. That counter had gone up by two. We had been sharing an allowance of 28 GiB across the whole worker. We had looked at the spare processors.
+
+One of the last messages concerned a result about Exodus. The other concerned Deuteronomy. On the evidence of those messages it would be wonderfully easy to start taking apart two more proofs, as we had done with the pot lid. They told us which term each translator had recently been working on. They could tell us nothing about the fate of either term in a machine with room to finish it.
+
+We let the scheduled copies run, kept the other jobs out of their way and temporarily raised the allowance of the worker to 36 GiB. The same 24 names passed in the concordance and the same 28 in the variants. Each kernel checked 86,636 items for the first group and 87,990 for the second. We changed no proposition in either group.
+
+A little square beside each job would have served us well. Whoever takes the job puts a tick in the square. For two people in a room this is easy enough to arrange. For two programmes on the same machine, taking the job and making the tick have to be one operation.
+
+## Which clock finished?
+
 We can now put a rather good time on the first run. One hour, forty-five minutes and fourteen seconds from its own starting line. That duration leaves out the earlier readings of a changing Bible, the extra selection, the Talmud and the rest of the work of making the two collections available to a reader.
 
 One should always ask which clock finished. In our case one should also ask which Bible.

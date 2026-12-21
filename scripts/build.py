@@ -28,15 +28,16 @@ def run(*cmd):
     sp.run(cmd,check=True)
 
 def combine():
-    refs=re.compile(r"\]\(([0-9A-Za-z\-]+\.md)#([a-z0-9\-]+)\)")
+    refs=re.compile(r"\]\(([\w\-]+\.md)#([\w\-]+)\)")
     def resolve(m):
         file=Path("book")/m[1]
         assert file in chapters, file
-        keys=[re.sub(r"[^a-z0-9 -]","",s.lower()).replace(" ","-")
+        keys=[re.sub(r"[^\w -]","",s.lower()).replace(" ","-")
               for s in re.findall(r"^#+ (.*)$",file.read_text(),re.M)]
         assert m[2] in keys,(file,m[2])
         return "](#"+m[2]+")"
     body="\n\n".join(refs.sub(resolve,p.read_text()) for p in chapters)
+    assert not re.search(r"\]\([^)]*\.md#", re.sub(r"\]\(https://[^)]+\)", "", body))
     Path("build/complete.md").write_text(body)
 
 def pandoc(target,*args):

@@ -1,6 +1,6 @@
 # A proof in three small pieces
 
-The prologue gave away the end of the pot-lid story. The middle is rather more useful to anyone who might have to do the work again.
+How much work had we hidden in `decide`? The first thing to do was to find out how many other proofs it was keeping waiting.
 
 A worker reported two refusals in a batch of 57 targets. The label of the batch began *WorkerProofShift*, which sends a reader in entirely the wrong direction if the reader is looking for the dimensions of Gehenna. It was a group of 24 modules. A scheduling decision had made 55 innocent bystanders wait for two troublesome propositions.
 

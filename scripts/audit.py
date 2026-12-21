@@ -240,7 +240,18 @@ def local():
     check_reports("talmud", ["talmud-batches"], {
         (lem,True):76, (lem,False):79742, (both,False):28270, ("none",True):2})
     samples = read(root/"evidence/replays.json")
-    check(len({r["theorem"] for r in samples}) == len(samples) == 9, "fresh replays")
+    check(len({r["theorem"] for r in samples}) == len(samples) == 11, "fresh replays")
+    overlap = read(root/"evidence/overlap.json")
+    check([overlap["worker_GiB"],overlap["raised_to_GiB"],overlap["oom_kills"]] == [28,36,2], "worker limits")
+    check(len(overlap["jobs"]) == 2, "overlapping translations")
+    for job, amount, size, items in zip(overlap["jobs"], (24,28), (150116130,152998224), (86636,87990)):
+        check(job["targets"] == amount and job["early_translator_return"] == -9, job["batch"])
+        check(job["lean.dump"]["bytes"] == size, "matching exports")
+        for key in ("lean.dump","names"):
+            sample = job[key]
+            check(sample["equal"] and sample["early"] < sample["scheduled"] and
+                  re.fullmatch("[a-f0-9]{64}", sample["sha256"]), job["batch"])
+        check(f"each kernel checked {items} items" in job["scheduled_result"]["verdict"], job["batch"])
     check(len(run["diagnostics"]) == 17, "diagnostic count")
     records = run["diagnostics"]
     check(len({(r["file"],r["snapshot"]) for r in records}) == run["lean_invocation_failures"] == 16,

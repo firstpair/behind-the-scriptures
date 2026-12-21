@@ -8,6 +8,7 @@ import re
 import subprocess as sp
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
+from urllib.parse import unquote
 
 root = Path(__file__).resolve().parents[1]
 base = root/"editions/behind-the-scriptures"
@@ -45,7 +46,8 @@ assert html.count('<div class="tablebox">')==html.count("</table>")
 assert all(not re.match(r"[0-9a-z-]+\.md",link) for link in r.links)
 assert r.cover and r.heads[1:]==headings
 assert len(r.ids)==len(set(r.ids))
-assert all(u[1:] in r.ids for u in r.links if u.startswith("#"))
+for u in r.links:
+    if u.startswith("#"): assert unquote(u[1:]) in r.ids, u
 sources=Counter(u for f in chapters for u in re.findall(r'\]\((https://[^)]+)\)',f.read_text()))
 assert not sources-Counter(r.links)
 print(f"HTML has {len(headings)} sections, all internal links and {len(sources)} cited URLs.")

@@ -2,7 +2,7 @@
 
 Follow a link to the discussion of a passage. Numbers follow the individual source registers. For differences between editions, the rows name the edition or the language of the particular address.
 
-## Biblical passages
+## From Genesis to Chronicles
 
 | Passage | Question in the book |
 | :-------------- | :---------------------- |
@@ -10,11 +10,12 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Genesis 2:13 and Sirach 24:37 | [Which water is Gihon?](08b-two-simons.md#two-waters-with-one-number) |
 | Genesis 7:22, 8:1 and Esther 7:10 | [The king’s anger and the missing two words](08e-seven-more.md#the-missing-middle) |
 | Genesis 10:2 and Ezekiel 38:2 | [A son and a country called Magog](01-magog.md#what-was-on-the-cards) |
+| Genesis 34:1–2 | [The woman behind a pronoun](09a-small-yoke.md#her) |
 | Genesis 41:1–32 | [Why Joseph’s two dreams can shorten a proof about frogs](06b-frogs.md#what-joseph-did-for-the-frogs) |
 | Genesis 49:32, Hebrew | [Eight words with no direct parallel](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Exodus 8:3–13 | [The frogs left in the river](06b-frogs.md#an-exception-for-the-river) |
 | Exodus 13:11–16 and 34:18 | [A premise about departure and arrival](11-diagnosis.md#warnings-worth-listening-to) |
-| Numbers 11:5 | [A catalogue entry for a fish](08a-the-fish.md#the-fish-i-filed-under-a) |
+| Numbers 11:5 | [A catalogue entry for a fish](08a-the-fish.md#the-fish-we-filed-under-a) |
 | Numbers 11:5 and Proverbs 30:20 | [Does eating settle it?](08d-naomi.md#what-the-woman-ate) |
 | Numbers 13:6 and 1 Chronicles 5:14 | [Two entries for the printed name Huri](01-magog.md#two-names-a-few-thousand-lines-apart) |
 | Ruth 1:13 and Ezekiel 27:5, 7 | [What an anchor has to do with waiting](08d-naomi.md#the-thirty-second-word) |
@@ -27,11 +28,16 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | 1 Kings 14:15 | [The dry reed](02-the-lamb.md#a-reed-and-a-superfluous-instruction) |
 | 1 Chronicles 2:11–12 and 2 Chronicles 3:17 | [Booz and a pillar](08a-the-fish.md#one-correction-and-two-answers) |
 | 1 Chronicles 2:30–31 | [Appaim and Apphaim](01-magog.md#two-names-a-few-thousand-lines-apart) and [a surviving label](08b-two-simons.md#a-son-in-the-wrong-drawer) |
+
+## From Tobit to Revelation
+
+| Passage | Question in the book |
+| :-------------- | :---------------------- |
 | Tobit 4:1 | [Two men called Tobias](08b-two-simons.md#at-the-gate) |
 | Tobit 5:17 and 6:1–3, Russian | [The dog, the tears and the Tigris](13-the-dog.md#where-the-dog-went) |
 | Job 38:23 and Isaiah 51:8, Russian | [A shore and a wave that vanish](08c-soundings.md#five-thousand-springs) |
 | Psalm 22:2, 21–22, Hebrew | [The two animals at 21:21](13b-esther.md#a-visit-to-the-psalter) |
-| Psalm 39:3, Hebrew 40:3 | [The man on the rock and Jonah in the fish](08e-seven-more.md#the-first-reader-i-should-like-to-have) |
+| Psalm 39:3, Hebrew 40:3 | [The man on the rock and Jonah in the fish](08e-seven-more.md#a-reader-for-the-first-edition) |
 | Psalm 151:1–7, Russian | [One brother is enough](13-the-dog.md#after-the-last-psalm) |
 | Song of Songs 1:1, Hebrew | [The separate heading](13-the-dog.md#the-difference-between-nothing-and-nothing) |
 | Sirach 15:14–18 | [Fire and water](06b-frogs.md#the-choice-that-needed-no-choice) |
@@ -46,7 +52,7 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | Acts 27:2–6, 41 and 28:11 | [Two ships of Alexandria](13b-esther.md#two-ships-of-alexandria) |
 | Acts 27:26–35 | [The two soundings and the bread](08c-soundings.md#where-to-stop-a-story) |
 | Acts 27:30–32 and 28:1 | [The boat, the ropes and Paul in Russian](08c-soundings.md#the-boat-they-let-go) |
-| Hebrews 6:17–20 | [An anchor beyond the veil](08e-seven-more.md#the-first-reader-i-should-like-to-have) |
+| Hebrews 6:17–20 | [An anchor beyond the veil](08e-seven-more.md#a-reader-for-the-first-edition) |
 | Revelation 20:7–9 | [Whom does the index mean?](01-magog.md#can-the-computer-tell-us-whom-john-meant) |
 | Revelation 22:21 | [Looking one verse beyond the end](03-whole.md#the-trip-to-the-end-of-revelation) |
 
@@ -56,19 +62,34 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 | :-------------- | :---------------------- |
 | Mishnah Berakhot 1:1 | [A missing theorem](05-night.md#the-missing-address), [the meaning of every](06b-frogs.md#the-traffic-in-the-other-direction) and [a test at midnight](15-a-readers-bench.md#the-pencil) |
 | Bava Batra 2a:1 to 17a:7 | [The partners and the promise to return](16-return.md#the-partners) |
-| Bava Batra 73a:3–4 | [An inventory and a question from Naomi](08d-naomi.md#what-comes-with-the-ship) |
 | Bava Batra 14b:8–10 | [Why the Tanakh counts the Twelve together](03-whole.md#the-book-small-enough-to-lose) |
+| Bava Batra 73a:3–4 | [An inventory and a question from Naomi](08d-naomi.md#what-comes-with-the-ship) |
+| Bava Batra 120a:2–3 | [Jochebed and the two names of a proof](09d-jochebed.md#the-palanquin) |
 | Bava Batra 123b:3–4 | [Seven men and six spellings](01-magog.md#seven-men-six-spellings) |
+| Bava Kamma 14b and Eruvin 93b | [Both men on the same page](09b-objection.md#a-letter-and-an-objection) |
+| Bava Kamma 32a:20–32b:1 | [The runner and the unfinished sentence](09e-the-turn.md#a-man-in-a-hurry) |
 | Bava Kamma 60b:2–3 | [Does the hour matter?](11-diagnosis.md#warnings-worth-listening-to) |
 | Bava Metzia 93b:15–19 | [The shepherd and the lion](13b-esther.md#him) |
+| Berakhot 3b:15 | [Two days or two hours?](09c-second-name.md#the-third-month) |
 | Chagigah 13b:2 | [Two lights](04-five-words.md#two-lights) and [their translation cost](09-the-import.md#the-expensive-flash) |
 | Chullin 6b:5 and 7a:4–9 | [What the city can learn from a leaf](06-the-second-reading.md#the-reward-of-one-letter) |
-| Eruvin 19a:16–19 | [Seven names for Gehenna](08e-seven-more.md#the-first-reader-i-should-like-to-have) |
+| Eruvin 19a:16–19 | [Seven names for Gehenna](08e-seven-more.md#a-reader-for-the-first-edition) |
+| Gittin 55b | [An attendant who shares a spelling](09e-the-turn.md#the-last-man-out) |
+| Horayot 10b:11 and Nazir 23a:17 | [Where Dinah enters the imports](09a-small-yoke.md#her) |
+| Ketubot 61b:10 | [A sailor’s absence](09c-second-name.md#the-third-month) |
+
+## Babylonian Talmud from Megillah to Zevachim
+
+| Passage | Question in the book |
+| :-------------- | :---------------------- |
+| Megillah 9b:3 | [The hare in the translation](09c-second-name.md#a-hare-at-usha) |
 | Megillah 15b:7–8 | [The identity of a man](13b-esther.md#him) and [a correction between quotations](13b-esther.md#change-one-word) |
 | Moed Katan 16a:11 | [A proof hidden in another file](12-the-last-mile.md#a-man-called-adda-mari) |
 | Pesachim 94a:4–8 | [Two possible denominators](16-return.md#who-is-being-answered) |
 | Pesachim 94a:9 | [The pot lid](00-the-lid.md#a-kitchen-measure), [three refusals](10-sixty.md#a-record-of-three-refusals) and [the refutation](16-return.md#who-is-being-answered) |
 | Rosh Hashanah 12a:4 | [The two words spelt exactly alike](08e-seven-more.md#one-last-letter) |
+| Shabbat 54b:15 | [Is the answer a man’s name?](09a-small-yoke.md#where-to-put-the-stop) |
+| Shevuot 34a:4 | [An objection](09b-objection.md#two-kinds-of-or) and [twelve ways of filing it](09b-objection.md#a-trial-with-twelve-outcomes) |
 | Sukkah 5b:5–6 | [A second slow translation](09-the-import.md#the-expensive-flash) |
 | Taanit 10a:9–10 | [A parallel account with different endings](16-return.md#the-last-word) |
 | Yoma 75a:6–7 | [Little fish in water jars](08d-naomi.md#what-the-woman-ate) |
@@ -79,9 +100,19 @@ Follow a link to the discussion of a passage. Numbers follow the individual sour
 
 | Passage | Question in the book |
 | :-------------- | :---------------------- |
+| Eruvin 8:3:4 | [A comma’s worth of difference](09c-second-name.md#what-is-a-comma-worth) |
+| Ketubot 5:7:1 | [How long is the third month?](09c-second-name.md#the-third-month) |
+| Ketubot 10:3:2 | [Which Joḥanan should we change?](09c-second-name.md#read-it-twice) |
+| Maaser Sheni 1:1:19 | [A blank and a coin](09c-second-name.md#the-blank-and-the-coin) |
 | Nedarim 6:8:3 | [Endives in two years](06-the-second-reading.md#two-quiet-exceptions) |
+| Niddah 4:2–7 | [Six additions from Venice](09e-the-turn.md#the-last-blank) |
+| Sanhedrin 1:2:30 | [Father or authority?](09c-second-name.md#a-hare-at-usha) |
+| Sotah 2:5:8 and Taanit 2:1:8 | [Shemaiah and Shemaya](09e-the-turn.md#the-last-man-out) |
 | Sotah 7:5:2 | [Who could have copied the inscription?](06-the-second-reading.md#two-quiet-exceptions) |
-| Terumot 8:3:29 | [Which Yoḥanan was the father?](01-magog.md#the-fourth-word) |
+| Taanit 4:5:18 | [Two headings for a high priest](09a-small-yoke.md#five-words-for-one-man) |
+| Terumot 8:3:29 | [Which Yoḥanan was the father?](01-magog.md#the-fourth-word) and [the testimony of the French](09c-second-name.md#a-hare-at-usha) |
+| Yevamot 10:7:8 | [Two lists and two Calebs](09e-the-turn.md#two-ways-of-being-whole) |
+| Yevamot 16:5:5 | [The names in the caravan](09c-second-name.md#when-to-leave-the-names-reversed) |
 
 ## A reader’s route through the two indexes
 
@@ -100,3 +131,17 @@ These links open the corresponding entries at [Bible.yachts](https://bible.yacht
 | [The anchor and the veil](https://bible.yachts/#voyage/Heb.6.17) | At Hebrews 6:19–20 follow hope and the forerunner to their common destination. |
 
 For the experiment in [following a quotation](08e-seven-more.md#try-the-two-searches), use the two verses in the first exercise, Numbers 11:5 and Proverbs 30:20. The readings meet in Yoma 75a:6–7.
+
+## A reader’s route through the Talmud
+
+Download the [standalone index for Verified Talmud 1.0](https://github.com/firstpair/verifiedtalmud/releases/download/v1.0.0/verified-talmud-1.0.0-index.html) and open it in a browser. These exercises use the 3,300 entries in that release. The entries in a running website may belong to a different edition.
+
+| In Names, try | Then try |
+| :------------- | :------------------------------- |
+| `rava-bar-ulla` | Compare `rabbah-bar-ulla`. Which final letter changes in the first Hebrew word? Read Shevuot 34a:4. |
+| `yokheved` | Find the same woman by typing Jochebed. Whose wedding is being discussed at Bava Batra 120a? |
+| `dinah` | Follow the reference to Nazir 23a:17. Which word would a search for her name have missed? |
+| `shemaya-the-teacher` | Compare `shemaiah`. Whose presence at Jerusalem Sotah 2:5:8 helps you decide? |
+| `caleb` | Look for the second entry under `caleb-b-hesron`. In Passages try `JT Yevamot 10:7:8`. What is the price of identifying the two men? |
+
+Finally try `rav-huna-b-nira`. When the search fails, look up Shabbat 54b:15 in Passages. Put your stop after Huna.

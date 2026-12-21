@@ -121,4 +121,4 @@ There is another risk in reporting savings. A change in a central catalogue can 
 
 At the end, we asked for much more than a terminal full of good news. We wanted one snapshot, one selection of named theorems, and one accepted batch for each name. We wanted the current Bible files to give us the same digest as the selection. We wanted a Git commit for the reader to fetch.
 
-What on earth had kept the source moving? For the next five chapters we give the desk to Codex, who was putting the Bible into Lean. The first item to come out of the catalogue was an unexpected one.
+What kept the source moving? In a single pass over the English Bible we made 560 local replacements in 522 verses. One of the most instructive repairs in the whole enterprise is missing from that list. To find it we have to go back to the first catalogue of names.

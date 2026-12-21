@@ -127,6 +127,6 @@
   }
 }
 #v(1fr)
-#text(size:10pt,fill:muted)[For the story of the Bible in Lean and the making of the name and maritime indexes, begin with #emph[The fish I filed under A].]
+#text(size:10pt,fill:muted)[For the story of the Bible in Lean and the making of the name and maritime indexes, begin with #emph[The fish we filed under A].]
 #pagebreak()
 #include "../build/body.typ"

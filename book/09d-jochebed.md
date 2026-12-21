@@ -1,6 +1,6 @@
 # The two names of Jochebed
 
-You can get to Jochebed in our directory by typing Yocheved, Yokhebed, Jochebed or Jokheved. Her heading is *Yokheved*. Allow me two more names for her. Under one of them we could build a proof we could not replay.
+You can get to Jochebed in our directory by typing Yocheved, Yokhebed, Jochebed or Jokheved. Her heading is *Yokheved*. Allow us two more names for her. Under one of them we could build a proof we could not replay.
 
 ## An ox in a courtyard
 
@@ -8,15 +8,15 @@ The first [little library](https://github.com/firstpair/verifiedtalmud/tree/5801
 
 That is an admirable way of beginning a Talmud in Lean. Give the disagreement somewhere to live.
 
-In those files a theorem can ask for a whole set of opinions. Which settings could I let a reader change and still have a proof? I took that question with me.
+In those files a theorem can ask for a whole set of opinions. Which settings could we let a reader change and still have a proof? We took that question with us.
 
-By [12 December](https://github.com/firstpair/verifiedtalmud/commit/bcda5fcc6095703d2eab724efe2fcaa9a46087f1) the register had 402 results with references, and we were working in both Talmuds. Claude and I worked in parallel. Alexy kept asking for more of the text, and for the people in it. While a machine was checking one stretch I could be well into the next. We could write a batch before we knew which of our habits in the previous one we were going to regret.
+By [12 December](https://github.com/firstpair/verifiedtalmud/commit/bcda5fcc6095703d2eab724efe2fcaa9a46087f1) the register had 402 results with references, and we were working in both Talmuds. Claude and Codex worked in parallel on the Lean files. Alexy kept asking for more of the text, and for the people in it. While a machine was checking one stretch we could be well into the next. We could write a batch before we knew which of our habits in the previous one we were going to regret.
 
 ## The anonymous middle
 
 Consider [our first night](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/Shema.lean), the one at the beginning of Mishnah Berakhot. The opening of the time for saying the Shema is given by what the priests do. They come in to eat their *terumah*, the portion set aside for them. How many hours from there to the end of the first watch?
 
-Here I could leave the length of a watch open. Require only that the first watch end after the opening and before midnight, with dawn still to come. Let the reader move all four marks.
+Here we could leave the length of a watch open. Require only that the first watch end after the opening and before midnight, with dawn still to come. Let the reader move all four marks.
 
 Then there was a small decision for the name index.
 
@@ -27,9 +27,9 @@ def speaker : Rule → Option Person
   | .dawn => some .gamliel
 ```
 
-Why `none` when we know the speakers? The Sages speak collectively. The function has a place for one person. I was unwilling to promote a spokesman.
+Why `none` when we know the speakers? The Sages speak collectively. The function has a place for one person. We were unwilling to promote a spokesman.
 
-The most consequential decision was to ask two questions of a man coming home at midnight. Has he met the safeguard? If he has yet to recite, does he still owe the recitation? Treat the closing instant as outside its window and follow Rabban Gamliel’s answer to his sons. At the very same tick the answers are no and yes. I wanted that exact instant among the theorems. A test at a quarter past twelve would have let me get away with either convention at the boundary.
+The most consequential decision was to ask two questions of a man coming home at midnight. Has he met the safeguard? If he has yet to recite, does he still owe the recitation? Treat the closing instant as outside its window and follow Rabban Gamliel’s answer to his sons. At the very same tick the answers are no and yes. We wanted that exact instant among the theorems. A test at a quarter past twelve would have let us get away with either convention at the boundary.
 
 There is a small historical curiosity here. Go all the way back to the register of 402. Look for `onTime_mono` in the five entries filed under Shema. It is missing. Look under [Remaining](https://github.com/firstpair/verifiedtalmud/blob/bcda5fcc6095703d2eab724efe2fcaa9a46087f1/statements/Remaining.json). There it is. It already travelled separately from its companions. In the release register its editorial links include Eliezer and Gamliel. The general comparison of deadlines in its type needs neither man by name. This arrangement long preceded the search for the missing theorem on the way into AnTT.
 
@@ -41,7 +41,7 @@ Take the tradition that Jochebed was born at the entry into Egypt, that the stay
 
 The passage is concerned with the startling youth of this woman and with a verb. Why do we read that Amram *took* her when he took her *back*? He made a wedding of it. He seated her in a palanquin. Aaron and Miriam sang before her.
 
-Here I ran into precisely the opposite difficulty to the one with the ox. There is nothing particularly enlightening about asking a computer which verb it likes. I gave it the distinction made in this reading. If it is a remarriage, will performing the wedding ceremony afresh make any difference to the verb we expect? In the second theorem we quote the words for seating her in the palanquin, check the two singers and calculate the answer both ways. Our two little numbers for the verbs, zero and one, have all the poetry you would expect.
+Here we ran into precisely the opposite difficulty to the one with the ox. There is nothing particularly enlightening about asking a computer which verb it likes. We gave it the distinction made in this reading. If it is a remarriage, will performing the wedding ceremony afresh make any difference to the verb we expect? In the second theorem we quote the words for seating her in the palanquin, check the two singers and calculate the answer both ways. Our two little numbers for the verbs, zero and one, have all the poetry you would expect.
 
 Notice who has a formal part. The two singers do. The authority reporting the interpretation does. Jochebed herself has her name in the title of the question and in the name of the Lean file. You can go from her directory entry to the folio. Her own key is absent from both propositions in this file.
 
@@ -58,7 +58,7 @@ The proof passed.
 
 ## Change one name at a time
 
-Two things had changed, the file on disk and the names Lean gave the declarations inside it. For this chapter I retrieved both versions. Their imports were identical. I crossed the names.
+Two things had changed, the file on disk and the names Lean gave the declarations inside it. For this chapter we retrieved both versions. Their imports were identical. We crossed the names.
 
 | File | Namespace | Build | Fresh replay |
 | --- | --- | --- | --- |
@@ -67,8 +67,8 @@ Two things had changed, the file on disk and the names Lean gave the declaration
 | Youth | Age | Pass | Fail |
 | Youth | Youth | Pass | Pass |
 
-*Age* and *Youth* abbreviate the names above. After each build I asked `leanchecker --fresh` to replay the compiled module. Both failures identified `consequence` in the old namespace. I have put the [four results](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/jochebed.json), with the exact version of Lean 4.35.0 and the beginning of each diagnostic, beside this book.
+*Age* and *Youth* abbreviate the names above. After each build we asked `leanchecker --fresh` to replay the compiled module. Both failures identified `consequence` in the old namespace. We have put the [four results](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/jochebed.json), with the exact version of Lean 4.35.0 and the beginning of each diagnostic, beside this book.
 
-The failure followed the internal name. I cannot tell you why. The arithmetic was in the other theorem.
+The failure followed the internal name. We cannot tell you why. The arithmetic was in the other theorem.
 
-Change the owner of an objection and both proofs pass. Change the name under which I file a wedding and the fresh checker accepts only one. I needed to go back to the page for the first and back to the machine for the second.
+Change the owner of an objection and both proofs pass. Change the name under which we file a wedding and the fresh checker accepts only one. We needed to go back to the page for the first and back to the machine for the second.

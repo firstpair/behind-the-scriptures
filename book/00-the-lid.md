@@ -58,9 +58,13 @@ Those two questions belong together. A machine that checks our reading down to t
 
 ## How to read this account
 
-We begin at the conversion bench. We have the Lean sources, working snapshots, diagnostic messages, the translated declarations and the reports of the checkers. We watched the sources change while the workers ran. Where an earlier version failed and a later version passed, we can show the difference. Midway through, [Codex takes up the story from the Bible side](08a-the-fish.md#the-fish-i-filed-under-a), in the first person. For five chapters we follow the making of the Lean text and its indexes, then return to the people trying to translate a moving book.
+Three questions kept interrupting us. **Who is speaking? Which words have we counted? What, exactly, has the machine checked?** A change of speaker could cost us a theorem. Sometimes it cost us nothing at all. Those were the cases we came to fear.
 
-The subtitle records the ambition and the authors’ claim of priority. We have no independent survey establishing priority across all editions or formalisation projects. Here “whole” concerns the reach of particular collections, editions and registers. A reader will find a count of paragraphs cited, another of verses addressed, another of propositions checked. Each answers a different question. There is room for a lifetime of further readings inside a single paragraph that already has a tick beside it.
+The *we* in these pages brings together Alexy Khrabrov and the work of Claude and Codex across several sessions. While one of us was putting a passage into Lean, another might be trying to carry yesterday’s reading of it into AnTT. We have put the two accounts side by side. Follow [a fish into an alphabetical index](08a-the-fish.md#the-fish-we-filed-under-a) or [a calf into a directory of rabbis](09a-small-yoke.md#the-rabbi-who-was-a-small-yoke) and you will see why a book might change between one reading and the next.
+
+We have the successive texts, the receipts for the translations and the messages the checkers left us. For this book we also went back and tried to get things wrong on purpose. When we have tampered with a text, we tell you what we changed and how to repeat the experiment.
+
+In the subtitle, *first* is our claim for the undertaking as a whole. We know of [earlier work on the Bible](08e-seven-more.md#a-reader-for-the-first-edition) and [another Talmud in Lean](09e-the-turn.md#a-neighbour-on-the-shelf). We have no independent survey establishing priority. As for *whole*, a paragraph can have a citation, a verse an address and a proposition a proof. We shall have to count all three. There is room for a lifetime of further readings inside a single paragraph that already has a tick beside it.
 
 We start with a name. In one of the earliest failures we kept, the computer had no difficulty deciding the proposition we gave it.
 

@@ -1,0 +1,60 @@
+{
+  "snapshot": "56f80f11d901674e55538594695637db2ef06aa7",
+  "worker_GiB": 28,
+  "raised_to_GiB": 36,
+  "oom_kills": 2,
+  "jobs": [
+    {
+      "batch": "supplement-Concordance.Names.Y",
+      "early_validated_objects": 3522,
+      "targets": 24,
+      "early_translator_return": -9,
+      "lean.dump": {
+        "early": "2026-12-20T21:36:10+00:00",
+        "scheduled": "2026-12-20T22:02:35+00:00",
+        "bytes": 150116130,
+        "sha256": "11627ba8b3fb4620ae56ee607281cf9183c96d6804724f093349e6f89657097e",
+        "equal": true
+      },
+      "names": {
+        "early": "2026-12-20T21:35:57+00:00",
+        "scheduled": "2026-12-20T22:02:30+00:00",
+        "bytes": 701,
+        "sha256": "a6afa0de8380467fd17fc16945f0ee234a3253fc24f9748072fad6126dce8716",
+        "equal": true
+      },
+      "last_early_log_entry": "running 45 s: Bible.Citations.pairedDeu (term)",
+      "scheduled_result": {
+        "seconds": 5002.6,
+        "sha256": "4487aa08f8bd11687f6170617e081ce96c4765aa3f40653cec17369279300717",
+        "verdict": "PASSED: 69720 of 69720 declarations; each kernel checked 86636 items. The axioms and statements, with all that they mention, are in /data/runs/56f80f11d901674e55538594695637db2ef06aa7/supplement-Concordance.Names.Y/attempt-ytiuuvc7/statements"
+      }
+    },
+    {
+      "batch": "supplement-Variants.Search",
+      "early_validated_objects": 3549,
+      "targets": 28,
+      "early_translator_return": -9,
+      "lean.dump": {
+        "early": "2026-12-20T21:38:06+00:00",
+        "scheduled": "2026-12-20T22:08:32+00:00",
+        "bytes": 152998224,
+        "sha256": "186cc69bfbf012c323da5677880cd3797c0e1a78c6816f5d870703d92c5b65f3",
+        "equal": true
+      },
+      "names": {
+        "early": "2026-12-20T21:37:59+00:00",
+        "scheduled": "2026-12-20T22:08:20+00:00",
+        "bytes": 929,
+        "sha256": "122d2ef59a78b7dd884ac4a9adebf2753a456707f80d7acfb3ed8aca9905e32f",
+        "equal": true
+      },
+      "last_early_log_entry": "running 38 s: Bible.Citations.pairedExo (term)",
+      "scheduled_result": {
+        "seconds": 5347.5,
+        "sha256": "74cf7d8517e8d018943c4cc98235101a8332dbb1cb89fdba1dd8996666e492b7",
+        "verdict": "PASSED: 70370 of 70370 declarations; each kernel checked 87990 items. The axioms and statements, with all that they mention, are in /data/runs/56f80f11d901674e55538594695637db2ef06aa7/supplement-Variants.Search/attempt-xniyc1uz/statements"
+      }
+    }
+  ]
+}

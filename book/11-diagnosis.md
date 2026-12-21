@@ -110,6 +110,21 @@ Here is the guide we wish we had at the beginning. Work down to the first questi
 
 **What did success mean?** Look for every requested name, a statement, an axiom report, the final verdict, the absence of omissions and a way of reproducing the check. Then go back to the passage and try to think of a defensible reading the model has left out.
 
+## When the proof still passes
+
+Here is a more awkward page for the repair manual. Each of these difficulties survived a successful check. They require four different kinds of second reading.
+
+| What passed | What else to read |
+| --- | --- |
+| Appaim’s key identifies a person | His profile still says “Group”. Compare the entry the reader sees. |
+| The Hebrew and the quotation agree | At Shevuot 34a the two keys can agree on the wrong speaker. Read the name against the directory. |
+| The calculation for the runner is complete | Turn the leaf at Bava Kamma 32a. The speaker has yet to finish his sentence. |
+| Jochebed’s wedding compiles | Replay the compiled declarations in a fresh checker. Keep the internal names in the record. |
+
+The first two suggest an experiment you can do before writing another line of proof. Keep the conclusion you want on a slip of paper. On a second slip write the smallest change that would make you withdraw it. Now point to the part of the proof that ought to fail. If there is nowhere to point, you have found a piece of the argument that is still in your keeping.
+
+Try this with a reader who disagrees with you. In Shevuot we might each have suggested a different speaker. In Bava Kamma we would probably have agreed about the speaker and disagreed about where to put the bottom of the page. We shall try the experiment once more [with a dog and two lions](13b-esther.md#change-one-word).
+
 ## The asymmetric price of a mistake
 
 If we decline to reuse a good proof we spend extra computer time. If we reuse a proof of a subtly different proposition, we can mislead every reader who follows the link. If we stop a run because a dependency changed, we can start again. If we let reports for two incompatible sources masquerade as a single edition, we have given the next editor a detective story.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recount the registers cited in The fish I filed under A without changing checkouts."""
+"""Recount the registers cited in The fish we filed under A without changing checkouts."""
 import argparse
 from collections import Counter
 from datetime import datetime

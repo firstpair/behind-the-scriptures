@@ -8,7 +8,7 @@ We measured the length of each answer when the checker prints the statement of t
 
 ## Two ships of Alexandria
 
-Paul travels towards Rome. Partway through the voyage he boards a ship of Alexandria. The ship breaks up. A little later he boards a ship of Alexandria.
+We left Paul in [the last night of the voyage](08c-soundings.md#the-boat-they-let-go), aboard a ship of Alexandria. The ship breaks up. A little later he boards a ship of Alexandria.
 
 A reader receives some assistance here from the condition of the first vessel.
 
@@ -44,6 +44,8 @@ She has a line from the psalm for the dog. She takes back what she has called hi
 
 Look across the bottom two rows. In [Douay](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Canon/Books/BPsa.lean#L369) 21:21 gets you the dog. In [Martini](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Versions/it/BPsa.lean#L359) it gets you the lion. The [table of parallels](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Psalter/Verses.lean#L348) and the [directory of quotations](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Citations/Directory.lean#L2454) will get you back to the same two paragraphs in Megillah.
 
+In the story of [Dinah](09a-small-yoke.md#her) a pronoun had been enough to bring a woman into our directory. Here we have another pronoun and two candidates.
+
 Whom did she call a dog?
 
 ## Him
@@ -61,6 +63,8 @@ On the reading the Kollel traces through Yaakov Emden to his father, the two par
 We followed that lovely detour into the [formal file for the flock](https://github.com/firstpair/verifiedtalmud/blob/104d875724e467f272a579a858723d1e6e183a18/VerifiedTalmud/FlockExemptions.lean). Its two results take up a different question on the same page. When can one wolf count for as much as two? There is no way to put the lion into the argument by supplying a particularly large number of wolves.
 
 ## Change one word
+
+Take out the two slips of paper. On the first write *Esther called him a lion*. On the second, *She called him a dog twice*. Where ought the proof to break?
 
 We made a copy of the Talmud file and took the [three short Psalm proofs](https://github.com/firstpair/verifiedbible/blob/47c31b014bdcd31ff7e5e8c7efe84ee8a9f590a5/Quotations.lean#L26353) out of their very large file. Each uses both results about Esther. We could now carry a little collection of five theorems from Lean to AnTT in a room of its own.
 

@@ -40,6 +40,8 @@ That small act of putting the choice on the page is a gift to the next reader. T
 
 The last word of the paragraph we began with is still outside the seven words checked by our theorem. We have a better question about it now.
 
+Think of the company we have picked up on the way back here. A woman on the road to Bethlehem supplied a word for the sale of a ship. A calf lost its yoke and our directory lost a rabbi. We took a fish out of the names in Numbers and came back to the very same verse to ask whether there had been fish in it at all. Each time, the most useful thing we kept was the address.
+
 ## The partners
 
 When we sorted the Talmud receipts, a batch about the ends of chapters came out at the other end of the table from the two results about the world. The first file in that batch begins with a wall.

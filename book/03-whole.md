@@ -22,7 +22,15 @@ To understand how a reader can use the table, imagine a theorem comparing the be
 
 The majority of the Babylonian collection is reached only through ranges. In the Jerusalem collection the greater part is cited individually. One percentage for coverage would have hidden a substantial difference in the reading experience.
 
-The release also reports 66,391 lists of words checked against 61,421 original-language paragraphs in work spread across 33,049 Lean files. That audit asks a more intimate question. Do these stored words agree with a witness to the text? It deserves its own count. We could add a citation spanning an entire tractate without checking one additional word.
+Now try the dart a second time. Could we give the reader **all the words** of the paragraph from the Hebrew and Aramaic excerpts checked against the text? The release records 66,391 lists in work spread across 33,049 Lean files. Those lists touch 61,421 paragraphs. For this book we counted how far into each paragraph they went.
+
+| What we can recover from the lists | Paragraphs |
+| --- | ---: |
+| Every word | 61,133 |
+| Some of the words | 288 |
+| No words | 32,624 |
+
+All 94,045 have citations. We could extend a citation across an entire tractate without checking one additional word. And once, in all those thousands of paragraphs, it took [two lists to recover every word](09e-the-turn.md#two-ways-of-being-whole). Keep an eye out for Caleb.
 
 ## The trip to the end of Revelation
 

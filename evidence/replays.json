@@ -40,6 +40,16 @@
     "native_items": 1053
   },
   {
+    "theorem": "Talmud.EstherInTheHouseOfIdols.consequence",
+    "batch": "VerifiedTalmud.ErAndOnanAndTheSameDeath-24",
+    "translated": "ml.VerifiedTalmud.EstherInTheHouseOfIdols.Talmud-EstherInTheHouseOfIdols-consequence",
+    "items_per_kernel": 8525,
+    "axioms": "\"Prim.Axiom.lem\"",
+    "batch_native_items": 3695,
+    "other_items": 1948,
+    "native_items": 302
+  },
+  {
     "theorem": "Talmud.FieldVegetables.same_years",
     "batch": "VerifiedTalmud.FieldIncomeBeforeFinalPayment-24",
     "translated": "ml.VerifiedTalmud.FieldVegetables.same_years",
@@ -48,6 +58,16 @@
     "batch_native_items": 4689,
     "other_items": 18,
     "native_items": 0
+  },
+  {
+    "theorem": "Talmud.FlockExemptions.exception",
+    "batch": "VerifiedTalmud.FlockCriteria-24",
+    "translated": "ml.VerifiedTalmud.FlockExemptions.exception",
+    "items_per_kernel": 8403,
+    "axioms": "\"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+    "batch_native_items": 3170,
+    "other_items": 4570,
+    "native_items": 1873
   },
   {
     "theorem": "Talmud.InscribedStones.successful_copy",

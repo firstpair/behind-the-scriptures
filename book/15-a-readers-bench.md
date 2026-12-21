@@ -148,7 +148,7 @@ Talmud.FieldVegetables.same_years
 Talmud.InscribedStones.successful_copy
 ```
 
-For these three, replace the prefix `Talmud.` with `ml.VerifiedTalmud.` to get the argument to `--show`. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the [record of nine fresh checks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json).
+For these three, replace the prefix `Talmud.` with `ml.VerifiedTalmud.` to get the argument to `--show`. The spelling of the rest happens to carry across unchanged. As we saw with the evening prayer, this shortcut can let you down. You can look up the actual translations in the [record of fresh checks](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/replays.json).
 
 Try predicting the order of these three by the number of items checked in each batch. Then try ordering them by the number of items on which the individual theorem rests.
 
@@ -159,5 +159,17 @@ Try predicting the order of these three by the number of items checked in each b
 | The stones | 10,430 | 18 |
 
 We have put the smallest batch first. It contains the proof with the longest list of dependencies of these three. Now look at the last word on each theorem’s own line. Twice you should read `none`.
+
+## Whose name is on the door?
+
+Now look for the objection in Esther’s prayer. We extracted the public batch and started again with empty caches. This is the name you can give to `--show`.
+
+```text
+ml.VerifiedTalmud.EstherInTheHouseOfIdols.Talmud-EstherInTheHouseOfIdols-consequence
+```
+
+The name has doubled back on itself. A simple change of prefix would have left us asking for the wrong thing. Each kernel checked 8,525 items. Esther’s theorem rested on 1,948 others. For the shepherd in the discussion of the flock the two figures were 8,403 and 4,570. That little detour in the commentary has taken us into a larger family of dependencies than the prayer that sent us there.
+
+These are replays of the published Talmud. The experiments with the dog and the lion used a separate copy of the earlier text imported by the Bible. A reader repeating the two exercises should expect different totals.
 
 Keep the pencil on the desk. A machine has just finished a great deal of work. It still has no way to tell you which of your two midnight squares you meant to mark.
