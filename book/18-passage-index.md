@@ -138,6 +138,7 @@ Begin with a disagreement. The right column points to a test you can make before
 | A proof depends on an earlier Talmud | [Follow the imports from the Bible](09-the-import.md#which-talmud) |
 | A proof exhausts its allowance of steps | [Keep the conclusion and split the arithmetic](10-sixty.md#hold-the-sentences-still) |
 | Two processes die together | [Compare their inputs and the worker’s memory counter](13c-stopwatch.md#trying-to-get-there-first) |
+| Both kernels run, one after the other | [Time the same proof with two processes](14-the-clock.md#what-does-both-mean) |
 | A refusal names a theorem you never asked for | [Lay out the two copies of Job](14-the-clock.md#job-grows-a-second-flower) |
 | One kernel passes and the other runs out of room | [Count the tails of the list](14-the-clock.md#the-longer-proof) |
 | A proof survives a wrong word | [Try a wrong address as well](13b-esther.md#what-the-italian-says) |

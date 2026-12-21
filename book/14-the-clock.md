@@ -204,3 +204,27 @@ Our correction added 300 bytes to a proof more than three million bytes long. Ea
 Do we really need all three changes? The entries in the list are only 8 and 16, however one computes them. We made [three more copies](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/positions.json). In one we left the length alone, in another the first position, in the third the last. All three proofs failed at the far end of the path.
 
 We could find 8 and 16 by running a finger along a single line of print. A machine checking the two ways of getting those numbers had to go all the way back to Chullin to find the second question.
+
+## What does ‘both’ mean?
+
+We had a proof we could afford to run several times, a clock, and a request from Alexy. Could we get the two kernels to work at once, as the Talmud team had done?
+
+We might have replied that we had been doing so for days. Had we not written `--kernel both` in the command?
+
+Here is the little word we missed in the [programme](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/crates/antt-core/src/lib.rs#L386-L420). It says `for`. When we ask for both, the programme makes a list, `new` followed by `proved`, and works through it in order. We could have put a great many people to work on the first proof check and still had everybody wait for it to finish before starting the second.
+
+We borrowed [a trick from the Talmud reader](https://github.com/firstpair/verifiedtalmud/blob/e1d601e05098562690584c2c913fbd828dc2dcc5/AnTT/check.py#L58-L104). Lay the papers out once. Take a fingerprint of every page. Forbid writing on them. Give each examiner a chair and start them together. At the end check the fingerprints again.
+
+It took us 145 seconds to get the papers ready for Numbers. The original check and its printed report occupied the next 49 seconds. We kept the papers and [tried three arrangements](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/kernel-times.json). Times are in seconds.
+
+| Workers per kernel | new | proved | Whole replay |
+| ---: | ---: | ---: | ---: |
+| 1 | 16.3 | 38.3 | 40.6 |
+| 2 | 9.5 | 25.7 | 27.8 |
+| 3 | 8.5 | 24.0 | 26.0 |
+
+In the first row, how did we get two pieces of work adding up to nearly 55 seconds into 41? The examiners started less than a millisecond apart. Almost all sixteen seconds of the shorter check fitted inside the longer one. The last column includes the time we spent looking after the papers. The second examiner also had to print the full report.
+
+We had allowed the machine more processors as we went. These are single trials. We can say that on this occasion we nearly halved the last 49 seconds. It would be a mistake to halve the 194. We had done absolutely nothing to the first 145.
+
+The two little numbers in dispute still occupied two places in a list. Each examiner checked 16,294 items. All 116,671,199 bytes of the second examiner’s report came back the same.

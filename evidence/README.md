@@ -275,6 +275,14 @@ python3 scripts/numbers_path.py lists positions
 
 The second output is the final directory draft. The separate volume repairs are still needed. The book’s release checks use all the declarations of the complete batches with their requested targets and the original per-task limits.
 
+## Running the kernels together
+
+[Four readings of the clock](kernel-times.json) refer to the accepted, isolated Numbers proof above. The first is the difference between two whole-second messages from the upstream driver. Its `--kernel both` loop ran `new`, then `proved`. The three later readings are wall times for separate processes on one frozen set of checked files. For a trial subtract each start from its own end. The enclosing command includes hashing, changing permissions and restoring them. The clock readings are Unix seconds.
+
+The input was the same 4,211 modules in all three replays. The cache digest uses SHA-256 of a JSON list in sorted path order with each entry holding a relative path and its file digest, or null for a directory. The check ran with the natural-number extension, the same three permitted axioms, 6 GiB per task, 500,000,000 steps and 1,073,741,823 arena nodes. The `proved` process printed `ml.Base.Choice.eps_exists` and `ml.Citations.Directory.citations_num-nat_eq`. Its complete output, starting with `kernel: proved` and ending with `passed` and a newline, matched the corresponding part of the first run. The individual target’s file in [positions.json](positions.json) excludes the header, axioms, choice lemma and final verdict.
+
+The processor quotas were 0.95, 2, 4 and 5 cores respectively. The last trial allowed six worker threads to share five cores. Other jobs shared the virtual machine. We report one observation in each configuration. The comparison changes both scheduling and processor allocation. It cannot estimate the gain from either change alone. The [Talmud runner](https://github.com/firstpair/verifiedtalmud/blob/e1d601e05098562690584c2c913fbd828dc2dcc5/AnTT/check.py) supplied the method.
+
 ## The moving register
 
 The [sequence of starts](snapshots.csv) gives each worker dispatch a consecutive number. A repeat of a snapshot is a separate start. The final snapshot starts at 174. A zero in the superseded column says only that the log did not record supersession for that start. Output streams can interleave. We counted the phrase `Already verified` anywhere in the output. Requiring a line break before it loses fifteen occurrences.

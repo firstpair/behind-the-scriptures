@@ -1,0 +1,91 @@
+{
+  "theorem": "Bible.Citations.citationsNum.nat_eq",
+  "step_limit": 500000000,
+  "task_gib": 6,
+  "report": {
+    "from": "kernel: proved",
+    "bytes": 116671199,
+    "sha256": "7fcc0f9ebe42eb2413b37e15152c4ec79d86ee487b3647ee956b90a801f2aa28"
+  },
+  "initial": {
+    "kernel_option": "both",
+    "workers": 1,
+    "cpu_quota": 0.95,
+    "driver_lines": [
+      "[145 s] antt report /tmp/lab/num-positions/tree, over this run's cache: exit status 0",
+      "[194 s] antt-core, the check with no elaborator, ended with exit status 0"
+    ],
+    "terminal": "PASSED: 10313 of 10313 declarations; each kernel checked 16294 items"
+  },
+  "trials": [
+    {
+      "cache_sha256": "6be450edeb5181d2f103ae36e24dfc09da815faa55afff9400d72a8bd8bf1148",
+      "kernels": {
+        "new": {
+          "end": 1797827393.8595126,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827377.556589
+        },
+        "proved": {
+          "end": 1797827415.8893023,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827377.5572426
+        }
+      },
+      "parallel": true,
+      "workers_per_kernel": 1,
+      "cpu_quota": 2,
+      "command_start": 1797827376.3979373,
+      "command_end": 1797827416.9721382,
+      "report_sha256": "7fcc0f9ebe42eb2413b37e15152c4ec79d86ee487b3647ee956b90a801f2aa28"
+    },
+    {
+      "cache_sha256": "6be450edeb5181d2f103ae36e24dfc09da815faa55afff9400d72a8bd8bf1148",
+      "kernels": {
+        "new": {
+          "end": 1797827572.0813646,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827562.6124554
+        },
+        "proved": {
+          "end": 1797827588.3398414,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827562.61386
+        }
+      },
+      "parallel": true,
+      "workers_per_kernel": 2,
+      "cpu_quota": 4,
+      "command_start": 1797827561.530975,
+      "command_end": 1797827589.3416574,
+      "report_sha256": "7fcc0f9ebe42eb2413b37e15152c4ec79d86ee487b3647ee956b90a801f2aa28"
+    },
+    {
+      "cache_sha256": "6be450edeb5181d2f103ae36e24dfc09da815faa55afff9400d72a8bd8bf1148",
+      "kernels": {
+        "new": {
+          "end": 1797827610.4600565,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827601.9208188
+        },
+        "proved": {
+          "end": 1797827625.9382324,
+          "items": 16294,
+          "modules": 4211,
+          "start": 1797827601.9216926
+        }
+      },
+      "parallel": true,
+      "workers_per_kernel": 3,
+      "cpu_quota": 5,
+      "command_start": 1797827600.8697288,
+      "command_end": 1797827626.8855472,
+      "report_sha256": "7fcc0f9ebe42eb2413b37e15152c4ec79d86ee487b3647ee956b90a801f2aa28"
+    }
+  ]
+}

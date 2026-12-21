@@ -478,7 +478,38 @@ def check_statement():
     check(report["footer"] == '-- it rests on 82452 other items; items that took an answer from native code: 68922; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"',
           "the tally in the translation report")
 
+def check_kernel_times():
+    t = read(root/"evidence/kernel-times.json")
+    pos = read(root/"evidence/positions.json")
+    check(t["theorem"] == pos["name"] and t["step_limit"] == pos["step_limit"]
+          and t["task_gib"] == pos["task_gib"], "Numbers timing inputs")
+    first = t["initial"]
+    check([int(re.match(r"\[(\d+) s\]", line)[1]) for line in first["driver_lines"]]
+          == [145, 194] and first["kernel_option"] == "both", "before the concurrent runs")
+    items = pos["isolated"][-1]["items_per_kernel"]
+    check(items == 16294 and first["terminal"].endswith(f"each kernel checked {items} items"),
+          "Numbers items in the first run")
+    trials = t["trials"]
+    check(len(trials) == 3 and len({r["cache_sha256"] for r in trials}) == 1, "one cache")
+    check(t["report"]["bytes"] == 116671199 and t["report"]["sha256"] ==
+          "7fcc0f9ebe42eb2413b37e15152c4ec79d86ee487b3647ee956b90a801f2aa28", "proved report")
+    readings = []
+    for r in trials:
+        check(r["parallel"] and set(r["kernels"]) == {"new","proved"}
+              and r["report_sha256"] == t["report"]["sha256"], "independent reports")
+        pair = [r["kernels"][k] for k in ["new", "proved"]]
+        check(all(a["items"] == items and a["modules"] == 4211 for a in pair), "full replay")
+        check(r["command_start"] <= min(a["start"] for a in pair)
+              <= max(a["start"] for a in pair) < min(a["end"] for a in pair)
+              <= max(a["end"] for a in pair) <= r["command_end"], "kernel overlap")
+        readings.append([r["workers_per_kernel"], r["cpu_quota"],
+                         *[round(a["end"] - a["start"], 1) for a in pair],
+                         round(r["command_end"] - r["command_start"], 1)])
+    check(readings == [[1,2,16.3,38.3,40.6],[2,4,9.5,25.7,27.8],[3,5,8.5,24.0,26.0]], "timing table")
+
+
 def local():
+    check_kernel_times()
     check_history()
     check_repairs()
     check_esther()
