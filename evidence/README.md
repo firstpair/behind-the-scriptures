@@ -245,6 +245,8 @@ The third arrangement in the chapter was an independent test in the eighty-name 
 
 The maritime batch uses the `--maritime` option of [the volume script](../scripts/volume_paths.py). The original diagnostic records the hash of its first version. The field `regenerated_with` names the version that handles both batches. On the earlier export this version reproduced the original sixteen repairs byte for byte.
 
+The [maritime comparison](maritime-paths.json) follows the same procedure for eighteen volumes. On this export the initial full run reached `Citations.Directory` in its second group. The log reported a type mismatch at `Bible.Citations.citationsNum.nat_eq`. We stopped that attempt. The count of eighteen comes from running the volume imports separately, with one refusal in each. We wrote each revised volume again from the fresh drafts and checked that its bytes agreed with the corresponding file in the complete check.
+
 ## A difference of one, twice
 
 [Four directories](citation-copies.json) compares the file `src/Citations/Directory.antt` from four different exports of the same Lean snapshot. The first three appear in [The proof behind the link](../book/12-the-last-mile.md#a-difference-of-one). The [sword on the eighty-second card](../book/14-the-clock.md#the-sword-on-the-eighty-second-card) supplies the fourth. Byte counts use the uncompressed source. A name is the identifier immediately after `pub` at the start of a declaration, including an abbreviated definition. Names are unique within each file. For each set of names the digest uses lexicographic order and a newline after every name. The first and last differences of one are set differences. At each step the earlier set is contained in the later one.

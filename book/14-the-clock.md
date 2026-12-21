@@ -235,7 +235,9 @@ There was a peculiarity about our experiment. We had only to turn to the maritim
 
 ## Where Luke went
 
-The parcel with the maritime index and the Psalter had twenty-seven names. Here we found eighteen missing comparisons of volumes. We laid our two lists of repairs alongside one another. Fourteen times the old proof, the sentence and the replacement proof all matched to the byte.
+The parcel with the maritime index and the Psalter had twenty-seven names. The first refusal surprised us again. It came from Numbers. This time the front end had found a type mismatch in the comparison of the two lists. We had yet to reach the volumes.
+
+We took [eighteen volumes aside](https://github.com/firstpair/behind-the-scriptures/blob/main/evidence/maritime-paths.json). Their original files gave us 3,934 accepted declarations and eighteen refusals. With the missing comparisons supplied we got 3,952 through. We laid our two lists of repairs alongside one another. Fourteen times the old proof, the sentence and the replacement proof all matched to the byte.
 
 The differences made a little language lesson.
 

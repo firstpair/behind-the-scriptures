@@ -250,6 +250,16 @@ def check_readers():
           "fourteen repeatable volume repairs")
     for row in read(root/"evidence/volume-paths.json")["cases"]:
         check(left[row["name"]].items() <= row.items(), "isolated volume hashes")
+    marine = read(root/"evidence/maritime-paths.json")
+    check(marine["batch"]==copies[3]["batch"] and
+          marine["helper_script_sha256"]==digest(root/"scripts/volume_paths.py") and
+          marine["checker"]==read(root/"evidence/volume-paths.json")["checker"], "second volume experiment")
+    check({r["name"] for r in marine["cases"]}==right.keys() and
+          sum(r["before_accepted"] for r in marine["cases"])==3934 and
+          sum(r["after_accepted"] for r in marine["cases"])==3952, "eighteen comparisons")
+    for row in marine["cases"]:
+        check(right[row["name"]].items() <= row.items() and row["before_rejected"]=="TypeMismatch"
+              and row["after_accepted"]==row["before_accepted"]+1, row["name"])
     pilot = read(root/"evidence/leviticus.json")
     lev, = [p for p in records[copies[2]["batch"]]["citation_proofs"]["proofs"] if p["name"]==pilot["name"]]
     check(all(lev[side]==pilot[side]["proof"] for side in ("before","after")), "Leviticus pilot and reader")
