@@ -8,7 +8,7 @@
 
 Two short proofs about the area of the world used up every allowance we gave them. The change that got both through in seven seconds came from asking what would happen if the world had no area at all.
 
-[Begin with the prologue](book/00-the-lid.md)
+[First Pair](https://firstpair.org/books/behind-the-scriptures/) · [Read online](https://firstpair.org/read/behind-the-scriptures/) · [Browse chapters](https://firstpair.org/read/behind-the-scriptures/chapters/) · [Begin with the prologue](book/00-the-lid.md)
 
 **The Bible in Lean.** How did [a fish](book/08a-the-fish.md) get filed between Asergadda and Ashan? Which Simon lives by the sea? Follow the makers of the name and maritime indexes to [the sale of a ship](book/08d-naomi.md) and read the question Naomi asks on the road from Moab.
 
@@ -81,6 +81,8 @@ The subtitle states the authors’ claim of priority. The book identifies the ed
 - [Anthropic’s Lean translator for AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate)
 
 ## For readers and contributors
+
+The [first-edition manuscript](https://github.com/firstpair/behind-the-scriptures/tree/3213e9fefb2abfbe66a7b977c774054a62239279/book) contains the prologue, 28 chapters, the epilogue, sources and a passage index. The reading copies in `editions/` match the First Pair release `1.0.0-3213e9fe`.
 
 [Incident records and reproducible counts](evidence/README.md) · [Editorial notes](EDITORIAL.md) · [Building the editions](BUILD.md)
 
