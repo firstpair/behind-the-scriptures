@@ -2,7 +2,7 @@ html, body, body.epub, section, main, article, p, li, blockquote {
   background-color: #fff;
   color: #000;
 }
-body {margin: 0 4%; font-family:serif; line-height:1.48; text-align:left;}
+body {margin: 0 4%; font-family:serif; line-height:1.48; text-align:left; word-wrap:break-word; overflow-wrap:anywhere;}
 h1,h2,h3 {line-height:1.19; text-align:left; font-weight:normal; page-break-after:avoid; color:#153738;}
 h1 {font-size:1.75em; margin: 1.7em 0 .45em;}
 .edition-label {font:.8em/1.4 sans-serif; color:#703917; letter-spacing:.05em; margin:0 0 1.7em; page-break-after:avoid;}

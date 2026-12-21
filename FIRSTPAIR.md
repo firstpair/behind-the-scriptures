@@ -17,6 +17,7 @@ Use the First Pair toolchain and the checks in [BUILD.md](BUILD.md). Publish fro
 ../firstpair/publishing/scripts/verify-library-book.sh "$PWD/dist"
 python3 scripts/check-editions.py dist
 epubcheck dist/behind-the-scriptures.epub
+node scripts/check-reflow.cjs dist
 node scripts/check-hosted.cjs
 ```
 
