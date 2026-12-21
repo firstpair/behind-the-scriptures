@@ -2,12 +2,13 @@
   const get = id => document.getElementById(id)
   const rail = get("rail"), toggle = get("toggle"), back = get("backdrop")
   const chapters = [...document.querySelectorAll(".level1")]
-  const links = [...rail.querySelectorAll("nav a")]
+  const allLinks = [...rail.querySelectorAll("nav a")]
+  const links = chapters.map(s=>allLinks.find(a=>a.dataset.chapter===s.id))
   const menu = on => {
     document.body.classList.toggle("open", on)
     toggle.setAttribute("aria-expanded", String(on))
     document.querySelector("main").inert = on
-    if (on) (rail.querySelector("[aria-current]") || links[0]).focus()
+    if (on) (rail.querySelector("[aria-current]") || allLinks[0]).focus()
     else toggle.focus({preventScroll:true})
   }
   toggle.onclick = () => menu(true)
@@ -58,8 +59,11 @@
   addEventListener("load",refresh)
   const place = document.querySelector('#try-the-two-searches a[href$="/evidence/crossings.json"]')
   if (place) mountCrossings(place.closest("p"), JSON.parse(get("crossing-data").textContent), refresh)
+  const owners = document.querySelector('#a-trial-with-twelve-outcomes a[href$="/evidence/attribution.html"]')
+  if (owners) mountAttribution(owners.closest("p"), JSON.parse(get("attribution-data").textContent), refresh)
   const lions = document.querySelector('#three-words-in-the-gap a[href$="/evidence/esther.json"]')
   if (lions) {
+    const estherTrials = JSON.parse(get("esther-data").textContent)
     const panel = document.createElement("fieldset")
     panel.className = "exercise lions"
     panel.innerHTML = `

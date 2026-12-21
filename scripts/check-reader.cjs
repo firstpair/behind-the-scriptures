@@ -19,6 +19,21 @@ const count=fs.readdirSync(path.join(root,"book")).filter(f=>f.endsWith(".md")).
       await page.goto(file)
       assert.equal(await page.locator(".level1").count(),count)
       assert.equal(await page.locator("#rail nav a").count(),count)
+      assert.equal(await page.locator("#rail .part").count(),5)
+      const owners=page.locator("#attribution")
+      assert.equal(await owners.count(),1)
+      assert.equal(await owners.getAttribute("data-decision"),"match")
+      const trials=JSON.parse(fs.readFileSync(path.join(root,"evidence/attribution.json"),"utf8")).trials
+      for (const [i,trial] of trials.entries()) {
+        for (const field of ["copy","definition","claims"]) {
+          await owners.locator('select[name="'+field+'"]').selectOption(trial[field])
+        }
+        assert.equal(await owners.locator("code").textContent(),trial.sha256)
+        assert.equal(await owners.getAttribute("data-decision"),trial.exit!==0?"failed":i===3?"match":"review")
+        assert.ok(await owners.evaluate(p=>p.scrollWidth<=p.clientWidth+1))
+      }
+      await owners.locator(".again").click()
+      await page.evaluate(()=>scrollTo(0,0))
       assert.equal(await page.locator("#front img").evaluate(img=>img.naturalWidth),1520)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       assert.equal(await page.evaluate(()=>[...document.querySelectorAll("a[href^='#']")].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))),true)

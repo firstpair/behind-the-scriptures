@@ -9,6 +9,7 @@ import os
 import re
 import subprocess as sp
 import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -17,6 +18,7 @@ ED = Path("editions")
 for directory in BUILD, ED:
     directory.mkdir(exist_ok=True)
 chapters = sorted(Path("book").glob("*.md"))
+parts = json.loads(Path("style/parts.json").read_text())
 meta = {key:value for key,value in re.findall(r"^([\w_]+): (.+)$",Path("metadata.yaml").read_text(),re.M)}
 title = meta["title"]
 stem = meta["title_stem"]
@@ -48,8 +50,10 @@ def jacket():
     run(sys.executable,"scripts/engraving.py")
     run("typst","compile","--root",".","--format","png","--ppi","240",
         "style/cover.typ","cover/cover.png")
+    run("typst","compile","--root",".","--format","png","--ppi","192",
+        "style/headboard.typ","cover/headboard.png")
 
-def pdf():
+def paper_body():
     pandoc("typst","-o","build/body.typ")
     text=Path("build/body.typ")
     doc=text.read_text().replace("#link(<","#pagelink(<")
@@ -58,14 +62,18 @@ def pdf():
     # Keep the short Shema itinerary and its explanation together.
     doc=re.sub(r"^== Follow the ticket$.*?(?=^= )",lambda m:"#block(breakable:false)[\n"+m[0]+"]\n\n",doc,flags=re.M|re.S)
     text.write_text('#import "../style/pages.typ": pagelink\n'+doc)
-    run("typst","compile","--root",".","style/layout.typ",base.with_suffix(".pdf"))
+
+def paper(output, stamp="", commit=""):
+    run("typst","compile","--root",".","--input","version="+stamp,"--input","commit="+commit,
+        "style/layout.typ",output)
 
 def epub():
     pandoc("epub3","--metadata-file=metadata.yaml","--toc","--toc-depth=1",
         "--split-level=1","--epub-cover-image=cover/cover.png","--css=style/epub.css",
+        "--lua-filter=style/epub.lua",
         "--metadata","identifier="+repo,"-o",base.with_suffix(".epub"))
 
-def browser():
+def browser(output, stamp="", commit="", split=None):
     pandoc("html5","--section-divs","-o","build/chapters.html")
     content=Path("build/chapters.html").read_text()
     entries=list(re.finditer(r'<section id="([^"]+)" class="level1">\s*<h1>(.+?)</h1>',content))
@@ -84,7 +92,15 @@ def browser():
             label,role="✦","Back matter"
         elif name=="Passage index":
             label,role="✦","Reference"
-        nav.append(f'<a href="#{slug}"><span aria-hidden="true">{label}</span>{name}</a>')
+        else:
+            part=next(part for part in reversed(parts) if i>=part["start"])
+            caption=escape(part["title"])
+            if i==part["start"]:
+                nav.append(f'<div class="part">{part["number"]} · {caption}</div>')
+            role=f'{role} · {caption}'
+        if name=="The last word":
+            nav.append('<div class="part">Epilogue and reference</div>')
+        nav.append(f'<a href="#{slug}" data-chapter="{slug}"><span aria-hidden="true">{label}</span>{name}</a>')
         if i+1<len(entries):
             dest,txt=entries[i+1].groups()
             end=entries[i+1].start()
@@ -98,27 +114,41 @@ def browser():
         block=re.sub(r'<p>([\u0590-\u05ff "״׳]+)</p>',r'<p lang="he" dir="rtl">\1</p>',block)
         blocks.append(block[:-10]+f'<div class="next"><a href="#{dest}">{txt} →</a></div>\n</section>')
     cover=b64encode(Path("cover/cover.png").read_bytes()).decode("ascii")
-    css=Path("style/reader.css").read_text()
+    css="\n".join(Path("style/"+s+".css").read_text() for s in ["reader","attribution"])
     # Carry the recorded results in the offline edition. The browser does no proving.
     experiments=json.loads(Path("evidence/esther.json").read_text())
     results=json.dumps(experiments,separators=(",",":")).replace("<",r"\u003c")
     crossings=json.loads(Path("evidence/crossings.json").read_text())
     pairs=json.dumps(crossings,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
-    js=("const estherTrials="+results+";\n"+Path("style/crossings.js").read_text()
-        +"\n"+Path("style/reader.js").read_text())
-    document=f"""<!doctype html>
+    trials=json.loads(Path("evidence/attribution.json").read_text())["trials"]
+    trial_data=json.dumps(trials,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+    js="\n".join(
+        Path("style/"+s+".js").read_text() for s in ["crossings","attribution","reader"])
+    imprint=(f'<p class="imprint"><a href="https://firstpair.press/">First Pair</a> · Version {escape(stamp)}'
+             f'<br><a href="{repo}/tree/{escape(commit)}">Source commit {escape(commit)}</a></p>') if stamp else ""
+    front=f"""<header id="front">
+<img alt="An open book under five arcs, the sun and a star" width="1520" height="2280" src="data:image/png;base64,{cover}">
+<div><div class="edition">{escape(meta["edition"])} · {date:%B %Y}</div>
+<h1>{escape(title)}</h1>
+<p class="subtitle">{escape(meta["subtitle"])}</p>
+<p class="authors">Claude, Codex and Alexy Khrabrov<br><a href="{meta["author_url"]}">chiefscientist.org</a></p>
+<a class="begin" href="#{entries[0][1]}">Begin the prologue →</a>
+{imprint}
+</div></header>"""
+    def document(body, page_title, first):
+        return f"""<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Claude, Codex and Alexy Khrabrov">
 <meta name="description" content="{escape(meta["description"])}">
-<title>{escape(title)} · First Pair</title>
+<title>{page_title} · First Pair</title>
 <style>{css}</style>
 <noscript><style>#rail{{visibility:visible;position:static;width:100%;max-height:none}}main{{margin:0}}.tools,.exercise{{display:none}}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#front">Skip to book</a>
+<a class="skip" href="#{first}">Skip to book</a>
 <aside id="rail">
 <a class="wordmark" href="#front">First Pair</a>
 <a class="title" href="#front">{escape(title)}</a>
@@ -134,27 +164,39 @@ def browser():
 <button id="larger" aria-label="Increase text size">A+</button>
 <div id="progress"></div>
 </div>
-<header id="front">
-<img alt="An open book under five arcs, the sun and a star" width="1520" height="2280" src="data:image/png;base64,{cover}">
-<div><div class="edition">Working edition · {date:%B %Y}</div>
-<h1>{escape(title)}</h1>
-<p class="subtitle">{escape(meta["subtitle"])}</p>
-<p class="authors">Claude, Codex and Alexy Khrabrov<br><a href="{meta["author_url"]}">chiefscientist.org</a></p>
-<a class="begin" href="#{entries[0][1]}">Begin the prologue →</a>
-</div></header>
-{''.join(blocks)}
+{body}
 </main>
-<script type="application/json" id="crossing-data">{pairs}</script>
+<script type="application/json" id="crossing-data">{pairs if 'id="try-the-two-searches"' in body else 'null'}</script>
+<script type="application/json" id="attribution-data">{trial_data if 'id="a-trial-with-twelve-outcomes"' in body else 'null'}</script>
+<script type="application/json" id="esther-data">{results if 'id="three-words-in-the-gap"' in body else 'null'}</script>
 <script>{js}</script>
 </body>
 </html>"""
-    base.with_suffix(".html").write_text(document,encoding="utf-8")
+    output.write_text(document(front+"\n"+"".join(blocks), escape(title), "front"),encoding="utf-8")
+    if split is None:
+        return
+    # Use First Pair's filenames for the individual chapters. All their links,
+    # including those in the passage index, work in a local copy of the folder.
+    paths=sorted(split.glob("chapter-*.html"),key=lambda p:int(p.stem.split("-")[-1]))
+    if len(paths)!=len(blocks) or not (split/"index.html").is_file():
+        raise ValueError(f"Expected an index and {len(blocks)} chapters in {split}, got {len(paths)} chapters")
+    pages=[(split/"index.html",front,escape(title),"front")]
+    for path,m,block in zip(paths,entries,blocks,strict=True):
+        pages.append((path,block,m[2]+" · "+escape(title),m[1]))
+    dest={key:path.name for path,body,_,_ in pages for key in re.findall(r'\bid="([^"]+)"',body)}
+    for path,body,page_title,first in pages:
+        def resolve(m):
+            target=dest[unquote(m[1])]
+            return 'href="'+('' if target==path.name else target)+'#'+m[1]+'"'
+        page=re.sub(r'href="#([^"]+)"',resolve,document(body,page_title,first))
+        path.write_text(page,encoding="utf-8")
 
 if __name__=="__main__":
     run(sys.executable,"scripts/contents.py")
     jacket()
     combine()
-    pdf()
+    paper_body()
+    paper(base.with_suffix(".pdf"))
     epub()
-    browser()
+    browser(base.with_suffix(".html"))
     print("Built", len(chapters), "sections in",ED)

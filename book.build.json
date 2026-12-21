@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "bookRoot": "book",
+  "manuscript": "build/complete.md",
+  "metadata": "metadata.yaml",
+  "stem": "behind-the-scriptures",
+  "author": "Claude, Codex and Alexy Khrabrov",
+  "version": {
+    "source": "literal",
+    "value": "1.0.0"
+  },
+  "edition": "full",
+  "dist": "dist",
+  "buildDir": "build/firstpair",
+  "primaryFormat": "typst",
+  "mobi": false,
+  "pandoc": {
+    "reader": "markdown+smart",
+    "tocDepth": 1,
+    "numberSections": false,
+    "commonArgs": [
+      "--syntax-highlighting=none"
+    ]
+  },
+  "pdf": {
+    "coverImage": "cover/cover.png",
+    "coverWidth": "6.333333in",
+    "coverHeight": "9.5in",
+    "imprint": "template"
+  },
+  "pdfFormats": [
+    {
+      "name": "typst",
+      "renderer": "hook",
+      "primary": true,
+      "run": "python3 scripts/press.py paper '${pdfOutput}' '${versionStamp}' '${sourceCommitFull}'"
+    }
+  ],
+  "epub": {
+    "coverImage": "cover/cover.png",
+    "imprint": true,
+    "titlePage": false,
+    "args": [
+      "--css",
+      "${repoRoot}/style/epub.css",
+      "--lua-filter=${repoRoot}/style/epub.lua",
+      "--metadata=firstpair-byline:${author}",
+      "--split-level=1",
+      "--metadata",
+      "identifier=https://github.com/firstpair/behind-the-scriptures"
+    ]
+  },
+  "headboardImage": "cover/headboard.png",
+  "html": {
+    "splitLevel": 1
+  },
+  "hooks": {
+    "prepare": "python3 scripts/press.py prepare",
+    "postBuild": "python3 scripts/press.py browser '${distDir}' '${versionStamp}' '${sourceCommitFull}'"
+  }
+}

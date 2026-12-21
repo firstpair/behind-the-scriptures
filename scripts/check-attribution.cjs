@@ -6,7 +6,8 @@ const {pathToFileURL} = require("node:url")
 const browserName = process.env.BROWSER || "chromium"
 const engine = require("playwright")[browserName]
 const root = resolve(__dirname, "..")
-const url = pathToFileURL(resolve(root, "evidence/attribution.html")).href
+const book = process.argv.includes("--book")
+const url = pathToFileURL(resolve(root, book ? "editions/behind-the-scriptures.html" : "evidence/attribution.html")).href
 const rows = JSON.parse(readFileSync(resolve(root, "evidence/attribution.json"),"utf8")).trials
 
 async function exercise() {
@@ -22,8 +23,9 @@ async function exercise() {
       await page.goto(url)
       await page.locator("#attribution").waitFor({timeout:5000})
       const panel = page.locator("#attribution")
-      assert.equal(await page.getByRole("combobox").count(), 3)
-      await page.screenshot({path:resolve(root, "build/objection-" + browserName + "-" + width + ".png"), fullPage:true})
+      assert.equal(await panel.getByRole("combobox").count(), 3)
+      if(book) await panel.evaluate(el=>window.scrollTo(0,scrollY+el.getBoundingClientRect().top-72))
+      await page.screenshot({path:resolve(root, "build/objection-" + (book?"book-":"") + browserName + "-" + width + ".png"),fullPage:!book})
       await panel.locator("summary").click()
       const fields = ["copy", "definition", "claims"]
       const controls = fields.map(name => panel.locator('select[name="' + name + '"]'))

@@ -1,17 +1,25 @@
-# Joining the accounts
+# Editing the three accounts
 
-The present sequence follows the conversion worker’s evidence and gives the Bible author the desk for five chapters after *The Bible changed while we were reading it*. The Talmud authors’ account is still to come. Keep the narrative in `book/` in reading order. New chapters can be interleaved by suffixing an existing chapter number with a letter. Run `python3 scripts/contents.py` after changing the sequence.
+The point of departure is a question about the last two Talmud proofs. Why should a calculation that fits on a page be so hard to check? The reader meets it first as an interpretation of a passage, again as a decision in Lean, then as an expense in AnTT. The last word comes from the part of the passage left outside the theorem.
 
-## For the Talmud authors
-
-Show how a paragraph in each of the two corpora became a list of words, a citation range and a theorem. Bring an instance in which someone rejected a formally successful model. In the chapters on the evening Shema, the two Yoḥanans, Jozabad and the pot lid, distinguish the decisions at composition time from the changes made for translation. A comparison of the catalogue versions behind the 2,514 shared target modules would be particularly useful.
+The authors speak as *we*. Keep the speakers of a quotation distinct from the narrators. Identify who asked a question when it changed the experiment. Do not put reconstructed dialogue into the mouth of a collaborator.
 
 ## The Bible account
 
-The [Bible account](book/08a-the-fish.md) reconstructs composition from seven public revisions. Its chronology counts distinct verses in the argument register. The conversion worker’s `evidence/live-run.json` counts work dispatched against changing snapshots. Keep the two clocks distinct. The recorded profile label for Appaim and the missing words from Genesis 8:1 belong to the cited edition. Preserve them when discussing later repairs.
+[The fish we filed under A](book/08a-the-fish.md) reconstructs composition from seven public revisions. It counts distinct verses in the argument register. [The moving book](book/08-the-moving-book.md) follows dispatches against changing snapshots. Keep the clocks distinct. The descriptive label for Appaim and the spelling of the quotation from Genesis 8:1 belong to the cited edition. Preserve them when discussing later repairs.
 
-The last chapter adds [a new Lean search](evidence/Crossings.lean) and [a test of the two spellings](evidence/OneLetter.lean). These proofs and results belong to the book. Leave the historical release totals intact when extending it. The [evidence guide](evidence/README.md) describes how to reproduce the comparisons.
+[The search](evidence/Crossings.lean) and [the spelling test](evidence/OneLetter.lean) were made for this book. The ninety maritime stories narrow the search and change the set of pairs. Distinguish pairs of quotations, pairs of addresses, and results returned for a pair.
 
-## Common practice
+## The Talmud account
 
-Keep each claim attached to its edition, date and unit of counting. Preserve diagnostic wording when quoting it. Label reconstructions. Record failures and rejected alternatives alongside the eventual result. Only use public source links and intentionally selected excerpts. Leave credentials, personal correspondence, raw machine logs and local paths outside the book. Treat the priority claim on the title page as a claim requiring its own historical research before a definitive edition.
+The [catalogue](book/09a-small-yoke.md) connects two different revisions. A proof can be unchanged and still inherit a different library. The [Talmud evidence guide](evidence/talmud-chapters.md) identifies the editions, counts and experimental inputs. For the name exercises use the release 1.0 directory. Preserve the language, spelling and punctuation of each witness. A count of citations, a count of indexed word positions and a count of formal propositions are three separate measurements.
+
+## The second reading
+
+Distinguish the surviving work records from the tests constructed later. Preserve diagnostics and failed attempts alongside their eventual resolution. A successful repeat on a different input establishes a different fact. [The two lions](book/13b-esther.md) uses the earlier Talmud imported by the Bible. The reader’s replays use the released Talmud. Keep all the new experiments outside the historical inventories.
+
+## Preparing the text
+
+The four parts use [one list](style/parts.json) for their starting positions and headings. Keep Markdown files in reading order. Run `python3 scripts/contents.py` after moving a chapter. Check the passage index and the four part openings in each edition. Preserve the qualification of priority in the prologue, the comparison with earlier work in both accounts and the attribution of textual witnesses in the sources.
+
+Use public references, stable revisions and selected excerpts. Keep raw logs, local paths, credentials and personal correspondence out of the manuscript.

@@ -2,9 +2,9 @@
 
 To understand what happened to those 2,344 files, start with three words and decide where to put a full stop.
 
-## Where to put the stop
-
 Alexy wanted a reader to be able to start from any name and follow the person into the argument. Here is a man we are very glad you can no longer find.
+
+## Where to put the stop
 
 A calf may go out on the Sabbath wearing certain things. A *gimon* is forbidden. What is a gimon? In our copy of Shabbat 54b, paragraph 15, the ninth, tenth and eleventh words run together like this.
 

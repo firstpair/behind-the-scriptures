@@ -17,6 +17,8 @@ a:hover{color:var(--rust);text-decoration-color:currentColor}
 #rail nav a:hover{background:#1d4347}
 #rail nav a[aria-current]{background:#21484b;color:#fff6e1;border-left-color:var(--gold)}
 #rail nav span{font-size:.72rem;color:var(--gold);font-variant-numeric:tabular-nums}
+#rail .part{color:var(--gold);padding:1.05rem .8rem .4rem;margin-top:.65rem;border-top:1px solid #406064;font:600 .73rem/1.35 "Avenir Next",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#front .imprint{font:400 .74rem/1.55 "Avenir Next",system-ui,sans-serif;overflow-wrap:anywhere;margin-top:1.6rem}
 #rail footer{margin-top:auto;border-top:1px solid #406064;padding:16px 14px 0;font-size:.83rem;display:flex;gap:18px}
 #rail footer a{color:#dfebe6}
 main{margin-left:var(--rail);display:flow-root}
@@ -56,9 +58,9 @@ th,td{text-align:left;padding:.62em .75em;border-bottom:1px solid #d1dedb}
 thead{color:#fff;background:#183e40}
 tbody tr:nth-child(even){background:#f1f6f4}
 td.changed{background:#f7d799;color:#582309;font-weight:bold}
-.next{display:flex;justify-content:flex-end;margin-top:2.3em;font:600 .81rem/1.4 "Avenir Next",system-ui,sans-serif}
-.next a{text-decoration:none;text-align:right;max-width:95%}
-.next a:hover{text-decoration:underline}
+.level1>.next{display:flex;justify-content:flex-end;margin-top:2.3em;font:600 .81rem/1.4 "Avenir Next",system-ui,sans-serif}
+.level1>.next a{text-decoration:none;text-align:right;max-width:95%}
+.level1>.next a:hover{text-decoration:underline}
 .exercise{border:1px solid #b1c9bf;padding:1em;margin:-.65em 0 1.65em;font:.85em/1.5 "Avenir Next",system-ui,sans-serif}
 .exercise label{display:flex;align-items:center;gap:.55em;font-weight:600;cursor:pointer}
 .exercise input{width:1.1em;height:1.1em;accent-color:#135158;flex:none}
@@ -143,6 +145,17 @@ td.changed{background:#f7d799;color:#582309;font-weight:bold}
  .crossings .turn button:last-child:before{content:"Next "}
 }
 #backdrop{display:none}
+/* The hosted reader adds a library link ahead of this book. */
+@media screen and (min-width:931px){
+ body>.firstpair-library-link{left:28px;top:20px}
+ body>.firstpair-library-link~#rail{padding-top:75px}
+ body>.firstpair-library-link~#rail .wordmark{display:none}
+ body>.firstpair-library-link~.skip:focus{top:62px;left:calc(var(--rail) + 8px)}
+}
+@media screen and (max-width:930px){
+ body>.firstpair-library-link{position:static;display:flex;width:max-content;max-width:calc(100% - 24px);margin:12px 12px 2px}
+ body.open>.firstpair-library-link{visibility:hidden}
+}
 @media(max-width:930px){
  main{margin:0}
  #rail{width:min(87vw,345px);visibility:hidden;max-height:100dvh}

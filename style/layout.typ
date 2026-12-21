@@ -15,6 +15,9 @@
 #let rule() = line(length:100%, stroke:.55pt+rgb("cfae7d"))
 #let diamond() = box(width:12pt, align(center, rotate(45deg, square(size:4pt,fill:copper))))
 #let chapters = heading.where(level: 1, outlined:true)
+#let parts = json("parts.json")
+#let stamp = sys.inputs.at("version", default:"")
+#let revision = sys.inputs.at("commit", default:"")
 #let running = context {
   let n=here().page()
   let list=query(chapters)
@@ -44,7 +47,6 @@
 #set par(leading: .56em, spacing:1em, justify:true)
 #set block(spacing:.84em)
 #show link: set text(fill:rgb("075a60"))
-#show link: underline.with(stroke:.38pt+rgb("80b1ae"), offset:.15em)
 #show raw: set text(font:mono,size: .82em,fill:sea)
 #show raw.where(block: true): it => block(
  width:100%,inset:(x:10pt,y:8pt),above:8pt,below:9pt,fill:rgb("eff4f1"),stroke:(left:1.6pt+rgb("567b72")),breakable:false,
@@ -79,7 +81,10 @@
   block(above:0pt,below:17pt,sticky:true,{
     let i=query(selector(chapters).before(it.location())).len() - 1
     let label=if i==0 {[PROLOGUE]} else if it.body==[The last word] {[EPILOGUE]} else if it.body==[Sources and acknowledgements] {[SOURCES]} else if it.body==[Passage index] {[INDEX]} else {[CHAPTER #numstr(i)]}
-    eyebrow(label)
+    if i>=1 and i<=27 {
+      let part = parts.filter(p=>p.start<=i).last()
+      eyebrow([#label   ·   #upper(part.title)])
+    } else { eyebrow(label) }
     v(10pt)
     set text(font:serif,weight:"regular",size:29pt,tracking:-.25pt,fill:sea)
     set par(leading:.23em,spacing:0pt)
@@ -89,9 +94,9 @@
   })
 }
 #align(center)[
- #v(34pt)
- #eyebrow[THE BIBLE IN LEAN · THE ANTT SESSIONS]
- #v(31pt)
+ #v(21pt)
+ #eyebrow[BEHIND THE SCRIPTURES]
+ #v(28pt)
  #text(font:serif,size:35pt,fill:sea)[Formalising the Bible \ and the Talmud]
  #v(13pt)
  #text(font:serif,style:"italic",size:17pt,fill:copper)[Behind the world’s first translation \ of the whole scriptures into Lean and AnTT]
@@ -102,31 +107,51 @@
  #v(2pt)
  #text(size:11.8pt)[#link("https://chiefscientist.org/")[chiefscientist.org]]
  #v(1fr)
- #eyebrow[FIRST PAIR]
- #v(5pt)
- #text(size:10.5pt)[Working edition · December 2026 \ #link("https://github.com/firstpair/behind-the-scriptures")[Manuscript, incident register and reproducible checks]]
- #v(9pt)
+ #eyebrow[FIRST PAIR   ·   FIRST EDITION   ·   DECEMBER 2026]
+ #v(4pt)
+ #text(size:10.5pt)[#link("https://firstpair.press/")[firstpair.press] · #link("https://github.com/firstpair/behind-the-scriptures")[Manuscript and evidence]]
+ #if stamp!="" {
+   v(3pt)
+   text(font:sans,size:9pt,fill:muted)[Version #stamp]
+   v(2pt)
+   text(font:mono,size:7.6pt,fill:muted)[Source commit #link("https://github.com/firstpair/behind-the-scriptures/tree/"+revision,revision)]
+ }
+ #v(4pt)
 ]
 #pagebreak()
 #counter(page).update(1)
-#eyebrow[FORMALISING THE BIBLE AND THE TALMUD]
-#v(6pt)
-#text(font:serif,fill:sea,size:28pt)[Contents]
-#v(4pt)
-#rule()
-#v(5pt)
-#context {
-  set text(size:12pt)
-  set block(spacing:8.6pt)
-  set par(spacing:8.6pt)
-  for (i,head) in query(chapters).enumerate() {
-    let loc=head.location()
-    let num=counter(page).at(loc).first()
-    let idx=if i==0 or head.body in ([The last word],[Sources and acknowledgements],[Passage index]) {diamond()} else {eyebrow(numstr(i))}
-    block(width:100%, grid(columns:(25pt,1fr,24pt),align:(left+horizon,left+horizon,right+horizon),idx,link(loc,head.body),text(font:sans,size:9pt,fill:muted,str(num))))
+#for leaf in (0,1) {
+  grid(columns:(1fr,auto),align:(left+horizon,right+horizon),
+    text(font:serif,fill:sea,size:29pt)[Contents],
+    eyebrow(if leaf==0 {[01   /   02]} else {[02   /   02]}))
+  v(4pt)
+  rule()
+  v(4pt)
+  context {
+    set text(size:13.4pt)
+    set block(spacing:13pt)
+    set par(spacing:13pt)
+    for (i,head) in query(chapters).enumerate() {
+      if (i < parts.at(2).start) != (leaf==0) { continue }
+      let start=parts.find(p=>p.start==i)
+      if start!=none or i==28 {
+        block(above:if i==15 {3pt} else {21pt}, below:13pt,
+          eyebrow(if start==none {[EPILOGUE AND REFERENCE]} else {[#start.number   ·   #upper(start.title)]}))
+      }
+      let loc=head.location()
+      let num=counter(page).at(loc).first()
+      let idx=if i==0 or i>=28 {diamond()} else {text(font:sans,size:9pt,fill:muted,numstr(i))}
+      block(width:100%, grid(columns:(26pt,1fr,25pt),align:(left+horizon,left+horizon,right+horizon),
+        idx,link(loc,[#head.body #box(width:1fr,repeat(text(size:7pt,fill:rgb("b9ccc7"))[.  ]))]),link(loc,text(font:sans,size:9pt,fill:muted,str(num)))))
+    }
   }
+  v(1fr)
+  if leaf==0 {
+    text(size:10.4pt,fill:muted)[For the making of the Bible’s name and maritime indexes, begin with #emph[The fish we filed under A].]
+  } else {
+    text(size:10.4pt,fill:muted)[For a particular passage, open the #emph[Passage index]. Its last two tables offer short journeys through the collections.]
+  }
+  pagebreak()
 }
-#v(1fr)
-#text(size:10pt,fill:muted)[For the story of the Bible in Lean and the making of the name and maritime indexes, begin with #emph[The fish we filed under A].]
-#pagebreak()
+#show link: underline.with(stroke:.38pt+rgb("80b1ae"), offset:.15em)
 #include "../build/body.typ"

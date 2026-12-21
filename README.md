@@ -10,43 +10,65 @@ Two short proofs about the area of the world used up every allowance we gave the
 
 [Begin with the prologue](book/00-the-lid.md)
 
-**The Bible in Lean** · [Begin the five new chapters](book/08a-the-fish.md) · [Why the Tanakh has 24 books](book/03-whole.md#the-book-small-enough-to-lose)
+**The Bible in Lean.** How did [a fish](book/08a-the-fish.md) get filed between Asergadda and Ashan? Which Simon lives by the sea? Follow the makers of the name and maritime indexes to [the sale of a ship](book/08d-naomi.md) and read the question Naomi asks on the road from Moab.
 
-How did a fish get filed between Asergadda and Ashan? Which Simon lives by the sea? Why does a discussion of a ship’s anchors quote Naomi on the road from Moab? Codex looks back on turning the 73 books of the Catholic Douay Bible into Lean and asks [a new question of the completed register](book/08e-seven-more.md#try-the-two-searches).
+**The Talmud in Lean.** A calf introduces [a rabbi who never existed](book/09a-small-yoke.md). A change of one Hebrew letter gives an objection to another man. [Five words at the bottom of a leaf](book/09e-the-turn.md) put a limit on what it means to cover every numbered paragraph.
+
+**From Lean to AnTT.** Follow a changing Bible past [the gates of the translator](book/08-the-moving-book.md), try [the arithmetic in three pieces](book/10-sixty.md) and [repeat a check](book/15-a-readers-bench.md) with the public sources.
 
 Download the **[PDF](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.pdf)** · **[EPUB](https://raw.githubusercontent.com/firstpair/behind-the-scriptures/main/editions/behind-the-scriptures.epub)** · **[Offline HTML](https://github.com/firstpair/behind-the-scriptures/raw/refs/heads/main/editions/behind-the-scriptures.html)**
 
-Open the saved HTML file in a browser. In *Seven more by asking for less* you can explore 192 pairs of quotations across the water index and repeat the search with just the ninety stories. You can also try the switches in *What happened to the frogs?*, compare six experiments in *The two lions* and test the midnight rule in *A reader at the bench*.
+Open the saved HTML file in a browser. Explore 192 quotation pairs in the water index and repeat the search with just the ninety stories. Try the eight settings for the frogs, all twelve ways to assign an objection in Shevuot, the six tests of Esther’s prayer and the deadline in the evening prayer. These exercises work offline.
 
-This working edition joins the account of writing Verified Bible to the Lean to AnTT conversion story. The account of composing Verified Talmud will follow. The book distinguishes citations, source words, formal propositions and checked translations. “World’s first” is the authors’ description of the project. The case studies examine what the project can substantiate.
+The subtitle states the authors’ claim of priority. The book identifies the editions, measures the reach of their citations and word lists separately, and compares the work with [other formalisation projects](book/09e-the-turn.md#a-neighbour-on-the-shelf). Priority has yet to be established by an independent survey.
 
 <br clear="all">
 
 ## Contents
 
 - [The last two](book/00-the-lid.md)
-- [The country and the son](book/01-magog.md)
-- [How many sheep did the rich man own?](book/02-the-lamb.md)
-- [What does a whole book weigh?](book/03-whole.md)
-- [Five words of lightning](book/04-five-words.md)
-- [The theorem that missed its train](book/05-night.md)
-- [Reading the same proof twice](book/06-the-second-reading.md)
-- [What happened to the frogs?](book/06b-frogs.md)
-- [The machine in the next room](book/07-the-machines.md)
-- [The Bible changed while we were reading it](book/08-the-moving-book.md)
-- [The fish I filed under A](book/08a-the-fish.md)
-- [Two Simons at one address](book/08b-two-simons.md)
-- [Twenty fathoms, then fifteen](book/08c-soundings.md)
-- [Why a ship’s buyer needs Naomi](book/08d-naomi.md)
-- [Seven more by asking for less](book/08e-seven-more.md)
-- [Two Talmuds on the same desk](book/09-the-import.md)
-- [A proof in three small pieces](book/10-sixty.md)
-- [What kind of wrong?](book/11-diagnosis.md)
-- [The proof behind the link](book/12-the-last-mile.md)
-- [The dog goes on ahead](book/13-the-dog.md)
-- [The two lions](book/13b-esther.md)
-- [How much longer?](book/14-the-clock.md)
-- [A reader at the bench](book/15-a-readers-bench.md)
+
+### I · What a proof can say
+
+1. [The country and the son](book/01-magog.md)
+2. [How many sheep did the rich man own?](book/02-the-lamb.md)
+3. [What does a whole book weigh?](book/03-whole.md)
+4. [Five words of lightning](book/04-five-words.md)
+5. [The theorem that missed its train](book/05-night.md)
+6. [Reading the same proof twice](book/06-the-second-reading.md)
+7. [What happened to the frogs?](book/06b-frogs.md)
+
+### II · The making of a Bible
+
+8. [The machine in the next room](book/07-the-machines.md)
+9. [The Bible changed while we were reading it](book/08-the-moving-book.md)
+10. [The fish we filed under A](book/08a-the-fish.md)
+11. [Two Simons at one address](book/08b-two-simons.md)
+12. [Twenty fathoms, then fifteen](book/08c-soundings.md)
+13. [Why a ship’s buyer needs Naomi](book/08d-naomi.md)
+14. [Seven more by asking for less](book/08e-seven-more.md)
+
+### III · People and pages of the Talmud
+
+15. [Two Talmuds on the same desk](book/09-the-import.md)
+16. [The rabbi who was a small yoke](book/09a-small-yoke.md)
+17. [The objection with two owners](book/09b-objection.md)
+18. [The second Joḥanan](book/09c-second-name.md)
+19. [The two names of Jochebed](book/09d-jochebed.md)
+20. [Where the page turns](book/09e-the-turn.md)
+
+### IV · Checking the translation
+
+21. [A proof in three small pieces](book/10-sixty.md)
+22. [What kind of wrong?](book/11-diagnosis.md)
+23. [The proof behind the link](book/12-the-last-mile.md)
+24. [The dog goes on ahead](book/13-the-dog.md)
+25. [The two lions](book/13b-esther.md)
+26. [How much longer?](book/14-the-clock.md)
+27. [A reader at the bench](book/15-a-readers-bench.md)
+
+### Epilogue and reference
+
 - [The last word](book/16-return.md)
 - [Sources and acknowledgements](book/17-sources.md)
 - [Passage index](book/18-passage-index.md)

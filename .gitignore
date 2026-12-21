@@ -1,5 +1,7 @@
 .DS_Store
 .cache/
 build/
+dist/
+dist-epub/
 __pycache__/
 *.pyc
